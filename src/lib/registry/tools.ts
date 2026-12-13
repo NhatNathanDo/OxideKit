@@ -7,27 +7,39 @@ export type ToolSlug =
 	| 'json-stringify'
 	| 'json-yaml'
 	| 'json-csv'
+	| 'json-to-ts'
+	| 'json-tree'
+	| 'env-json'
+	| 'xml-formatter'
 	| 'jwt-decoder'
 	| 'base64'
 	| 'url-encoder'
 	| 'html-entities'
+	| 'unicode-inspector'
 	| 'hash-generator'
 	| 'uuid-generator'
 	| 'password-generator'
+	| 'chmod'
 	| 'regex-tester'
 	| 'text-diff'
 	| 'case-converter'
 	| 'text-counter'
 	| 'line-tools'
 	| 'markdown-preview'
+	| 'lorem-generator'
 	| 'url-parser'
 	| 'http-status'
+	| 'http-headers'
 	| 'curl-converter'
 	| 'sql-formatter'
+	| 'cidr-calculator'
+	| 'user-agent'
 	| 'timestamp-converter'
 	| 'cron-parser'
 	| 'color-converter'
-	| 'number-base';
+	| 'number-base'
+	| 'qr-code'
+	| 'svg-preview';
 
 export type ToolRoute = `/tools/${ToolSlug}`;
 
@@ -175,6 +187,70 @@ export const TOOLS: ToolDefinition[] = (
 			],
 			relatedSlugs: ['json-formatter', 'json-yaml', 'line-tools']
 		},
+		{
+			slug: 'json-to-ts',
+			name: 'JSON → TypeScript',
+			shortName: 'JSON → TS',
+			category: 'json-data',
+			description: 'Generate TypeScript interfaces and types directly from JSON payloads.',
+			keywords: ['json', 'typescript', 'ts', 'interface', 'type', 'schema', 'codegen'],
+			seoTitle: 'JSON to TypeScript Interface Generator | DevSpace',
+			seoDescription:
+				'Convert JSON payloads into clean TypeScript interfaces locally in your browser.',
+			usageSteps: [
+				'Paste a JSON object or array.',
+				'Customize the root interface name and export toggle.',
+				'Copy the generated TypeScript definitions.'
+			],
+			relatedSlugs: ['json-formatter', 'json-tree', 'json-yaml']
+		},
+		{
+			slug: 'json-tree',
+			name: 'JSON Tree & Path',
+			shortName: 'JSON Tree',
+			category: 'json-data',
+			description: 'Explore nested JSON interactively and copy JSONPath expressions.',
+			keywords: ['json', 'tree', 'viewer', 'jsonpath', 'explorer', 'nested'],
+			seoTitle: 'JSON Tree Viewer & JSONPath Explorer | DevSpace',
+			seoDescription:
+				'Inspect deeply nested JSON as an interactive collapsible tree and copy JSONPath.',
+			usageSteps: [
+				'Paste any JSON document to render its interactive tree.',
+				'Expand or collapse nested objects and arrays.',
+				'Click any node path to copy its JSONPath expression.'
+			],
+			relatedSlugs: ['json-formatter', 'json-to-ts', 'json-diff']
+		},
+		{
+			slug: 'env-json',
+			name: '.env ↔ JSON',
+			shortName: '.env ↔ JSON',
+			category: 'json-data',
+			description: 'Convert .env environment files to JSON objects and back cleanly.',
+			keywords: ['env', 'dotenv', 'json', 'environment', 'variables', 'config', 'vercel'],
+			seoTitle: '.env to JSON & JSON to .env Converter | DevSpace',
+			seoDescription: 'Convert .env files to JSON and JSON to .env locally in your browser.',
+			usageSteps: [
+				'Choose .env → JSON or JSON → .env.',
+				'Paste environment variables (comments and export prefixes are handled).'
+			],
+			relatedSlugs: ['json-yaml', 'json-formatter', 'base64']
+		},
+		{
+			slug: 'xml-formatter',
+			name: 'XML Formatter',
+			shortName: 'XML Formatter',
+			category: 'json-data',
+			description: 'Beautify, minify, and validate XML tag structure locally.',
+			keywords: ['xml', 'format', 'beautify', 'minify', 'validate', 'soap', 'pom'],
+			seoTitle: 'XML Formatter, Minifier & Validator | DevSpace',
+			seoDescription: 'Format, minify, and validate XML documents locally in your browser.',
+			usageSteps: [
+				'Paste raw XML and select Format or Minify.',
+				'Mismatched or unclosed tags are flagged immediately.'
+			],
+			relatedSlugs: ['json-formatter', 'svg-preview', 'html-entities']
+		},
 
 		// Encoding & Tokens
 		{
@@ -253,6 +329,21 @@ export const TOOLS: ToolDefinition[] = (
 			],
 			relatedSlugs: ['url-encoder', 'base64', 'markdown-preview']
 		},
+		{
+			slug: 'unicode-inspector',
+			name: 'Unicode Inspector',
+			shortName: 'Unicode',
+			category: 'encoding',
+			description: 'Inspect U+XXXX code points, UTF-8 hex bytes, JS escapes, and HTML entities.',
+			keywords: ['unicode', 'utf8', 'codepoint', 'emoji', 'hex', 'escape', 'char'],
+			seoTitle: 'Unicode & UTF-8 Character Inspector | DevSpace',
+			seoDescription: 'Inspect Unicode code points, UTF-8 bytes, and escape sequences locally.',
+			usageSteps: [
+				'Type or paste characters, accents, or emojis.',
+				'Inspect exact U+XXXX code points and UTF-8 byte sequences.'
+			],
+			relatedSlugs: ['html-entities', 'base64', 'text-counter']
+		},
 
 		// Security & Crypto
 		{
@@ -301,6 +392,22 @@ export const TOOLS: ToolDefinition[] = (
 				'Copy generated secrets — nothing is ever logged or stored.'
 			],
 			relatedSlugs: ['uuid-generator', 'hash-generator', 'base64']
+		},
+		{
+			slug: 'chmod',
+			name: 'Chmod Calculator',
+			shortName: 'Chmod',
+			category: 'security',
+			description: 'Calculate Unix octal permissions (755, 644) and symbolic rwxr-xr-x flags.',
+			keywords: ['chmod', 'unix', 'linux', 'permissions', 'octal', '755', '644', 'rwx'],
+			seoTitle: 'Unix Chmod Permission Calculator | DevSpace',
+			seoDescription:
+				'Convert Unix file permissions between octal (755), symbolic (rwxr-xr-x), and checkboxes.',
+			usageSteps: [
+				'Toggle Read/Write/Execute switches or enter an octal code like 755.',
+				'Copy the octal mode, symbolic string, or chmod command.'
+			],
+			relatedSlugs: ['cidr-calculator', 'cron-parser', 'number-base']
 		},
 
 		// Text, Regex & Docs
@@ -396,6 +503,21 @@ export const TOOLS: ToolDefinition[] = (
 			],
 			relatedSlugs: ['html-entities', 'text-counter', 'text-diff']
 		},
+		{
+			slug: 'lorem-generator',
+			name: 'Lorem & Mock JSON',
+			shortName: 'Lorem / Mock',
+			category: 'text-string',
+			description: 'Generate placeholder paragraphs, sentences, words, or realistic mock JSON.',
+			keywords: ['lorem', 'ipsum', 'mock', 'fake', 'placeholder', 'dummy', 'json'],
+			seoTitle: 'Lorem Ipsum & Mock JSON Generator | DevSpace',
+			seoDescription: 'Generate Lorem Ipsum placeholder text or mock JSON user records locally.',
+			usageSteps: [
+				'Choose Paragraphs, Sentences, Words, or Mock JSON.',
+				'Adjust count and click Regenerate or Copy.'
+			],
+			relatedSlugs: ['uuid-generator', 'json-formatter', 'text-counter']
+		},
 
 		// Network, API & SQL
 		{
@@ -457,6 +579,55 @@ export const TOOLS: ToolDefinition[] = (
 				'Toggle uppercase SQL keywords and copy the formatted query.'
 			],
 			relatedSlugs: ['json-formatter', 'json-csv', 'text-diff']
+		},
+		{
+			slug: 'http-headers',
+			name: 'HTTP Header Parser',
+			shortName: 'HTTP Headers',
+			category: 'network-api',
+			description: 'Parse raw HTTP headers into a table with security & caching explanations.',
+			keywords: ['http', 'headers', 'cors', 'csp', 'cache-control', 'cookie', 'parse'],
+			seoTitle: 'HTTP Header Parser & Inspector | DevSpace',
+			seoDescription:
+				'Parse raw HTTP headers and inspect caching, CORS, and security directives locally.',
+			usageSteps: [
+				'Paste raw HTTP request or response headers from DevTools.',
+				'Inspect parsed key-value pairs and built-in directive hints.'
+			],
+			relatedSlugs: ['http-status', 'curl-converter', 'url-parser']
+		},
+		{
+			slug: 'cidr-calculator',
+			name: 'CIDR / IP Subnet',
+			shortName: 'CIDR Subnet',
+			category: 'network-api',
+			description: 'Calculate IPv4 network, broadcast, netmask, and usable host range from CIDR.',
+			keywords: ['cidr', 'ip', 'subnet', 'netmask', 'ipv4', 'network', 'devops', 'vpc'],
+			seoTitle: 'IPv4 CIDR & Subnet Calculator | DevSpace',
+			seoDescription:
+				'Compute IPv4 network address, broadcast, netmask, and host ranges from CIDR locally.',
+			usageSteps: [
+				'Enter an IPv4 CIDR block such as 192.168.1.0/24 or 10.0.0.0/16.',
+				'Copy network, broadcast, netmask, or usable IP bounds.'
+			],
+			relatedSlugs: ['chmod', 'number-base', 'url-parser']
+		},
+		{
+			slug: 'user-agent',
+			name: 'User-Agent Parser',
+			shortName: 'User-Agent',
+			category: 'network-api',
+			description:
+				'Identify browser, rendering engine, OS, and device type from User-Agent strings.',
+			keywords: ['user-agent', 'ua', 'browser', 'os', 'device', 'mobile', 'parse'],
+			seoTitle: 'User-Agent String Parser | DevSpace',
+			seoDescription:
+				'Parse browser, engine, OS, and device details from User-Agent strings locally.',
+			usageSteps: [
+				'Paste any User-Agent string or click "Use my browser UA".',
+				'Inspect parsed browser, engine, OS, and device class.'
+			],
+			relatedSlugs: ['http-headers', 'url-parser', 'http-status']
 		},
 
 		// Converters & Time
@@ -521,6 +692,38 @@ export const TOOLS: ToolDefinition[] = (
 				'Enter an integer to view synchronized conversions across all four bases.'
 			],
 			relatedSlugs: ['color-converter', 'timestamp-converter', 'hash-generator']
+		},
+		{
+			slug: 'qr-code',
+			name: 'QR Code Generator',
+			shortName: 'QR Code',
+			category: 'converters',
+			description: 'Generate scannable SVG and PNG QR codes locally for URLs and text.',
+			keywords: ['qr', 'qrcode', 'barcode', 'mobile', 'link', 'svg', 'png'],
+			seoTitle: 'Local QR Code Generator (SVG & PNG) | DevSpace',
+			seoDescription: 'Generate QR codes locally in your browser and download as SVG or PNG.',
+			usageSteps: [
+				'Enter a URL or text and select error correction level (L/M/Q/H).',
+				'Download the generated QR code as crisp SVG or PNG.'
+			],
+			relatedSlugs: ['url-encoder', 'url-parser', 'svg-preview']
+		},
+		{
+			slug: 'svg-preview',
+			name: 'SVG Preview & Data URI',
+			shortName: 'SVG Preview',
+			category: 'converters',
+			description:
+				'Preview SVG safely on light/dark checkerboards, minify, and export CSS Data URI.',
+			keywords: ['svg', 'preview', 'minify', 'optimize', 'data-uri', 'css', 'icon'],
+			seoTitle: 'SVG Preview, Minifier & CSS Data URI | DevSpace',
+			seoDescription:
+				'Preview sanitized SVG snippets, minify markup, and generate CSS Data URIs locally.',
+			usageSteps: [
+				'Paste an <svg>...</svg> snippet to preview safely.',
+				'Copy minified SVG or ready-to-use CSS background-image Data URI.'
+			],
+			relatedSlugs: ['xml-formatter', 'color-converter', 'qr-code']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/tools/${t.slug}` }));

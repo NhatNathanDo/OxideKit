@@ -1,16 +1,29 @@
 <script lang="ts">
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import {
+		getToolBySlug,
 		getToolsByCategory,
 		searchTools,
 		TOOL_CATEGORIES,
-		type ToolCategoryId
+		TOOLS,
+		type ToolCategoryId,
+		type ToolSlug
 	} from '#lib/registry/tools';
 	import { CATEGORY_ICONS, TOOL_ICONS } from '#lib/registry/icons';
+	import UiTooltip from '#lib/components/ui/UiTooltip.svelte';
 	import { Collapsible } from 'bits-ui';
 	import { slide } from 'svelte/transition';
-	import { ChevronRight, LayoutGrid, Search, X } from '@lucide/svelte';
+	import {
+		ChevronRight,
+		ChevronsDownUp,
+		ChevronsUpDown,
+		History,
+		LayoutGrid,
+		Search,
+		X
+	} from '@lucide/svelte';
 
 	interface Props {
 		open: boolean;
@@ -19,18 +32,84 @@
 
 	let { open, onClose }: Props = $props();
 
+	const RECENT_KEY = 'devspace:recent-slugs';
 	const currentPath = $derived(page.url.pathname);
 	let filter = $state('');
+
+	// Smart default: only open the active category (or first category on homepage)
 	let openGroups = $state<Record<ToolCategoryId, boolean>>({
 		'json-data': true,
-		encoding: true,
-		security: true,
-		'text-string': true,
-		'network-api': true,
-		converters: true
+		encoding: false,
+		security: false,
+		'text-string': false,
+		'network-api': false,
+		converters: false
 	});
 
+	let recentSlugs = $state<ToolSlug[]>([]);
+
+	// Load session-only recent tool slugs (zero user input stored)
+	$effect(() => {
+		if (!browser) return;
+		try {
+			const raw = sessionStorage.getItem(RECENT_KEY);
+			if (raw) {
+				const parsed: unknown = JSON.parse(raw);
+				if (Array.isArray(parsed)) {
+					recentSlugs = parsed
+						.filter(
+							(s): s is ToolSlug => typeof s === 'string' && Boolean(getToolBySlug(s as ToolSlug))
+						)
+						.slice(0, 4);
+				}
+			}
+		} catch {
+			// ignore
+		}
+	});
+
+	// Smart auto-expand active tool's category & record slug in session recents
+	$effect(() => {
+		const match = currentPath.match(/^\/tools\/([^/]+)$/);
+		if (!match) return;
+		const slug = match[1] as ToolSlug;
+		const activeTool = getToolBySlug(slug);
+		if (!activeTool) return;
+
+		// Ensure active tool's category is expanded automatically
+		if (!openGroups[activeTool.category]) {
+			openGroups = { ...openGroups, [activeTool.category]: true };
+		}
+
+		if (browser) {
+			const next = [slug, ...recentSlugs.filter((s) => s !== slug)].slice(0, 4);
+			recentSlugs = next;
+			try {
+				sessionStorage.setItem(RECENT_KEY, JSON.stringify(next));
+			} catch {
+				// ignore
+			}
+		}
+	});
+
+	const allExpanded = $derived(TOOL_CATEGORIES.every((c) => openGroups[c.id]));
+
+	function toggleAllGroups() {
+		const target = !allExpanded;
+		openGroups = {
+			'json-data': target,
+			encoding: target,
+			security: target,
+			'text-string': target,
+			'network-api': target,
+			converters: target
+		};
+	}
+
 	const filteredTools = $derived(filter.trim() ? searchTools(filter) : []);
+	const recentTools = $derived(
+		recentSlugs.map((s) => getToolBySlug(s)).filter((t): t is NonNullable<typeof t> => Boolean(t))
+	);
 </script>
 
 {#if open}
@@ -62,7 +141,7 @@
 		</button>
 	</div>
 
-	<!-- Pinned Top: All Tools + Filter -->
+	<!-- Pinned Top: All Tools + Filter + Expand/Collapse All -->
 	<div class="shrink-0 space-y-2 border-b border-[var(--border-hairline)] p-3">
 		<a
 			href={resolve('/')}
@@ -76,24 +155,40 @@
 				<LayoutGrid class="h-3.5 w-3.5" />
 				<span>All Tools</span>
 			</span>
-			<span class="font-mono text-[10px] text-[var(--text-muted)]">26</span>
+			<span class="font-mono text-[10px] text-[var(--text-muted)]">{TOOLS.length}</span>
 		</a>
 
-		<div class="relative">
-			<Search
-				class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
-			/>
-			<input
-				bind:value={filter}
-				type="search"
-				aria-label="Filter sidebar tools"
-				placeholder="Filter tools..."
-				class="wb-input h-8 w-full rounded-lg pr-2.5 pl-8 text-xs"
-			/>
+		<div class="flex items-center gap-1.5">
+			<div class="relative flex-1">
+				<Search
+					class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+				/>
+				<input
+					bind:value={filter}
+					type="search"
+					aria-label="Filter sidebar tools"
+					placeholder="Filter {TOOLS.length} tools..."
+					class="wb-input h-8 w-full rounded-lg pr-2.5 pl-8 text-xs"
+				/>
+			</div>
+			<UiTooltip text={allExpanded ? 'Collapse all' : 'Expand all'}>
+				<button
+					type="button"
+					onclick={toggleAllGroups}
+					aria-label={allExpanded ? 'Collapse all categories' : 'Expand all categories'}
+					class="wb-icon-btn h-8 w-8 shrink-0"
+				>
+					{#if allExpanded}
+						<ChevronsDownUp class="h-3.5 w-3.5" />
+					{:else}
+						<ChevronsUpDown class="h-3.5 w-3.5" />
+					{/if}
+				</button>
+			</UiTooltip>
 		</div>
 	</div>
 
-	<!-- Independently Scrollable Category Index -->
+	<!-- Independently Scrollable Smart Category Index -->
 	<nav class="flex-1 overflow-y-auto px-3 py-3">
 		{#if filter.trim()}
 			{#if filteredTools.length === 0}
@@ -126,17 +221,57 @@
 				</ul>
 			{/if}
 		{:else}
-			<div class="divide-y divide-[var(--border-hairline)]/70">
+			<!-- Session-Only Recent Tools (1-click return) -->
+			{#if recentTools.length > 0}
+				<div class="mb-3 border-b border-[var(--border-hairline)]/70 pb-3">
+					<div
+						class="mb-1.5 flex items-center gap-1.5 px-2 text-[10px] font-semibold tracking-wider text-[var(--text-muted)] uppercase"
+					>
+						<History class="h-3 w-3" />
+						<span>Recent</span>
+					</div>
+					<ul class="space-y-0.5">
+						{#each recentTools as tool (tool.slug)}
+							{@const href = `${resolve('/')}tools/${tool.slug}`}
+							{@const active = currentPath === tool.route}
+							{@const ToolIcon = TOOL_ICONS[tool.slug]}
+							<li>
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a
+									{href}
+									onclick={onClose}
+									class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors {active
+										? 'bg-[var(--bg-surface)] font-medium text-[var(--text-primary)] ring-1 ring-[var(--border-hairline)]'
+										: 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60 hover:text-[var(--text-primary)]'}"
+								>
+									<ToolIcon class="h-3 w-3 shrink-0 text-[var(--text-muted)]" />
+									<span class="truncate">{tool.shortName}</span>
+								</a>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/if}
+
+			<div class="divide-y divide-[var(--border-hairline)]/60">
 				{#each TOOL_CATEGORIES as category, catIdx (category.id)}
 					{@const tools = getToolsByCategory(category.id)}
 					{@const CatIcon = CATEGORY_ICONS[category.id]}
-					<div class={catIdx === 0 ? 'pb-3' : 'py-3'}>
+					{@const hasActiveTool = tools.some((t) => currentPath === t.route)}
+					<div class={catIdx === 0 ? 'pb-2.5' : 'py-2.5'}>
 						<Collapsible.Root bind:open={openGroups[category.id]}>
 							<Collapsible.Trigger
-								class="group flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)]/50 hover:text-[var(--text-primary)]"
+								class="group flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-[11px] font-semibold transition-colors hover:bg-[var(--bg-elevated)]/50 {hasActiveTool
+									? 'text-[var(--text-primary)]'
+									: 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}"
 							>
 								<span class="flex items-center gap-2">
-									<CatIcon class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+									<CatIcon
+										class="h-3.5 w-3.5 shrink-0 {hasActiveTool
+											? 'text-[var(--text-primary)]'
+											: 'text-[var(--text-muted)]'}"
+									/>
 									<span class="tracking-wide uppercase">{category.shortName}</span>
 								</span>
 								<span class="flex items-center gap-1.5">
