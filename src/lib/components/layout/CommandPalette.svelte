@@ -52,14 +52,14 @@
 		}
 	}
 
-	function categoryLabel(catId: string): string {
-		return TOOL_CATEGORIES.find((c) => c.id === catId)?.shortName ?? '';
-	}
+	const CATEGORY_LABELS: Record<string, string> = Object.fromEntries(
+		TOOL_CATEGORIES.map((c) => [c.id, c.shortName])
+	);
 </script>
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
-		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs" />
+		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/60" />
 		<Dialog.Content
 			onkeydown={handleKeydown}
 			class="wb-popover fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl outline-none"
@@ -115,7 +115,7 @@
 													{tool.name}
 												</span>
 												<span class="shrink-0 text-[11px] text-[var(--text-muted)]">
-													{categoryLabel(tool.category)}
+													{CATEGORY_LABELS[tool.category] ?? ''}
 												</span>
 											</div>
 										</div>

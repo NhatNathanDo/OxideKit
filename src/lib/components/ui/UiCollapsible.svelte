@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Collapsible } from 'bits-ui';
-	import { slide } from 'svelte/transition';
 
 	interface Props {
 		open: boolean;
@@ -18,11 +17,11 @@
 	</Collapsible.Trigger>
 	<Collapsible.Content forceMount>
 		{#snippet child({ props, open: isOpen })}
-			{#if isOpen}
-				<div {...props} transition:slide={{ duration: 150 }}>
+			<div {...props} class="wb-accordion" data-open={isOpen ? 'true' : 'false'} inert={!isOpen}>
+				<div class="wb-accordion-inner">
 					{@render children()}
 				</div>
-			{/if}
+			</div>
 		{/snippet}
 	</Collapsible.Content>
 </Collapsible.Root>

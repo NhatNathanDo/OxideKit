@@ -2,6 +2,7 @@
 	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { untrack } from 'svelte';
 	import {
 		getToolBySlug,
 		getToolsByCategory,
@@ -14,7 +15,6 @@
 	import { CATEGORY_ICONS, TOOL_ICONS } from '#lib/registry/icons';
 	import UiTooltip from '#lib/components/ui/UiTooltip.svelte';
 	import { Collapsible } from 'bits-ui';
-	import { slide } from 'svelte/transition';
 	import {
 		ChevronRight,
 		ChevronsDownUp,
@@ -33,6 +33,12 @@
 	let { open, onClose }: Props = $props();
 
 	const RECENT_KEY = 'oxidekit:recent-slugs';
+	const CATEGORIES_WITH_TOOLS = TOOL_CATEGORIES.map((category) => ({
+		category,
+		tools: getToolsByCategory(category.id),
+		icon: CATEGORY_ICONS[category.id]
+	}));
+
 	const currentPath = $derived(page.url.pathname);
 	let filter = $state('');
 
@@ -48,7 +54,7 @@
 
 	let recentSlugs = $state<ToolSlug[]>([]);
 
-	// Load session-only recent tool slugs (zero user input stored)
+	// Load session-only recent tool slugs once on mount
 	$effect(() => {
 		if (!browser) return;
 		try {
@@ -68,42 +74,39 @@
 		}
 	});
 
-	// Smart auto-expand active tool's category & record slug in session recents
+	// Only react to route changes — untrack openGroups & recentSlugs so manual collapse/Collapse All never fights back
 	$effect(() => {
-		const match = currentPath.match(/^\/tools\/([^/]+)$/);
+		const path = currentPath;
+		const match = path.match(/^\/tools\/([^/]+)$/);
 		if (!match) return;
 		const slug = match[1] as ToolSlug;
 		const activeTool = getToolBySlug(slug);
 		if (!activeTool) return;
 
-		// Ensure active tool's category is expanded automatically
-		if (!openGroups[activeTool.category]) {
-			openGroups = { ...openGroups, [activeTool.category]: true };
-		}
-
-		if (browser) {
-			const next = [slug, ...recentSlugs.filter((s) => s !== slug)].slice(0, 4);
-			recentSlugs = next;
-			try {
-				sessionStorage.setItem(RECENT_KEY, JSON.stringify(next));
-			} catch {
-				// ignore
+		untrack(() => {
+			if (!openGroups[activeTool.category]) {
+				openGroups[activeTool.category] = true;
 			}
-		}
+
+			if (browser) {
+				const next = [slug, ...recentSlugs.filter((s) => s !== slug)].slice(0, 4);
+				recentSlugs = next;
+				try {
+					sessionStorage.setItem(RECENT_KEY, JSON.stringify(next));
+				} catch {
+					// ignore
+				}
+			}
+		});
 	});
 
 	const allExpanded = $derived(TOOL_CATEGORIES.every((c) => openGroups[c.id]));
 
 	function toggleAllGroups() {
 		const target = !allExpanded;
-		openGroups = {
-			'json-data': target,
-			encoding: target,
-			security: target,
-			'text-string': target,
-			'network-api': target,
-			converters: target
-		};
+		for (const cat of TOOL_CATEGORIES) {
+			openGroups[cat.id] = target;
+		}
 	}
 
 	const filteredTools = $derived(filter.trim() ? searchTools(filter) : []);
@@ -117,13 +120,13 @@
 		type="button"
 		aria-label="Close navigation"
 		onclick={onClose}
-		class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden"
+		class="fixed inset-0 z-40 bg-black/60 lg:hidden"
 	></button>
 {/if}
 
 <aside
 	aria-label="Tool navigation"
-	class="fixed inset-y-0 left-0 z-50 flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)] transition-transform duration-150 lg:static lg:z-0 lg:translate-x-0 {open
+	class="fixed inset-y-0 left-0 z-50 flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)] transition-transform duration-150 will-change-transform lg:static lg:z-0 lg:translate-x-0 lg:will-change-auto {open
 		? 'translate-x-0'
 		: '-translate-x-full'}"
 >
@@ -188,8 +191,8 @@
 		</div>
 	</div>
 
-	<!-- Independently Scrollable Smart Category Index -->
-	<nav class="flex-1 overflow-y-auto px-3 py-3">
+	<!-- Independently Scrollable Smart Category Index (isolated layout containment) -->
+	<nav class="flex-1 overflow-y-auto px-3 py-3 [contain:layout_style]">
 		{#if filter.trim()}
 			{#if filteredTools.length === 0}
 				<div class="px-2 py-8 text-center text-xs text-[var(--text-muted)]">No matching tools</div>
@@ -255,10 +258,9 @@
 			{/if}
 
 			<div class="divide-y divide-[var(--border-hairline)]/60">
-				{#each TOOL_CATEGORIES as category, catIdx (category.id)}
-					{@const tools = getToolsByCategory(category.id)}
-					{@const CatIcon = CATEGORY_ICONS[category.id]}
+				{#each CATEGORIES_WITH_TOOLS as { category, tools, icon: CatIcon }, catIdx (category.id)}
 					{@const hasActiveTool = tools.some((t) => currentPath === t.route)}
+					{@const isGroupOpen = openGroups[category.id]}
 					<div class={catIdx === 0 ? 'pb-2.5' : 'py-2.5'}>
 						<Collapsible.Root bind:open={openGroups[category.id]}>
 							<Collapsible.Trigger
@@ -279,9 +281,7 @@
 										{tools.length}
 									</span>
 									<ChevronRight
-										class="h-3 w-3 text-[var(--text-muted)] transition-transform duration-150 {openGroups[
-											category.id
-										]
+										class="h-3 w-3 text-[var(--text-muted)] transition-transform duration-150 {isGroupOpen
 											? 'rotate-90'
 											: ''}"
 									/>
@@ -290,37 +290,42 @@
 
 							<Collapsible.Content forceMount>
 								{#snippet child({ props, open: isOpen })}
-									{#if isOpen}
-										<ul
-											{...props}
-											transition:slide={{ duration: 140 }}
-											class="mt-1.5 ml-3.5 space-y-0.5 border-l border-[var(--border-hairline)] pl-2.5"
-										>
-											{#each tools as tool (tool.slug)}
-												{@const href = `${resolve('/')}tools/${tool.slug}`}
-												{@const active = currentPath === tool.route}
-												{@const ToolIcon = TOOL_ICONS[tool.slug]}
-												<li>
-													<!-- eslint-disable svelte/no-navigation-without-resolve -->
-													<a
-														{href}
-														onclick={onClose}
-														class="relative flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] transition-colors {active
-															? 'bg-[var(--bg-surface)] font-medium text-[var(--text-primary)] shadow-xs ring-1 ring-[var(--border-hairline)]'
-															: 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60 hover:text-[var(--text-primary)]'}"
-													>
-														<ToolIcon
-															class="h-3.5 w-3.5 shrink-0 {active
-																? 'text-[var(--text-primary)]'
-																: 'text-[var(--text-muted)]'}"
-														/>
-														<span class="truncate">{tool.shortName}</span>
-													</a>
-													<!-- eslint-enable svelte/no-navigation-without-resolve -->
-												</li>
-											{/each}
-										</ul>
-									{/if}
+									<div
+										{...props}
+										class="wb-accordion"
+										data-open={isOpen ? 'true' : 'false'}
+										inert={!isOpen}
+									>
+										<div class="wb-accordion-inner">
+											<ul
+												class="mt-1.5 ml-3.5 space-y-0.5 border-l border-[var(--border-hairline)] pl-2.5"
+											>
+												{#each tools as tool (tool.slug)}
+													{@const href = `${resolve('/')}tools/${tool.slug}`}
+													{@const active = currentPath === tool.route}
+													{@const ToolIcon = TOOL_ICONS[tool.slug]}
+													<li>
+														<!-- eslint-disable svelte/no-navigation-without-resolve -->
+														<a
+															{href}
+															onclick={onClose}
+															class="relative flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] transition-colors {active
+																? 'bg-[var(--bg-surface)] font-medium text-[var(--text-primary)] shadow-xs ring-1 ring-[var(--border-hairline)]'
+																: 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60 hover:text-[var(--text-primary)]'}"
+														>
+															<ToolIcon
+																class="h-3.5 w-3.5 shrink-0 {active
+																	? 'text-[var(--text-primary)]'
+																	: 'text-[var(--text-muted)]'}"
+															/>
+															<span class="truncate">{tool.shortName}</span>
+														</a>
+														<!-- eslint-enable svelte/no-navigation-without-resolve -->
+													</li>
+												{/each}
+											</ul>
+										</div>
+									</div>
 								{/snippet}
 							</Collapsible.Content>
 						</Collapsible.Root>

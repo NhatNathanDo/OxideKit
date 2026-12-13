@@ -95,6 +95,32 @@ html.dark {
 	animation: pop-in 120ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Zero-reflow CSS Grid accordion — replaces JS transition:slide for 60/120fps expand/collapse */
+.wb-accordion {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 160ms cubic-bezier(0.2, 0, 0, 1),
+		opacity 120ms ease;
+}
+
+.wb-accordion[data-open='true'] {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.wb-accordion-inner {
+	overflow: hidden;
+	min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wb-accordion {
+		transition: none;
+	}
+}
+
 .wb-panel {
 	background-color: var(--bg-surface);
 	border: 1px solid var(--border-hairline);

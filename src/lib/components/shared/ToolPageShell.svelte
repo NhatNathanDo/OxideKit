@@ -2,7 +2,6 @@
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { Collapsible } from 'bits-ui';
-	import { slide } from 'svelte/transition';
 	import { getRelatedTools, SITE_URL, type ToolDefinition } from '#lib/registry/tools';
 	import { TOOL_ICONS } from '#lib/registry/icons';
 	import { ChevronDown, RotateCcw } from '@lucide/svelte';
@@ -95,17 +94,22 @@
 				</Collapsible.Trigger>
 				<Collapsible.Content forceMount>
 					{#snippet child({ props, open: isOpen })}
-						{#if isOpen}
-							<ol
-								{...props}
-								transition:slide={{ duration: 140 }}
-								class="mt-2 list-inside list-decimal space-y-1 pl-1 text-xs text-[var(--text-secondary)]"
-							>
-								{#each tool.usageSteps as step, idx (idx)}
-									<li>{step}</li>
-								{/each}
-							</ol>
-						{/if}
+						<div
+							{...props}
+							class="wb-accordion"
+							data-open={isOpen ? 'true' : 'false'}
+							inert={!isOpen}
+						>
+							<div class="wb-accordion-inner">
+								<ol
+									class="mt-2 list-inside list-decimal space-y-1 pl-1 text-xs text-[var(--text-secondary)]"
+								>
+									{#each tool.usageSteps as step, idx (idx)}
+										<li>{step}</li>
+									{/each}
+								</ol>
+							</div>
+						</div>
 					{/snippet}
 				</Collapsible.Content>
 			</Collapsible.Root>
