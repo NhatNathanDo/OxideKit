@@ -50,7 +50,11 @@ export type ToolSlug =
 	| 'css-clamp'
 	| 'image-base64'
 	| 'og-meta'
-	| 'pkce-generator';
+	| 'pkce-generator'
+	| 'data-to-sql'
+	| 'hex-binary'
+	| 'basic-auth'
+	| 'world-clock';
 
 export type ToolRoute = `/tools/${ToolSlug}`;
 
@@ -912,6 +916,70 @@ export const TOOLS: ToolDefinition[] = (
 				'Copy the S256 code_challenge or ready-to-use OAuth query parameters.'
 			],
 			relatedSlugs: ['jwt-decoder', 'crypto-cipher', 'id-generator']
+		},
+		{
+			slug: 'data-to-sql',
+			name: 'JSON / CSV → SQL & Markdown',
+			shortName: 'Data → SQL/MD',
+			category: 'json-data',
+			description: 'Convert JSON arrays or CSV into SQL INSERT statements and Markdown tables.',
+			keywords: ['sql', 'insert', 'markdown', 'table', 'json', 'csv', 'postgres', 'mysql'],
+			seoTitle: 'JSON & CSV to SQL INSERT and Markdown Table | OxideKit',
+			seoDescription:
+				'Convert JSON arrays or CSV datasets into escaped PostgreSQL/MySQL/SQLite INSERT statements and Markdown tables locally.',
+			usageSteps: [
+				'Paste a JSON array of objects or CSV with a header row.',
+				'Choose table name, SQL dialect, and copy SQL INSERT or Markdown table.'
+			],
+			relatedSlugs: ['json-csv', 'sql-formatter', 'markdown-preview']
+		},
+		{
+			slug: 'hex-binary',
+			name: 'Hex / Binary / ASCII',
+			shortName: 'Hex & Binary',
+			category: 'encoding',
+			description: 'Convert UTF-8 text to Hex, Hex Dump, 8-bit Binary, and Decimal bytes.',
+			keywords: ['hex', 'binary', 'ascii', 'hexdump', 'bytes', 'utf8', 'encode'],
+			seoTitle: 'Hex, Binary, ASCII & Hex Dump Converter | OxideKit',
+			seoDescription:
+				'Convert between UTF-8 text, hexadecimal, 8-bit binary, decimal bytes, and formatted hex dumps locally.',
+			usageSteps: [
+				'Choose Text, Hex, or Binary input mode.',
+				'Inspect synchronized Hex, Binary, Decimal, and 16-byte Hex Dump outputs.'
+			],
+			relatedSlugs: ['base64', 'unicode-inspector', 'number-base']
+		},
+		{
+			slug: 'basic-auth',
+			name: 'HTTP Basic Auth',
+			shortName: 'Basic Auth',
+			category: 'network-api',
+			description: 'Encode username:password into Authorization: Basic headers or decode tokens.',
+			keywords: ['basic', 'auth', 'http', 'header', 'authorization', 'base64', 'curl'],
+			seoTitle: 'HTTP Basic Auth Header Generator & Decoder | OxideKit',
+			seoDescription:
+				'Encode username and password into HTTP Authorization: Basic headers and cURL snippets or decode Basic tokens locally.',
+			usageSteps: [
+				'Switch between Encode and Decode mode.',
+				'Credentials stay in memory only and are never saved to browser storage.'
+			],
+			relatedSlugs: ['http-headers', 'curl-converter', 'base64']
+		},
+		{
+			slug: 'world-clock',
+			name: 'World Clock & Timezones',
+			shortName: 'World Clock',
+			category: 'converters',
+			description: 'Compare any instant or live clock across UTC, Vietnam, US, EU, and APAC zones.',
+			keywords: ['timezone', 'world', 'clock', 'utc', 'iso', 'vietnam', 'pst', 'est'],
+			seoTitle: 'Developer Timezone Matrix & World Clock | OxideKit',
+			seoDescription:
+				'Compare live or custom timestamps across UTC, Vietnam, Singapore, Tokyo, London, Berlin, New York, and San Francisco.',
+			usageSteps: [
+				'View live synchronized timezones or pause to scrub any custom Unix/ISO timestamp.',
+				'Click Copy on any timezone row to grab its formatted timestamp.'
+			],
+			relatedSlugs: ['timestamp-converter', 'cron-parser', 'id-generator']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/tools/${t.slug}` }));

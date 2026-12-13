@@ -26,6 +26,7 @@ import {
 	FolderTree,
 	GitCompareArrows,
 	Globe,
+	Globe2,
 	Hash,
 	Image,
 	KeyRound,
@@ -34,6 +35,7 @@ import {
 	Link2,
 	ListFilter,
 	Lock,
+	LockKeyhole,
 	MonitorSmartphone,
 	Network,
 	Palette,
@@ -46,6 +48,7 @@ import {
 	ShieldAlert,
 	ShieldCheck,
 	Sparkles,
+	Table2,
 	Terminal,
 	TextCursorInput,
 	Webhook
@@ -111,5 +114,9 @@ export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
 	'css-clamp': Ruler,
 	'image-base64': Image,
 	'og-meta': Share2,
-	'pkce-generator': ShieldAlert
+	'pkce-generator': ShieldAlert,
+	'data-to-sql': Table2,
+	'hex-binary': Binary,
+	'basic-auth': LockKeyhole,
+	'world-clock': Globe2
 };
