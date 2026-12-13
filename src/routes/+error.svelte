@@ -28,7 +28,7 @@
 				<Terminal class="h-3.5 w-3.5" />
 				<span>HTTP {page.status}</span>
 			</div>
-			<span class="font-mono text-[11px] text-[var(--text-faint)]">
+			<span class="font-mono text-[11px] text-[var(--text-muted)]">
 				{page.status === 404 ? 'NOT_FOUND' : 'RUNTIME_ERROR'}
 			</span>
 		</div>
@@ -51,7 +51,7 @@
 			</div>
 
 			<div class="mt-5 flex flex-wrap items-center gap-2">
-				<a href={resolve('/')} class="wb-btn-primary">
+				<a href={resolve('/')} class="wb-btn wb-btn-primary">
 					<Home class="h-3.5 w-3.5" />
 					<span>All tools</span>
 				</a>
@@ -65,7 +65,7 @@
 		<div
 			class="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-hairline)] px-4 py-3"
 		>
-			<span class="mr-1 text-[11px] text-[var(--text-faint)]">Jump to:</span>
+			<span class="mr-1 text-[11px] text-[var(--text-muted)]">Jump to:</span>
 			{#each quickLinks as item (item.slug)}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a href={toolHref(item.slug)} class="wb-btn h-6 px-2 text-[11px]">
