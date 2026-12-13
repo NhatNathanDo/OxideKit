@@ -1,6 +1,6 @@
 # OxideKit
 
-> **One workspace. Every developer utility you need.**
+> **One workspace. Every developer utility you need.** — Live at [oxidekit.vercel.app](https://oxidekit.vercel.app)
 
 A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**, **Svelte 5 (Runes)**, **TypeScript**, **Tailwind CSS 4**, and **`bits-ui`**. Every tool runs locally in your browser — no backend, no database, no login, and no user data ever leaves your machine.
 
