@@ -12,6 +12,7 @@ import {
 	Code2,
 	Compass,
 	Container,
+	Contrast,
 	Database,
 	FileBadge,
 	FileCheck2,
@@ -26,6 +27,7 @@ import {
 	GitCompareArrows,
 	Globe,
 	Hash,
+	Image,
 	KeyRound,
 	KeySquare,
 	Languages,
@@ -38,7 +40,10 @@ import {
 	QrCode,
 	Quote,
 	Regex,
+	Ruler,
+	Share2,
 	Shield,
+	ShieldAlert,
 	ShieldCheck,
 	Sparkles,
 	Terminal,
@@ -101,5 +106,10 @@ export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
 	'json-schema': FileCheck2,
 	'x509-decoder': FileBadge,
 	'id-generator': Hash,
-	'crypto-cipher': KeySquare
+	'crypto-cipher': KeySquare,
+	'contrast-checker': Contrast,
+	'css-clamp': Ruler,
+	'image-base64': Image,
+	'og-meta': Share2,
+	'pkce-generator': ShieldAlert
 };

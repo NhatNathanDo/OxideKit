@@ -45,7 +45,12 @@ export type ToolSlug =
 	| 'json-schema'
 	| 'x509-decoder'
 	| 'id-generator'
-	| 'crypto-cipher';
+	| 'crypto-cipher'
+	| 'contrast-checker'
+	| 'css-clamp'
+	| 'image-base64'
+	| 'og-meta'
+	| 'pkce-generator';
 
 export type ToolRoute = `/tools/${ToolSlug}`;
 
@@ -827,6 +832,86 @@ export const TOOLS: ToolDefinition[] = (
 				'All cryptographic operations run locally via Web Crypto API — secrets are never stored.'
 			],
 			relatedSlugs: ['hash-generator', 'jwt-decoder', 'password-generator']
+		},
+		{
+			slug: 'contrast-checker',
+			name: 'WCAG Contrast Checker',
+			shortName: 'Contrast',
+			category: 'converters',
+			description: 'Check WCAG 2.1 AA/AAA color contrast ratios between foreground and background.',
+			keywords: ['wcag', 'contrast', 'a11y', 'accessibility', 'color', 'aa', 'aaa'],
+			seoTitle: 'WCAG 2.1 Color Contrast Checker (AA/AAA) | OxideKit',
+			seoDescription:
+				'Calculate WCAG 2.1 contrast ratios and test AA/AAA compliance for normal and large text locally.',
+			usageSteps: [
+				'Pick or enter foreground and background HEX colors.',
+				'Review live contrast ratio and AA/AAA pass badges.'
+			],
+			relatedSlugs: ['color-converter', 'css-clamp', 'svg-preview']
+		},
+		{
+			slug: 'css-clamp',
+			name: 'CSS clamp() & PX ↔ REM',
+			shortName: 'CSS clamp()',
+			category: 'converters',
+			description: 'Generate fluid CSS clamp() typography formulas and convert PX ↔ REM.',
+			keywords: ['css', 'clamp', 'fluid', 'typography', 'px', 'rem', 'viewport', 'responsive'],
+			seoTitle: 'CSS clamp() Fluid Calculator & PX/REM Converter | OxideKit',
+			seoDescription:
+				'Generate responsive CSS clamp() formulas from min/max viewport widths and convert PX to REM locally.',
+			usageSteps: [
+				'Enter min/max sizes (px) and min/max viewport widths (px).',
+				'Copy the generated clamp() expression or convert quick PX/REM values.'
+			],
+			relatedSlugs: ['contrast-checker', 'color-converter', 'svg-preview']
+		},
+		{
+			slug: 'image-base64',
+			name: 'Image ↔ Base64 / Data URI',
+			shortName: 'Image Base64',
+			category: 'encoding',
+			description: 'Encode images to Base64 Data URIs or decode Data URIs to preview and download.',
+			keywords: ['image', 'base64', 'data-uri', 'png', 'webp', 'svg', 'css', 'encode'],
+			seoTitle: 'Image to Base64 & Data URI Converter | OxideKit',
+			seoDescription:
+				'Convert PNG, JPEG, WebP, or SVG images to Base64 Data URIs and CSS/HTML snippets 100% locally.',
+			usageSteps: [
+				'Upload an image file or paste a data:image/*;base64,... string.',
+				'Copy the Data URI, CSS url(), or HTML <img> snippet.'
+			],
+			relatedSlugs: ['base64', 'svg-preview', 'qr-code']
+		},
+		{
+			slug: 'og-meta',
+			name: 'Open Graph & Meta Preview',
+			shortName: 'OG Meta Tags',
+			category: 'network-api',
+			description: 'Generate Open Graph & Twitter Card meta tags with live social card preview.',
+			keywords: ['og', 'open-graph', 'meta', 'seo', 'twitter', 'social', 'preview', 'html'],
+			seoTitle: 'Open Graph & Twitter Card Meta Tag Generator | OxideKit',
+			seoDescription:
+				'Build SEO meta tags, Open Graph, and Twitter Card markup with live social link preview locally.',
+			usageSteps: [
+				'Fill in page title, description, canonical URL, and preview image URL.',
+				'Inspect the social card preview and copy the escaped HTML <meta> tags.'
+			],
+			relatedSlugs: ['url-parser', 'html-entities', 'http-headers']
+		},
+		{
+			slug: 'pkce-generator',
+			name: 'OAuth2 PKCE Generator',
+			shortName: 'OAuth2 PKCE',
+			category: 'security',
+			description: 'Generate RFC 7636 code_verifier and S256 code_challenge pairs locally.',
+			keywords: ['pkce', 'oauth', 'oauth2', 'oidc', 's256', 'code_challenge', 'code_verifier'],
+			seoTitle: 'OAuth 2.0 PKCE Code Verifier & S256 Challenge Generator | OxideKit',
+			seoDescription:
+				'Generate RFC 7636 PKCE code_verifier and SHA-256 code_challenge pairs locally using Web Crypto API.',
+			usageSteps: [
+				'Click Regenerate or enter an existing code_verifier (43–128 chars).',
+				'Copy the S256 code_challenge or ready-to-use OAuth query parameters.'
+			],
+			relatedSlugs: ['jwt-decoder', 'crypto-cipher', 'id-generator']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/tools/${t.slug}` }));
