@@ -222,8 +222,8 @@ html.dark {
 	tab-size: 2;
 }
 
-textarea.code-editor:not(.break-all) {
-	white-space: pre;
-	overflow-wrap: normal;
-	overflow-x: auto;
+textarea.code-editor {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	word-break: break-all;
 }
