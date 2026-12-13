@@ -1,0 +1,58 @@
+<script lang="ts">
+	import './layout.css';
+	import { onMount, type Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
+	import { fade } from 'svelte/transition';
+	import { Tooltip } from 'bits-ui';
+	import { theme } from '#lib/stores/theme.svelte';
+	import Header from '#lib/components/layout/Header.svelte';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
+	import CommandPalette from '#lib/components/layout/CommandPalette.svelte';
+
+	let { children }: { children: Snippet } = $props();
+
+	let searchOpen = $state(false);
+	let sidebarOpen = $state(false);
+	let mainEl: HTMLElement | undefined = $state();
+
+	onMount(() => {
+		theme.init();
+	});
+
+	afterNavigate(() => {
+		mainEl?.scrollTo({ top: 0, behavior: 'instant' });
+	});
+
+	function handleGlobalKeydown(event: KeyboardEvent) {
+		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			searchOpen = !searchOpen;
+		}
+	}
+</script>
+
+<svelte:window onkeydown={handleGlobalKeydown} />
+
+<Tooltip.Provider>
+	<div class="flex h-screen flex-col overflow-hidden bg-[var(--bg-canvas)]">
+		<Header
+			onOpenSearch={() => (searchOpen = true)}
+			onToggleSidebar={() => (sidebarOpen = !sidebarOpen)}
+		/>
+
+		<div class="flex min-h-0 flex-1 overflow-hidden">
+			<Sidebar open={sidebarOpen} onClose={() => (sidebarOpen = false)} />
+
+			<main bind:this={mainEl} class="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-7">
+				{#key page.url.pathname}
+					<div in:fade={{ duration: 110 }} class="min-h-full">
+						{@render children()}
+					</div>
+				{/key}
+			</main>
+		</div>
+	</div>
+
+	<CommandPalette bind:open={searchOpen} />
+</Tooltip.Provider>
