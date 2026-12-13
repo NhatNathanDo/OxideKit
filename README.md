@@ -1,54 +1,161 @@
-# sv
+# DevSpace
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+> **One workspace. Every developer utility you need.**
 
-## Creating a project
+A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**, **Svelte 5 (Runes)**, **TypeScript**, **Tailwind CSS 4**, and **`bits-ui`**. Every tool runs locally in your browser — no backend, no database, no login, and no user data ever leaves your machine.
 
-If you're seeing this, you've probably already done this step. Congrats!
+---
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Highlights
 
-To recreate this project with the same configuration:
+- **38 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
+- **100% client-side privacy**: zero network calls for tool processing; Web Crypto API for hashing/HMAC/UUID/password generation; isolated Web Worker with 2s ReDoS timeout for regex evaluation.
+- **Session-only draft cache**: inputs are preserved across `F5` refreshes via `sessionStorage` and automatically cleared when the tab closes (sensitive fields like JWT secrets and generated passwords are never cached).
+- **Smart navigation**: `Cmd/Ctrl + K` global command palette, auto-expanding sidebar with session recents and instant filter, light & dark carbon theme.
+- **Spec-Driven & TDD**: backed by full BRD, SRS, TDD specifications (`docs/specs/`) and Vitest unit tests for every tool engine.
 
-```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" vitest="usages:unit" sveltekit-adapter="adapter:vercel" --install npm /home/nathando/projects/devspace
-```
+---
 
-## Adding features
+## Included Tools (38)
 
-Add features to your project with `sv add`:
+### JSON & Data (9)
 
-```sh
-npx sv add
-```
+| Tool                    | Route                   | Description                                                            |
+| :---------------------- | :---------------------- | :--------------------------------------------------------------------- |
+| JSON Formatter          | `/tools/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors |
+| JSON Diff               | `/tools/json-diff`      | Semantic comparison of two JSON documents                              |
+| JSON Tree Viewer        | `/tools/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy      |
+| JSON → TypeScript       | `/tools/json-to-ts`     | Generate TypeScript `interface` / `type` definitions from JSON         |
+| JSON Stringify / Escape | `/tools/json-stringify` | Escape raw strings into JSON literals and unescape back                |
+| JSON ↔ YAML             | `/tools/json-yaml`      | Bidirectional JSON and YAML conversion                                 |
+| JSON ↔ CSV              | `/tools/json-csv`       | Convert arrays of objects to CSV and parse CSV back to JSON            |
+| `.env` ↔ JSON           | `/tools/env-json`       | Convert `.env` key-value files to JSON and back                        |
+| XML Formatter           | `/tools/xml-formatter`  | Pretty-print and minify XML documents                                  |
 
-For example, to add Tailwind CSS:
+### Encoding & Tokens (5)
 
-```sh
-npx sv add tailwindcss
-```
+| Tool              | Route                      | Description                                                                               |
+| :---------------- | :------------------------- | :---------------------------------------------------------------------------------------- |
+| JWT Debugger      | `/tools/jwt-decoder`       | Decode JWT header/payload, inspect `exp`/`iat`/`nbf`, sign & verify HS256/384/512 locally |
+| Base64            | `/tools/base64`            | UTF-8 safe Base64 and URL-safe Base64 encode/decode                                       |
+| URL Encoder       | `/tools/url-encoder`       | `encodeURIComponent` / `encodeURI` encode and decode                                      |
+| HTML Entities     | `/tools/html-entities`     | Encode and decode named and numeric HTML entities                                         |
+| Unicode Inspector | `/tools/unicode-inspector` | Inspect code points (`U+XXXX`), UTF-8 bytes, escapes, and invisible characters            |
 
-## Developing
+### Security & Crypto (3)
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+| Tool               | Route                       | Description                                                                   |
+| :----------------- | :-------------------------- | :---------------------------------------------------------------------------- |
+| Hash Generator     | `/tools/hash-generator`     | MD5, SHA-1, SHA-256, and SHA-512 hashes (Web Crypto API)                      |
+| UUID Generator     | `/tools/uuid-generator`     | Bulk cryptographically random UUID v4 generation                              |
+| Password Generator | `/tools/password-generator` | CSPRNG password generator with configurable length, charset, and entropy bits |
 
-```sh
+### Text & Regex (7)
+
+| Tool             | Route                     | Description                                                                             |
+| :--------------- | :------------------------ | :-------------------------------------------------------------------------------------- |
+| Regex Tester     | `/tools/regex-tester`     | Live match highlights, capture groups, replacement preview, 2s ReDoS Web Worker timeout |
+| Text Diff        | `/tools/text-diff`        | Line-by-line text comparison with unified diff highlighting                             |
+| Case Converter   | `/tools/case-converter`   | `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, and more        |
+| Text Counter     | `/tools/text-counter`     | Characters, words, sentences, lines, UTF-8 bytes, and reading time                      |
+| Line Tools       | `/tools/line-tools`       | Sort, deduplicate, trim, reverse, and filter lines                                      |
+| Markdown Preview | `/tools/markdown-preview` | Live GitHub-flavored Markdown preview with sanitized HTML output                        |
+| Lorem Ipsum      | `/tools/lorem-generator`  | Generate placeholder paragraphs, sentences, or words                                    |
+
+### Network & DevOps (7)
+
+| Tool                 | Route                    | Description                                                                   |
+| :------------------- | :----------------------- | :---------------------------------------------------------------------------- |
+| URL Parser           | `/tools/url-parser`      | Break down protocol, host, path, hash, and query parameters                   |
+| HTTP Status Codes    | `/tools/http-status`     | Searchable reference for 1xx–5xx HTTP status codes                            |
+| HTTP Header Parser   | `/tools/http-headers`    | Parse raw HTTP headers with security header diagnostics                       |
+| cURL Converter       | `/tools/curl-converter`  | Convert cURL commands into JavaScript `fetch`, Go, or PHP                     |
+| User-Agent Parser    | `/tools/user-agent`      | Detect browser, engine, OS, and device type from User-Agent strings           |
+| Chmod Calculator     | `/tools/chmod`           | Interactive Unix permissions matrix (octal, symbolic, `chmod` command)        |
+| IPv4 CIDR Calculator | `/tools/cidr-calculator` | Subnet mask, network/broadcast address, usable host range, RFC 1918 detection |
+
+### Converters & Media (7)
+
+| Tool                    | Route                        | Description                                                                   |
+| :---------------------- | :--------------------------- | :---------------------------------------------------------------------------- |
+| Unix Timestamp          | `/tools/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time   |
+| Cron Parser             | `/tools/cron-parser`         | Human-readable cron explanation and upcoming execution schedule               |
+| Color Converter         | `/tools/color-converter`     | Convert between HEX, RGB, and HSL with live swatch preview                    |
+| Number Base             | `/tools/number-base`         | Convert arbitrary-precision integers between BIN, OCT, DEC, and HEX           |
+| SQL Formatter           | `/tools/sql-formatter`       | Format SQL queries with dialect presets (Standard, PostgreSQL, MySQL, SQLite) |
+| QR Code Generator       | `/tools/qr-code`             | Generate QR codes locally with ECC levels and PNG/SVG download                |
+| SVG Preview & Optimizer | `/tools/svg-preview`         | Sanitized live SVG preview, minification, and byte savings report             |
+
+---
+
+## Tech Stack
+
+- **Framework**: SvelteKit 3 + Svelte 5 (Runes)
+- **Language**: TypeScript 6 (strict mode)
+- **Styling**: Tailwind CSS 4 + pure-carbon custom theme
+- **UI Primitives**: [`bits-ui`](https://bits-ui.com) + [`@lucide/svelte`](https://lucide.dev)
+- **Testing**: Vitest 5 (77 unit tests across 38 test suites)
+- **Deployment**: `@sveltejs/adapter-vercel` (fully statically prerendered)
+
+---
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+### Scripts
 
-To create a production version of your app:
+| Command           | Description                                          |
+| :---------------- | :--------------------------------------------------- |
+| `npm run dev`     | Start local Vite dev server                          |
+| `npm test`        | Run Vitest unit test suite                           |
+| `npm run check`   | Run `svelte-check` TypeScript & Svelte diagnostics   |
+| `npm run lint`    | Run Prettier check + ESLint                          |
+| `npm run format`  | Format codebase with Prettier                        |
+| `npm run build`   | Build and statically prerender all routes for Vercel |
+| `npm run preview` | Preview production build locally                     |
 
-```sh
-npm run build
+---
+
+## Project Structure
+
+```text
+devspace/
+├── docs/specs/                # BRD, SRS, TDD, and feature spec templates
+├── .agents/skills/            # Spec-Driven, TDD, and tool-authoring skills
+├── src/
+│   ├── lib/
+│   │   ├── components/
+│   │   │   ├── layout/        # Header, Smart Sidebar, CommandPalette
+│   │   │   ├── shared/        # ToolPageShell, WorkbenchCard, CopyButton
+│   │   │   ├── tools/         # Tool-specific sub-components
+│   │   │   └── ui/            # bits-ui wrappers (Select, Switch, Tabs, Slider, ...)
+│   │   ├── registry/          # Typed 38-tool registry, icons, search
+│   │   ├── stores/            # Theme & sessionStorage draft cache
+│   │   └── tools/<slug>/      # Pure TypeScript engine.ts + engine.spec.ts
+│   └── routes/
+│       ├── +layout.svelte     # Persistent app shell
+│       ├── +page.svelte       # Tool catalog homepage
+│       ├── +error.svelte      # Clean carbon 404/error page
+│       ├── sitemap.xml/       # Prerendered XML sitemap
+│       └── tools/<slug>/      # Prerendered tool workspaces
+└── svelte.config.js           # Static prerender + Vercel adapter
 ```
 
-You can preview the production build with `npm run preview`.
+---
+
+## Deployment (Vercel)
+
+This project uses `@sveltejs/adapter-vercel` with `export const prerender = true` enabled at the root layout. Push to GitHub and import the repository in Vercel — no environment variables, database, or serverless configuration required.
+
+---
+
+## License
+
+MIT
