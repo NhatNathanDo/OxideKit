@@ -8,47 +8,57 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ## Highlights
 
-- **38 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
-- **100% client-side privacy**: zero network calls for tool processing; Web Crypto API for hashing/HMAC/UUID/password generation; isolated Web Worker with 2s ReDoS timeout for regex evaluation.
-- **Session-only draft cache**: inputs are preserved across `F5` refreshes via `sessionStorage` and automatically cleared when the tab closes (sensitive fields like JWT secrets and generated passwords are never cached).
-- **Smart navigation**: `Cmd/Ctrl + K` global command palette, auto-expanding sidebar with session recents and instant filter, light & dark carbon theme.
-- **Spec-Driven & TDD**: backed by full BRD, SRS, TDD specifications (`docs/specs/`) and Vitest unit tests for every tool engine.
+- **53 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
+- **100% client-side privacy**: zero network calls for tool processing; Web Crypto API for AES-256-GCM, HMAC, PKCE, hashing, UUID/ULID/NanoID, and password generation; isolated Web Worker with 2s ReDoS timeout for regex evaluation.
+- **Session-only draft cache**: non-sensitive inputs are preserved across `F5` refreshes via debounced `sessionStorage` and automatically cleared when the tab closes (secrets, passphrases, and credentials are never cached).
+- **60fps Smart Navigation**: `Cmd/Ctrl + K` global command palette, zero-reflow CSS Grid auto-expanding sidebar with session recents and instant filter, light & dark pure-carbon theme.
+- **Spec-Driven & TDD**: backed by BRD, SRS, TDD, and feature specs (`docs/specs/`) and **111 Vitest unit tests** across 53 suites.
 
 ---
 
-## Included Tools (38)
+## Included Tools (53)
 
-### JSON & Data (9)
+### JSON & Data (12)
 
-| Tool                    | Route                   | Description                                                            |
-| :---------------------- | :---------------------- | :--------------------------------------------------------------------- |
-| JSON Formatter          | `/tools/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors |
-| JSON Diff               | `/tools/json-diff`      | Semantic comparison of two JSON documents                              |
-| JSON Tree Viewer        | `/tools/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy      |
-| JSON → TypeScript       | `/tools/json-to-ts`     | Generate TypeScript `interface` / `type` definitions from JSON         |
-| JSON Stringify / Escape | `/tools/json-stringify` | Escape raw strings into JSON literals and unescape back                |
-| JSON ↔ YAML             | `/tools/json-yaml`      | Bidirectional JSON and YAML conversion                                 |
-| JSON ↔ CSV              | `/tools/json-csv`       | Convert arrays of objects to CSV and parse CSV back to JSON            |
-| `.env` ↔ JSON           | `/tools/env-json`       | Convert `.env` key-value files to JSON and back                        |
-| XML Formatter           | `/tools/xml-formatter`  | Pretty-print and minify XML documents                                  |
+| Tool                        | Route                   | Description                                                                           |
+| :-------------------------- | :---------------------- | :------------------------------------------------------------------------------------ |
+| JSON Formatter              | `/tools/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors                |
+| JSON Diff                   | `/tools/json-diff`      | Semantic comparison of two JSON documents                                             |
+| JSON Tree Viewer            | `/tools/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy                     |
+| JSON → TypeScript           | `/tools/json-to-ts`     | Generate TypeScript `interface` / `type` definitions from JSON                        |
+| JSON Schema Generator       | `/tools/json-schema`    | Infer Draft 2020-12 JSON Schema with email/UUID/URI/date-time detection               |
+| JSON Stringify / Escape     | `/tools/json-stringify` | Escape raw strings into JSON literals and unescape back                               |
+| JSON ↔ YAML                 | `/tools/json-yaml`      | Bidirectional JSON and YAML conversion                                                |
+| JSON ↔ CSV                  | `/tools/json-csv`       | Convert arrays of objects to CSV and parse CSV back to JSON                           |
+| JSON / CSV → SQL & Markdown | `/tools/data-to-sql`    | Convert JSON arrays or CSV into SQL `INSERT` statements and Markdown tables           |
+| TOML ↔ JSON / YAML          | `/tools/toml-converter` | Bidirectional TOML, JSON, and YAML config conversion (`Cargo.toml`, `pyproject.toml`) |
+| `.env` ↔ JSON               | `/tools/env-json`       | Convert `.env` key-value files to JSON and back                                       |
+| XML Formatter               | `/tools/xml-formatter`  | Pretty-print and minify XML documents                                                 |
 
-### Encoding & Tokens (5)
+### Encoding & Tokens (7)
 
-| Tool              | Route                      | Description                                                                               |
-| :---------------- | :------------------------- | :---------------------------------------------------------------------------------------- |
-| JWT Debugger      | `/tools/jwt-decoder`       | Decode JWT header/payload, inspect `exp`/`iat`/`nbf`, sign & verify HS256/384/512 locally |
-| Base64            | `/tools/base64`            | UTF-8 safe Base64 and URL-safe Base64 encode/decode                                       |
-| URL Encoder       | `/tools/url-encoder`       | `encodeURIComponent` / `encodeURI` encode and decode                                      |
-| HTML Entities     | `/tools/html-entities`     | Encode and decode named and numeric HTML entities                                         |
-| Unicode Inspector | `/tools/unicode-inspector` | Inspect code points (`U+XXXX`), UTF-8 bytes, escapes, and invisible characters            |
+| Tool                      | Route                      | Description                                                                               |
+| :------------------------ | :------------------------- | :---------------------------------------------------------------------------------------- |
+| JWT Debugger              | `/tools/jwt-decoder`       | Decode JWT header/payload, inspect `exp`/`iat`/`nbf`, sign & verify HS256/384/512 locally |
+| Base64                    | `/tools/base64`            | UTF-8 safe Base64 and URL-safe Base64 encode/decode                                       |
+| Image ↔ Base64 / Data URI | `/tools/image-base64`      | Encode images to Base64 Data URIs or decode Data URIs to preview & download               |
+| Hex / Binary / ASCII      | `/tools/hex-binary`        | Convert UTF-8 text ↔ Hex, 16-byte Hex Dump, 8-bit Binary, and Decimal bytes               |
+| URL Encoder               | `/tools/url-encoder`       | `encodeURIComponent` / `encodeURI` encode and decode                                      |
+| HTML Entities             | `/tools/html-entities`     | Encode and decode named and numeric HTML entities                                         |
+| Unicode Inspector         | `/tools/unicode-inspector` | Inspect code points (`U+XXXX`), UTF-8 bytes, escapes, and invisible characters            |
 
-### Security & Crypto (3)
+### Security & Crypto (8)
 
-| Tool               | Route                       | Description                                                                   |
-| :----------------- | :-------------------------- | :---------------------------------------------------------------------------- |
-| Hash Generator     | `/tools/hash-generator`     | MD5, SHA-1, SHA-256, and SHA-512 hashes (Web Crypto API)                      |
-| UUID Generator     | `/tools/uuid-generator`     | Bulk cryptographically random UUID v4 generation                              |
-| Password Generator | `/tools/password-generator` | CSPRNG password generator with configurable length, charset, and entropy bits |
+| Tool                    | Route                       | Description                                                                             |
+| :---------------------- | :-------------------------- | :-------------------------------------------------------------------------------------- |
+| Hash Generator          | `/tools/hash-generator`     | MD5, SHA-1, SHA-256, and SHA-512 hashes (Web Crypto API)                                |
+| AES-GCM & HMAC          | `/tools/crypto-cipher`      | AES-256-GCM (PBKDF2) encryption/decryption and HMAC-SHA256/384/512 webhook signing      |
+| X.509 PEM Decoder       | `/tools/x509-decoder`       | Inspect SSL/TLS PEM certificates, Subject/Issuer, SANs, expiry, and SHA-256 fingerprint |
+| OAuth2 PKCE Generator   | `/tools/pkce-generator`     | RFC 7636 `code_verifier` and `S256` `code_challenge` generator                          |
+| ULID / NanoID / UUID v7 | `/tools/id-generator`       | Sortable ULID, RFC 9562 UUID v7, custom NanoID generator + timestamp decoder            |
+| UUID Generator          | `/tools/uuid-generator`     | Bulk cryptographically random UUID v4 generation                                        |
+| Password Generator      | `/tools/password-generator` | CSPRNG password generator with configurable length, charset, and entropy bits           |
+| Chmod Calculator        | `/tools/chmod`              | Interactive Unix permissions matrix (octal, symbolic, `chmod` command)                  |
 
 ### Text & Regex (7)
 
@@ -62,29 +72,34 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 | Markdown Preview | `/tools/markdown-preview` | Live GitHub-flavored Markdown preview with sanitized HTML output                        |
 | Lorem Ipsum      | `/tools/lorem-generator`  | Generate placeholder paragraphs, sentences, or words                                    |
 
-### Network & DevOps (7)
+### Network & DevOps (10)
 
-| Tool                 | Route                    | Description                                                                   |
-| :------------------- | :----------------------- | :---------------------------------------------------------------------------- |
-| URL Parser           | `/tools/url-parser`      | Break down protocol, host, path, hash, and query parameters                   |
-| HTTP Status Codes    | `/tools/http-status`     | Searchable reference for 1xx–5xx HTTP status codes                            |
-| HTTP Header Parser   | `/tools/http-headers`    | Parse raw HTTP headers with security header diagnostics                       |
-| cURL Converter       | `/tools/curl-converter`  | Convert cURL commands into JavaScript `fetch`, Go, or PHP                     |
-| User-Agent Parser    | `/tools/user-agent`      | Detect browser, engine, OS, and device type from User-Agent strings           |
-| Chmod Calculator     | `/tools/chmod`           | Interactive Unix permissions matrix (octal, symbolic, `chmod` command)        |
-| IPv4 CIDR Calculator | `/tools/cidr-calculator` | Subnet mask, network/broadcast address, usable host range, RFC 1918 detection |
+| Tool                      | Route                    | Description                                                                   |
+| :------------------------ | :----------------------- | :---------------------------------------------------------------------------- |
+| URL Parser                | `/tools/url-parser`      | Break down protocol, host, path, hash, and query parameters                   |
+| HTTP Status Codes         | `/tools/http-status`     | Searchable reference for 1xx–5xx HTTP status codes                            |
+| HTTP Header Parser        | `/tools/http-headers`    | Parse raw HTTP headers with security header diagnostics                       |
+| HTTP Basic Auth           | `/tools/basic-auth`      | Encode `user:pass` into `Authorization: Basic` + cURL or decode Basic tokens  |
+| cURL Converter            | `/tools/curl-converter`  | Convert cURL commands into JavaScript `fetch`, Go, or PHP                     |
+| Docker Run → Compose      | `/tools/docker-compose`  | Convert `docker run` CLI flags into clean `docker-compose.yml`                |
+| Open Graph & Meta Preview | `/tools/og-meta`         | Generate SEO/OG/Twitter Card `<meta>` tags with live social card preview      |
+| SQL Formatter             | `/tools/sql-formatter`   | Format SQL queries with dialect presets (Standard, PostgreSQL, MySQL, SQLite) |
+| IPv4 CIDR Calculator      | `/tools/cidr-calculator` | Subnet mask, network/broadcast address, usable host range, RFC 1918 detection |
+| User-Agent Parser         | `/tools/user-agent`      | Detect browser, engine, OS, and device type from User-Agent strings           |
 
-### Converters & Media (7)
+### Converters & Media (9)
 
-| Tool                    | Route                        | Description                                                                   |
-| :---------------------- | :--------------------------- | :---------------------------------------------------------------------------- |
-| Unix Timestamp          | `/tools/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time   |
-| Cron Parser             | `/tools/cron-parser`         | Human-readable cron explanation and upcoming execution schedule               |
-| Color Converter         | `/tools/color-converter`     | Convert between HEX, RGB, and HSL with live swatch preview                    |
-| Number Base             | `/tools/number-base`         | Convert arbitrary-precision integers between BIN, OCT, DEC, and HEX           |
-| SQL Formatter           | `/tools/sql-formatter`       | Format SQL queries with dialect presets (Standard, PostgreSQL, MySQL, SQLite) |
-| QR Code Generator       | `/tools/qr-code`             | Generate QR codes locally with ECC levels and PNG/SVG download                |
-| SVG Preview & Optimizer | `/tools/svg-preview`         | Sanitized live SVG preview, minification, and byte savings report             |
+| Tool                     | Route                        | Description                                                                   |
+| :----------------------- | :--------------------------- | :---------------------------------------------------------------------------- |
+| Unix Timestamp           | `/tools/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time   |
+| World Clock & Timezones  | `/tools/world-clock`         | Compare live or custom timestamps across UTC, Vietnam, US, EU, and APAC zones |
+| Cron Parser              | `/tools/cron-parser`         | Human-readable cron explanation and upcoming execution schedule               |
+| Color Converter          | `/tools/color-converter`     | Convert between HEX, RGB, and HSL with live swatch preview                    |
+| WCAG Contrast Checker    | `/tools/contrast-checker`    | Check WCAG 2.1 AA/AAA color contrast ratios with live text preview            |
+| CSS `clamp()` & PX ↔ REM | `/tools/css-clamp`           | Fluid responsive `clamp()` calculator and quick PX ↔ REM converter            |
+| Number Base              | `/tools/number-base`         | Convert arbitrary-precision integers between BIN, OCT, DEC, and HEX           |
+| QR Code Generator        | `/tools/qr-code`             | Generate QR codes locally with ECC levels and PNG/SVG download                |
+| SVG Preview & Data URI   | `/tools/svg-preview`         | Sanitized live SVG preview, minification, and CSS Data URI export             |
 
 ---
 
@@ -94,8 +109,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 - **Language**: TypeScript 6 (strict mode)
 - **Styling**: Tailwind CSS 4 + pure-carbon custom theme
 - **UI Primitives**: [`bits-ui`](https://bits-ui.com) + [`@lucide/svelte`](https://lucide.dev)
-- **Testing**: Vitest 5 (77 unit tests across 38 test suites)
-- **Deployment**: `@sveltejs/adapter-vercel` (fully statically prerendered)
+- **Testing**: Vitest 5 (**111 unit tests across 53 test suites**)
+- **Deployment**: `@sveltejs/adapter-vercel` (55 statically prerendered routes)
 
 ---
 
@@ -120,33 +135,6 @@ npm run dev
 | `npm run format`  | Format codebase with Prettier                        |
 | `npm run build`   | Build and statically prerender all routes for Vercel |
 | `npm run preview` | Preview production build locally                     |
-
----
-
-## Project Structure
-
-```text
-oxidekit/
-├── docs/specs/                # BRD, SRS, TDD, and feature spec templates
-├── .agents/skills/            # Spec-Driven, TDD, and tool-authoring skills
-├── src/
-│   ├── lib/
-│   │   ├── components/
-│   │   │   ├── layout/        # Header, Smart Sidebar, CommandPalette
-│   │   │   ├── shared/        # ToolPageShell, WorkbenchCard, CopyButton
-│   │   │   ├── tools/         # Tool-specific sub-components
-│   │   │   └── ui/            # bits-ui wrappers (Select, Switch, Tabs, Slider, ...)
-│   │   ├── registry/          # Typed 38-tool registry, icons, search
-│   │   ├── stores/            # Theme & sessionStorage draft cache
-│   │   └── tools/<slug>/      # Pure TypeScript engine.ts + engine.spec.ts
-│   └── routes/
-│       ├── +layout.svelte     # Persistent app shell
-│       ├── +page.svelte       # Tool catalog homepage
-│       ├── +error.svelte      # Clean carbon 404/error page
-│       ├── sitemap.xml/       # Prerendered XML sitemap
-│       └── tools/<slug>/      # Prerendered tool workspaces
-└── svelte.config.js           # Static prerender + Vercel adapter
-```
 
 ---
 
