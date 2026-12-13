@@ -1,0 +1,17 @@
+{
+	"name": "OxideKit — Local Developer Utilities",
+	"short_name": "OxideKit",
+	"description": "53 fast, zero-auth developer utilities running 100% locally in your browser.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#080808",
+	"theme_color": "#080808",
+	"icons": [
+		{
+			"src": "/favicon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	]
+}

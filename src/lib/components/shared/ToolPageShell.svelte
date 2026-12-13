@@ -2,7 +2,12 @@
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { Collapsible } from 'bits-ui';
-	import { getRelatedTools, SITE_URL, type ToolDefinition } from '#lib/registry/tools';
+	import {
+		getRelatedTools,
+		SITE_URL,
+		TOOL_CATEGORIES,
+		type ToolDefinition
+	} from '#lib/registry/tools';
 	import { TOOL_ICONS } from '#lib/registry/icons';
 	import { ChevronDown, RotateCcw } from '@lucide/svelte';
 
@@ -17,16 +22,79 @@
 	const relatedTools = $derived(getRelatedTools(tool));
 	const ToolIcon = $derived(TOOL_ICONS[tool.slug]);
 	const canonicalUrl = $derived(`${SITE_URL}/tools/${tool.slug}`);
+	const ogImage = `${SITE_URL}/og-image.svg`;
+	const categoryName = $derived(
+		TOOL_CATEGORIES.find((c) => c.id === tool.category)?.name ?? 'Developer Tools'
+	);
+
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'SoftwareApplication',
+					name: tool.name,
+					url: canonicalUrl,
+					description: tool.seoDescription,
+					applicationCategory: 'DeveloperApplication',
+					operatingSystem: 'Any',
+					isAccessibleForFree: true,
+					offers: {
+						'@type': 'Offer',
+						price: '0',
+						priceCurrency: 'USD'
+					},
+					publisher: {
+						'@type': 'Organization',
+						name: 'OxideKit',
+						url: `${SITE_URL}/`
+					}
+				},
+				{
+					'@type': 'BreadcrumbList',
+					itemListElement: [
+						{
+							'@type': 'ListItem',
+							position: 1,
+							name: 'OxideKit',
+							item: `${SITE_URL}/`
+						},
+						{
+							'@type': 'ListItem',
+							position: 2,
+							name: categoryName,
+							item: `${SITE_URL}/`
+						},
+						{
+							'@type': 'ListItem',
+							position: 3,
+							name: tool.name,
+							item: canonicalUrl
+						}
+					]
+				}
+			]
+		}).replace(/</g, '\\u003c')
+	);
 </script>
 
 <svelte:head>
 	<title>{tool.seoTitle}</title>
 	<meta name="description" content={tool.seoDescription} />
+	<meta name="keywords" content={tool.keywords.join(', ')} />
 	<link rel="canonical" href={canonicalUrl} />
+	<meta property="og:site_name" content="OxideKit" />
 	<meta property="og:title" content={tool.seoTitle} />
 	<meta property="og:description" content={tool.seoDescription} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={canonicalUrl} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={tool.seoTitle} />
+	<meta name="twitter:description" content={tool.seoDescription} />
+	<meta name="twitter:image" content={ogImage} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <div class="mx-auto flex min-h-full w-full max-w-[1440px] flex-col">

@@ -26,15 +26,69 @@
 	);
 
 	const filtered = $derived(searchTools(query));
+
+	const ogImage = `${SITE_URL}/og-image.svg`;
+	const pageDescription = `Fast, minimal, 100% client-side developer workbench with ${TOOLS.length} essential tools: JSON, TOML, YAML, CSV, JWT, X.509, AES-GCM, Regex, Docker Compose, SQL, CIDR, ULID, and more. Zero login, zero uploads.`;
+
+	const jsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				name: 'OxideKit',
+				url: `${SITE_URL}/`,
+				description: pageDescription
+			},
+			{
+				'@type': 'SoftwareApplication',
+				name: 'OxideKit',
+				applicationCategory: 'DeveloperApplication',
+				operatingSystem: 'Any',
+				browserRequirements: 'Requires JavaScript',
+				isAccessibleForFree: true,
+				offers: {
+					'@type': 'Offer',
+					price: '0',
+					priceCurrency: 'USD'
+				},
+				url: `${SITE_URL}/`,
+				description: pageDescription
+			},
+			{
+				'@type': 'ItemList',
+				name: 'OxideKit Developer Utilities',
+				numberOfItems: TOOLS.length,
+				itemListElement: TOOLS.map((t, index) => ({
+					'@type': 'ListItem',
+					position: index + 1,
+					name: t.name,
+					url: `${SITE_URL}/tools/${t.slug}`
+				}))
+			}
+		]
+	}).replace(/</g, '\\u003c');
 </script>
 
 <svelte:head>
-	<title>OxideKit — Local Developer Utilities</title>
+	<title>OxideKit — {TOOLS.length} Local Developer Utilities (100% Client-Side)</title>
+	<meta name="description" content={pageDescription} />
 	<meta
-		name="description"
-		content="Fast, minimal, 100% client-side developer workbench with 26 essential tools: JSON, YAML, CSV, JWT, Regex, Diff, Hash, UUID, SQL, cURL, Cron, Color, and Timestamp utilities."
+		name="keywords"
+		content="developer tools, online json formatter, jwt decoder, regex tester, toml converter, docker compose generator, x509 decoder, ulid generator, aes-gcm encrypt, client-side dev tools, oxidekit"
 	/>
 	<link rel="canonical" href={`${SITE_URL}/`} />
+	<meta property="og:site_name" content="OxideKit" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="OxideKit — {TOOLS.length} Local Developer Utilities" />
+	<meta property="og:description" content={pageDescription} />
+	<meta property="og:url" content={`${SITE_URL}/`} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="OxideKit — {TOOLS.length} Local Developer Utilities" />
+	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={ogImage} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-6 pb-10">

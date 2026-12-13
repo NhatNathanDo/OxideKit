@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+	<rect width="1200" height="630" fill="#080808" />
+	<rect x="48" y="48" width="1104" height="534" rx="24" fill="#111111" stroke="#262626" stroke-width="2" />
+
+	<!-- Logo Mark -->
+	<rect x="108" y="116" width="64" height="64" rx="14" fill="#FAFAFA" />
+	<path d="M126 138L137 148L126 158" stroke="#09090B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M142 158H156" stroke="#09090B" stroke-width="5" stroke-linecap="round" />
+
+	<text x="192" y="160" fill="#FAFAFA" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="-1">
+		OxideKit
+	</text>
+
+	<text x="108" y="274" fill="#FAFAFA" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">
+		53 Developer Utilities.
+	</text>
+	<text x="108" y="344" fill="#A3A3A3" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="500" letter-spacing="-1">
+		100% Client-Side. Zero Uploads.
+	</text>
+
+	<text x="108" y="420" fill="#737373" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22">
+		JSON · JWT · TOML · Docker · X.509 · Regex · AES-GCM · ULID · SQL · CIDR
+	</text>
+
+	<rect x="108" y="476" width="984" height="1" fill="#262626" />
+	<text x="108" y="528" fill="#A3A3A3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22">
+		oxidekit.vercel.app
+	</text>
+	<text x="1092" y="528" text-anchor="end" fill="#10B981" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20">
+		● Runs 100% locally in your browser
+	</text>
+</svg>
