@@ -29,7 +29,7 @@
 </script>
 
 <svelte:head>
-	<title>DevSpace — Local Developer Utilities</title>
+	<title>OxideKit — Local Developer Utilities</title>
 	<meta
 		name="description"
 		content="Fast, minimal, 100% client-side developer workbench with 26 essential tools: JSON, YAML, CSV, JWT, Regex, Diff, Hash, UUID, SQL, cURL, Cron, Color, and Timestamp utilities."

@@ -21,7 +21,7 @@
 	let testText = $state(
 		loadDraft(
 			'regex-tester:text',
-			'Contact maya.chen@devspace.dev or support@example.org for API onboarding.\nInvalid: not-an-email@localhost'
+			'Contact maya.chen@oxidekit.dev or support@example.org for API onboarding.\nInvalid: not-an-email@localhost'
 		)
 	);
 	let replacement = $state(loadDraft('regex-tester:replace'));

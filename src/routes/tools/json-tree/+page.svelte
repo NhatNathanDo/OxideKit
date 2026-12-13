@@ -16,11 +16,11 @@
 			'json-tree',
 			JSON.stringify(
 				{
-					service: 'devspace',
+					service: 'oxidekit',
 					meta: { version: 2, local: true },
 					users: [
-						{ id: 1, email: 'maya@devspace.dev', roles: ['admin', 'dev'] },
-						{ id: 2, email: 'liam@devspace.dev', roles: ['dev'] }
+						{ id: 1, email: 'maya@oxidekit.dev', roles: ['admin', 'dev'] },
+						{ id: 2, email: 'liam@oxidekit.dev', roles: ['dev'] }
 					]
 				},
 				null,

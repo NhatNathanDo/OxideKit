@@ -35,7 +35,7 @@
 			>
 				&gt;_
 			</span>
-			<span>DevSpace</span>
+			<span>OxideKit</span>
 		</a>
 	</div>
 

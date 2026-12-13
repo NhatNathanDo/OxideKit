@@ -9,7 +9,7 @@
 
 	const tool = getToolBySlug('unicode-inspector')!;
 
-	let input = $state(loadDraft('unicode-inspector', 'DevSpace 🚀 Việt'));
+	let input = $state(loadDraft('unicode-inspector', 'OxideKit 🚀 Việt'));
 	$effect(() => saveDraft('unicode-inspector', input));
 
 	const items = $derived(inspectUnicode(input));

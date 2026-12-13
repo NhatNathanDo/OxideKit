@@ -48,7 +48,7 @@
 				type="button"
 				onclick={() =>
 					(input =
-						'<?xml version="1.0" encoding="UTF-8"?><project><name>DevSpace</name><dependencies><dependency><artifactId>svelte</artifactId></dependency></dependencies></project>')}
+						'<?xml version="1.0" encoding="UTF-8"?><project><name>OxideKit</name><dependencies><dependency><artifactId>svelte</artifactId></dependency></dependencies></project>')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

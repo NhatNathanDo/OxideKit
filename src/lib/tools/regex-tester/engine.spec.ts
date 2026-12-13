@@ -6,13 +6,13 @@ describe('regex-tester engine', () => {
 		const res = evaluateRegexSync({
 			pattern: '(?<user>[a-z]+)@(?<domain>[a-z]+\\.[a-z]+)',
 			flags: 'gi',
-			text: 'Contact alice@example.com or bob@devspace.io'
+			text: 'Contact alice@example.com or bob@oxidekit.io'
 		});
 		expect(res.ok).toBe(true);
 		if (res.ok) {
 			expect(res.value.matches).toHaveLength(2);
 			expect(res.value.matches[0].namedGroups).toEqual({ user: 'alice', domain: 'example.com' });
-			expect(res.value.matches[1].groups).toEqual(['bob', 'devspace.io']);
+			expect(res.value.matches[1].groups).toEqual(['bob', 'oxidekit.io']);
 		}
 	});
 

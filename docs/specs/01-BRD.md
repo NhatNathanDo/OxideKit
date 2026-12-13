@@ -1,4 +1,4 @@
-# Business Requirements Document (BRD): DevSpace
+# Business Requirements Document (BRD): OxideKit
 
 ---
 
@@ -6,8 +6,8 @@
 
 | Field                    | Value                                                                                        |
 | :----------------------- | :------------------------------------------------------------------------------------------- |
-| **Document Title**       | Business Requirements Document (BRD) — DevSpace                                              |
-| **Product Name**         | DevSpace (working title)                                                                     |
+| **Document Title**       | Business Requirements Document (BRD) — OxideKit                                              |
+| **Product Name**         | OxideKit (working title)                                                                     |
 | **Tagline**              | _"One workspace. Every developer utility you need."_                                         |
 | **Version**              | 1.1 (Baseline — SvelteKit + TypeScript)                                                      |
 | **Status**               | Ready for Review / Foundation for SRS, TDD & UI/UX                                           |
@@ -20,9 +20,9 @@
 
 ## 2. Executive Summary
 
-**DevSpace** is a free, public, client-side web application providing an all-in-one workspace for everyday software development utilities—such as formatting and validating JSON, decoding JWTs, comparing text and structured data, encoding/decoding strings, generating cryptographic hashes and UUIDs, converting timestamps, and testing regular expressions.
+**OxideKit** is a free, public, client-side web application providing an all-in-one workspace for everyday software development utilities—such as formatting and validating JSON, decoding JWTs, comparing text and structured data, encoding/decoding strings, generating cryptographic hashes and UUIDs, converting timestamps, and testing regular expressions.
 
-Developers routinely interrupt their workflow to search for ad-hoc online utilities scattered across ad-heavy, inconsistent websites that often transmit sensitive payloads (API responses, JWTs, configuration files) to remote servers. DevSpace solves this by consolidating high-frequency developer utilities into a single, fast, keyboard-first workspace built with **SvelteKit and TypeScript**, where **100% of applicable tool operations execute locally in the browser** with zero authentication, zero backend APIs, and zero persistence of user input.
+Developers routinely interrupt their workflow to search for ad-hoc online utilities scattered across ad-heavy, inconsistent websites that often transmit sensitive payloads (API responses, JWTs, configuration files) to remote servers. OxideKit solves this by consolidating high-frequency developer utilities into a single, fast, keyboard-first workspace built with **SvelteKit and TypeScript**, where **100% of applicable tool operations execute locally in the browser** with zero authentication, zero backend APIs, and zero persistence of user input.
 
 This BRD establishes the business objectives, scope, functional and non-functional requirements, tool-by-tool evaluation and consolidation strategy, privacy/security guarantees, and a realistic **solo-developer-friendly MVP** prioritized for rapid launch and organic SEO acquisition.
 
@@ -43,7 +43,7 @@ Software developers across backend, frontend, full-stack, mobile, DevOps, QA, an
 
 ### Strategic Opportunity
 
-By offering a **privacy-first, zero-login, client-side developer workspace** with dedicated SEO-optimized routes for every utility and a fast command palette (`Ctrl/Cmd + K`), DevSpace can capture high-intent organic search traffic (e.g., _"json formatter online"_, _"jwt decoder"_, _"unix timestamp converter"_) and convert one-time search visitors into repeat daily workspace users.
+By offering a **privacy-first, zero-login, client-side developer workspace** with dedicated SEO-optimized routes for every utility and a fast command palette (`Ctrl/Cmd + K`), OxideKit can capture high-intent organic search traffic (e.g., _"json formatter online"_, _"jwt decoder"_, _"unix timestamp converter"_) and convert one-time search visitors into repeat daily workspace users.
 
 ---
 
@@ -69,35 +69,35 @@ To become the default browser-based developer utility workspace—trusted for st
 
 ## 5. Target Audience & User Personas
 
-DevSpace is technology-agnostic and serves developers across Backend, Frontend, Full-stack, Mobile, DevOps, QA, Data Engineering, and general Software Engineering roles.
+OxideKit is technology-agnostic and serves developers across Backend, Frontend, Full-stack, Mobile, DevOps, QA, Data Engineering, and general Software Engineering roles.
 
 ### Persona 1: Maya — Backend / API Engineer
 
 - **Profile:** Senior Backend Engineer working with microservices, REST/GraphQL APIs, and distributed auth (OAuth2/OIDC).
 - **Daily Tasks:** Inspecting minified JSON API responses, decoding JWT access tokens to verify `exp` and custom claims, converting Unix timestamps from logs, generating UUIDs and SHA-256 hashes, parsing cURL commands.
 - **Pain Points:** Cannot risk pasting staging/production JWTs or customer payloads into untrusted online tools; tired of switching tabs between five different utility sites.
-- **Needs from DevSpace:** Guaranteed client-side execution, instant `Ctrl/Cmd + K` switching, accurate JWT claim timestamps, and clean JSON/Diff tooling.
+- **Needs from OxideKit:** Guaranteed client-side execution, instant `Ctrl/Cmd + K` switching, accurate JWT claim timestamps, and clean JSON/Diff tooling.
 
 ### Persona 2: Liam — Frontend / Full-Stack Developer
 
 - **Profile:** Mid-level Full-Stack Developer building web apps in TypeScript, React, and CSS.
 - **Daily Tasks:** Escaping/unescaping JSON strings, URL-encoding query parameters, Base64-encoding assets or headers, testing JavaScript regular expressions, converting HEX/RGB/HSL colors, formatting HTML/CSS/JS snippets.
 - **Pain Points:** Ad-cluttered utility sites break focus; inconsistent copy/clear/swap behaviors across tools.
-- **Needs from DevSpace:** Fast dark-mode workspace, real-time processing, keyboard shortcuts, and clean side-by-side input/output editors.
+- **Needs from OxideKit:** Fast dark-mode workspace, real-time processing, keyboard shortcuts, and clean side-by-side input/output editors.
 
 ### Persona 3: Priya — DevOps / Platform Engineer
 
 - **Profile:** DevOps Engineer managing CI/CD pipelines, Kubernetes manifests, and cloud infrastructure.
 - **Daily Tasks:** Converting JSON to YAML (and vice versa), validating configuration syntax, diffing environment configs, parsing Cron schedules, generating strong random secrets/passwords, inspecting HTTP headers.
 - **Pain Points:** Small YAML/JSON syntax errors break deployments; needs clear line/column validation errors and offline-capable browser execution.
-- **Needs from DevSpace:** Accurate bidirectional JSON/YAML conversion, clear syntax error pinpointing, and a trustworthy local password/UUID generator.
+- **Needs from OxideKit:** Accurate bidirectional JSON/YAML conversion, clear syntax error pinpointing, and a trustworthy local password/UUID generator.
 
 ### Persona 4: Carlos — QA / Data Engineer
 
 - **Profile:** QA Automation Engineer & Data Analyst validating API contracts and ETL outputs.
 - **Daily Tasks:** Comparing expected vs. actual JSON payloads, converting JSON arrays to CSV for spreadsheet inspection, deduplicating/sorting log lines, counting characters for field-length boundary tests.
 - **Pain Points:** Handling large payloads freezes poorly built web tools; CSV exports break on nested JSON structures.
-- **Needs from DevSpace:** Clear visual JSON/Text diffs, predictable JSON-to-CSV flattening/error messaging, and responsive handling of large inputs.
+- **Needs from OxideKit:** Clear visual JSON/Text diffs, predictable JSON-to-CSV flattening/error messaging, and responsive handling of large inputs.
 
 ---
 
@@ -114,7 +114,7 @@ Software developers lose measurable time and expose organizations to security ri
 
 ## 7. Proposed Solution
 
-DevSpace addresses these problems through four core pillars:
+OxideKit addresses these problems through four core pillars:
 
 1. **Single Keyboard-First Workspace:** A responsive SvelteKit + TypeScript web application featuring a persistent categorized sidebar, global header, light/dark themes, and a `Ctrl/Cmd + K` command palette for sub-second tool switching.
 2. **100% Client-Side Execution:** All parsing, formatting, diffing, encoding, hashing (via Web Crypto API where supported), and generation occur strictly in the browser—enabling zero backend infrastructure and verifiable privacy.
@@ -153,7 +153,7 @@ DevSpace addresses these problems through four core pillars:
 
 | ID         | Requirement Name                     | Description                                                                                                                                                                                                                           | Priority | Acceptance Criteria                                                                                                                                   |
 | :--------- | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **FR-001** | Homepage Product Overview            | Display a concise hero/header introducing DevSpace ("One workspace. Every developer utility you need.") with a clear privacy indicator ("100% client-side — your data never leaves your browser").                                    | P0       | Homepage renders value proposition, privacy badge, and primary search input above the fold on desktop (1280×800) without clutter or vanity metrics.   |
+| **FR-001** | Homepage Product Overview            | Display a concise hero/header introducing OxideKit ("One workspace. Every developer utility you need.") with a clear privacy indicator ("100% client-side — your data never leaves your browser").                                    | P0       | Homepage renders value proposition, privacy badge, and primary search input above the fold on desktop (1280×800) without clutter or vanity metrics.   |
 | **FR-002** | Category Navigation & Tool Directory | Organize all active tools into logical categories visible in both the persistent sidebar and homepage directory, showing tool name and a concise one-line description.                                                                | P0       | Every active tool is reachable in ≤ 2 clicks from the homepage or sidebar; categories display accurate tool counts and only list implemented tools.   |
 | **FR-003** | Popular Tools Section                | Highlight high-frequency tools (e.g., JSON Formatter, JWT Decoder, Base64, Diff, Timestamp Converter, Regex Tester) on the homepage for 1-click access.                                                                               | P0       | Homepage displays a curated "Popular Tools" section (6–8 tools) with direct navigation links.                                                         |
 | **FR-004** | Session-Only Recently Accessed Tools | Optionally display up to 5–6 recently visited tools from the _current browser session_ on the homepage for rapid return. Must store only tool slugs/IDs in ephemeral session memory (`sessionStorage`), never user input/output data. | P1       | Visiting a tool adds its slug to session-only recent list; closing the browser tab/session clears the list completely; zero tool payloads are stored. |
@@ -193,7 +193,7 @@ DevSpace addresses these problems through four core pillars:
 
 ### Consolidation & Redundancy Analysis
 
-To keep DevSpace cohesive, maintainable by a solo developer, and free of bloated navigation, overlapping utilities from the initial catalog are **consolidated into unified multi-mode tools** while retaining the option to serve dedicated SEO landing routes that pre-select the target mode:
+To keep OxideKit cohesive, maintainable by a solo developer, and free of bloated navigation, overlapping utilities from the initial catalog are **consolidated into unified multi-mode tools** while retaining the option to serve dedicated SEO landing routes that pre-select the target mode:
 
 | Redundant / Overlapping Tools                                                                     | Consolidation Decision                                                                                                                                                                                                                                                                                | Rationale                                                                                                                                                                                                                      |
 | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -334,7 +334,7 @@ flowchart LR
 - **Trigger:** Maya searches Google for "json formatter online" to inspect a minified 40KB API response.
 - **Main Flow:**
   1. Lands directly on `/tools/json-formatter` with the input editor ready above the fold.
-  2. Pastes minified JSON; DevSpace validates and formats it locally in < 100ms with 2-space indentation.
+  2. Pastes minified JSON; OxideKit validates and formats it locally in < 100ms with 2-space indentation.
   3. Notices a discrepancy and presses `Ctrl/Cmd + K`, types `"diff"`, presses `Enter` to open **JSON Diff**.
   4. Pastes staging vs. production JSON side-by-side and identifies 2 modified fields immediately.
   5. Closes the tab; no payload was transmitted or saved.
@@ -344,8 +344,8 @@ flowchart LR
 - **Actor:** Full-Stack Developer (Liam)
 - **Trigger:** An authenticated API call returns `401 Unauthorized`.
 - **Main Flow:**
-  1. Opens DevSpace and selects **JWT Decoder** from Popular Tools or sidebar.
-  2. Pastes the Bearer token; DevSpace immediately decodes Header and Payload locally and highlights `exp` as _"Expired 14 minutes ago"_ in both UTC and local time.
+  1. Opens OxideKit and selects **JWT Decoder** from Popular Tools or sidebar.
+  2. Pastes the Bearer token; OxideKit immediately decodes Header and Payload locally and highlights `exp` as _"Expired 14 minutes ago"_ in both UTC and local time.
   3. Reads the visible disclaimer confirming the signature is not verified.
   4. Clicks **Clear** to wipe the token from screen.
 
@@ -357,7 +357,7 @@ flowchart LR
   1. Navigates to `/tools/regex-tester`.
   2. Enters pattern, enables `g` and `i` flags, and pastes 20 test cases.
   3. Views real-time highlighted matches and capture groups.
-  4. Accidentally writes a catastrophic backtracking pattern; DevSpace's worker timeout triggers after 2 seconds, cancels execution safely, and displays an actionable timeout warning without freezing the browser tab.
+  4. Accidentally writes a catastrophic backtracking pattern; OxideKit's worker timeout triggers after 2 seconds, cancels execution safely, and displays an actionable timeout warning without freezing the browser tab.
 
 #### UC-004: Convert JSON API Output to CSV for Stakeholder Review
 
@@ -375,7 +375,7 @@ flowchart LR
 ### Workspace Layout Architecture
 
 1. **Top Header:**
-   - Brand logo/name (**DevSpace**) linking to Homepage.
+   - Brand logo/name (**OxideKit**) linking to Homepage.
    - Global Search button showing `Ctrl K` / `⌘ K` shortcut hint.
    - Privacy status indicator (subtle tooltip: _"100% client-side processing"_).
    - Theme toggle (Light / Dark).
@@ -446,7 +446,7 @@ To ensure a **realistic, high-impact MVP achievable by a solo developer** while 
 |  2  | **JSON Minifier**           | JSON Formatter & Viewer             |  **P0**  | Zero extra complexity once JSON Formatter exists; high daily utility.                                                     |
 |  3  | **JSON Validator**          | JSON Formatter & Viewer             |  **P0**  | Essential companion to formatting; provides immediate error line/column feedback.                                         |
 |  4  | **JSON Diff**               | JSON Diff / Compare                 |  **P0**  | High-value API/config debugging tool; strong differentiator when paired with clean UI.                                    |
-|  5  | **JWT Decoder**             | JWT Decoder                         |  **P0**  | Massive developer demand and #1 showcase for DevSpace's local-only privacy promise.                                       |
+|  5  | **JWT Decoder**             | JWT Decoder                         |  **P0**  | Massive developer demand and #1 showcase for OxideKit's local-only privacy promise.                                       |
 |  6  | **Base64 Encode / Decode**  | Base64 Encode / Decode              |  **P0**  | Ubiquitous across all developer personas; lightweight UTF-8 safe implementation.                                          |
 |  7  | **URL Encode / Decode**     | URL Encode / Decode                 |  **P0**  | Ubiquitous daily need; zero external dependencies.                                                                        |
 |  8  | **Stringify / Unstringify** | JSON Stringify & Escape             |  **P0**  | Consolidates JSON Escape/Unescape + Stringify/Parse; very high frequency in log/code work.                                |
@@ -500,7 +500,7 @@ The following capabilities are **explicitly excluded** from MVP and must not be 
 
 ### Assumptions
 
-- Target users access DevSpace using modern evergreen desktop or mobile browsers with JavaScript enabled.
+- Target users access OxideKit using modern evergreen desktop or mobile browsers with JavaScript enabled.
 - Primary traffic acquisition will come from organic search (SEO), developer communities (Hacker News, Reddit, Dev.to), and direct bookmarks.
 - Users accept that extremely large files (e.g., > 25MB JSON/text) are better handled by native CLI tools rather than a browser tab.
 - Static hosting (e.g., Vercel, Cloudflare Pages, or Netlify) will be used for zero-ops global CDN delivery.
@@ -530,7 +530,7 @@ The following capabilities are **explicitly excluded** from MVP and must not be 
 
 ## 19. Success Metrics & KPIs
 
-Because DevSpace is privacy-first and free, metrics must be collected via **privacy-respecting, cookieless aggregate analytics** (or server/CDN logs) without tracking individual users or logging any tool inputs.
+Because OxideKit is privacy-first and free, metrics must be collected via **privacy-respecting, cookieless aggregate analytics** (or server/CDN logs) without tracking individual users or logging any tool inputs.
 
 | Category                  | KPI                                                 | Target (90 Days Post-MVP Launch)                             | Measurement Method                                |
 | :------------------------ | :-------------------------------------------------- | :----------------------------------------------------------- | :------------------------------------------------ |
@@ -599,6 +599,6 @@ MVP is considered **Ready for Production Release** when all of the following rel
 | **JWT (JSON Web Token)**                         | A compact, URL-safe token format (`header.payload.signature`) commonly used for authentication and information exchange (RFC 7519).                                      |
 | **ReDoS (Regular Expression Denial of Service)** | A performance failure where a regex engine exhibits exponential backtracking on specific inputs, freezing a thread if not isolated with a timeout.                       |
 | **RFC 4180 / RFC 8259**                          | Industry standards defining CSV (RFC 4180) and JSON (RFC 8259) syntax and formatting rules.                                                                              |
-| **SEO (Search Engine Optimization)**             | Technical and content practices that improve organic visibility of DevSpace's tool pages in search engines.                                                              |
+| **SEO (Search Engine Optimization)**             | Technical and content practices that improve organic visibility of OxideKit's tool pages in search engines.                                                              |
 | **Web Crypto API**                               | Standardized browser API (`window.crypto.subtle`, `crypto.getRandomValues`, `crypto.randomUUID`) providing secure, native cryptographic primitives.                      |
 | **Web Worker**                                   | A browser mechanism for running JavaScript in a background thread so intensive or risky computations (e.g., regex matching, large diffs) do not block UI responsiveness. |

@@ -3,7 +3,7 @@ import { decodeBase64, encodeBase64 } from './engine';
 
 describe('base64 engine', () => {
 	it('encodes and decodes UTF-8 strings including emojis and Vietnamese', () => {
-		const original = 'Xin chào DevSpace 🚀 {"ok":true}';
+		const original = 'Xin chào OxideKit 🚀 {"ok":true}';
 		const enc = encodeBase64(original);
 		expect(enc.ok).toBe(true);
 		if (enc.ok) {

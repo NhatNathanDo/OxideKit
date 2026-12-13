@@ -46,7 +46,7 @@
 			<button
 				type="button"
 				onclick={() =>
-					(input = mode === 'encode' ? 'Hello DevSpace 🚀' : 'SGVsbG8gRGV2U3BhY2Ug8J+agA==')}
+					(input = mode === 'encode' ? 'Hello OxideKit 🚀' : 'SGVsbG8gRGV2U3BhY2Ug8J+agA==')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

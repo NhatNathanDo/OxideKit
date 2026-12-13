@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} — DevSpace</title>
+	<title>{page.status} — OxideKit</title>
 </svelte:head>
 
 <div class="mx-auto flex min-h-[65vh] max-w-lg flex-col justify-center py-12">

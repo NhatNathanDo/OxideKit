@@ -58,8 +58,8 @@
 				onclick={() =>
 					(input =
 						action === 'encode'
-							? 'https://api.devspace.dev/search?q=hello world&tag=a/b'
-							: 'https%3A%2F%2Fapi.devspace.dev%2Fsearch%3Fq%3Dhello%20world')}
+							? 'https://api.oxidekit.dev/search?q=hello world&tag=a/b'
+							: 'https%3A%2F%2Fapi.oxidekit.dev%2Fsearch%3Fq%3Dhello%20world')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

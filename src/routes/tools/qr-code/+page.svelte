@@ -10,7 +10,7 @@
 
 	const tool = getToolBySlug('qr-code')!;
 
-	let input = $state(loadDraft('qr-code', 'https://devspace.vercel.app'));
+	let input = $state(loadDraft('qr-code', 'https://oxidekit.vercel.app'));
 	let level = $state('M');
 	let qr = $state<QrOutput | null>(null);
 	let errorMsg = $state('');
@@ -40,7 +40,7 @@
 		if (!qr) return;
 		const a = document.createElement('a');
 		a.href = qr.dataUrl;
-		a.download = 'devspace-qr.png';
+		a.download = 'oxidekit-qr.png';
 		a.click();
 	}
 </script>
@@ -64,7 +64,7 @@
 			<button
 				type="button"
 				disabled={!qr}
-				onclick={() => qr && downloadTextFile(qr.svg, 'devspace-qr.svg', 'image/svg+xml')}
+				onclick={() => qr && downloadTextFile(qr.svg, 'oxidekit-qr.svg', 'image/svg+xml')}
 				class="wb-btn"
 			>
 				<Download class="h-3.5 w-3.5" /><span>SVG</span>

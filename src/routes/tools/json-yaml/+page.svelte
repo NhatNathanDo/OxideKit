@@ -61,13 +61,13 @@
 									{
 										apiVersion: 'v1',
 										kind: 'Service',
-										metadata: { name: 'devspace' },
+										metadata: { name: 'oxidekit' },
 										ports: [80, 443]
 									},
 									null,
 									2
 								)
-							: 'apiVersion: v1\nkind: Service\nmetadata:\n  name: devspace\nports:\n  - 80\n  - 443\n')}
+							: 'apiVersion: v1\nkind: Service\nmetadata:\n  name: oxidekit\nports:\n  - 80\n  - 443\n')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

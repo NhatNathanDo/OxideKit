@@ -23,7 +23,7 @@
 	let uploadError = $state('');
 	let fileInput: HTMLInputElement | undefined = $state();
 
-	const SAMPLE_JSON = `{"service":"devspace","version":"1.0","local":true,"tools":["json","jwt","regex"],"limits":{"softMB":2,"hardMB":10}}`;
+	const SAMPLE_JSON = `{"service":"oxidekit","version":"1.0","local":true,"tools":["json","jwt","regex"],"limits":{"softMB":2,"hardMB":10}}`;
 
 	const result = $derived(
 		mode === 'format'

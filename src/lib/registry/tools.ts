@@ -115,7 +115,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Beautify, minify, sort keys, and validate JSON with line/column errors.',
 			keywords: ['json', 'format', 'beautify', 'pretty', 'minify', 'validate', 'lint'],
 			popular: true,
-			seoTitle: 'JSON Formatter, Minifier & Validator | DevSpace',
+			seoTitle: 'JSON Formatter, Minifier & Validator | OxideKit',
 			seoDescription: 'Format, minify, sort keys, and validate JSON locally in your browser.',
 			usageSteps: [
 				'Paste raw JSON or upload a .json file.',
@@ -132,7 +132,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Compare two JSON documents semantically ignoring key order.',
 			keywords: ['json', 'diff', 'compare', 'delta', 'changes'],
 			popular: true,
-			seoTitle: 'JSON Diff & Compare | DevSpace',
+			seoTitle: 'JSON Diff & Compare | OxideKit',
 			seoDescription: 'Compare two JSON payloads side by side locally with semantic key sorting.',
 			usageSteps: [
 				'Paste original JSON on the left and modified JSON on the right.',
@@ -148,7 +148,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Escape raw JSON/text into string literals and unescape back.',
 			keywords: ['json', 'stringify', 'unstringify', 'escape', 'unescape', 'parse'],
-			seoTitle: 'JSON Stringify & Escape | DevSpace',
+			seoTitle: 'JSON Stringify & Escape | OxideKit',
 			seoDescription: 'Stringify, escape, and unescape JSON strings locally in your browser.',
 			usageSteps: [
 				'Select Stringify/Escape or Parse/Unescape.',
@@ -164,7 +164,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Convert bidirectionally between JSON and YAML configs.',
 			keywords: ['json', 'yaml', 'yml', 'kubernetes', 'k8s', 'config'],
 			popular: true,
-			seoTitle: 'JSON to YAML & YAML to JSON Converter | DevSpace',
+			seoTitle: 'JSON to YAML & YAML to JSON Converter | OxideKit',
 			seoDescription: 'Convert between JSON and YAML locally with safe parsing.',
 			usageSteps: [
 				'Pick JSON → YAML or YAML → JSON and indentation.',
@@ -179,7 +179,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Convert JSON arrays to RFC 4180 CSV with nested flattening, or CSV to JSON.',
 			keywords: ['json', 'csv', 'tsv', 'excel', 'table', 'flatten'],
-			seoTitle: 'JSON to CSV & CSV to JSON Converter | DevSpace',
+			seoTitle: 'JSON to CSV & CSV to JSON Converter | OxideKit',
 			seoDescription: 'Convert JSON arrays to CSV and CSV to JSON locally in your browser.',
 			usageSteps: [
 				'Choose JSON → CSV or CSV → JSON.',
@@ -194,7 +194,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Generate TypeScript interfaces and types directly from JSON payloads.',
 			keywords: ['json', 'typescript', 'ts', 'interface', 'type', 'schema', 'codegen'],
-			seoTitle: 'JSON to TypeScript Interface Generator | DevSpace',
+			seoTitle: 'JSON to TypeScript Interface Generator | OxideKit',
 			seoDescription:
 				'Convert JSON payloads into clean TypeScript interfaces locally in your browser.',
 			usageSteps: [
@@ -211,7 +211,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Explore nested JSON interactively and copy JSONPath expressions.',
 			keywords: ['json', 'tree', 'viewer', 'jsonpath', 'explorer', 'nested'],
-			seoTitle: 'JSON Tree Viewer & JSONPath Explorer | DevSpace',
+			seoTitle: 'JSON Tree Viewer & JSONPath Explorer | OxideKit',
 			seoDescription:
 				'Inspect deeply nested JSON as an interactive collapsible tree and copy JSONPath.',
 			usageSteps: [
@@ -228,7 +228,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Convert .env environment files to JSON objects and back cleanly.',
 			keywords: ['env', 'dotenv', 'json', 'environment', 'variables', 'config', 'vercel'],
-			seoTitle: '.env to JSON & JSON to .env Converter | DevSpace',
+			seoTitle: '.env to JSON & JSON to .env Converter | OxideKit',
 			seoDescription: 'Convert .env files to JSON and JSON to .env locally in your browser.',
 			usageSteps: [
 				'Choose .env → JSON or JSON → .env.',
@@ -243,7 +243,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'json-data',
 			description: 'Beautify, minify, and validate XML tag structure locally.',
 			keywords: ['xml', 'format', 'beautify', 'minify', 'validate', 'soap', 'pom'],
-			seoTitle: 'XML Formatter, Minifier & Validator | DevSpace',
+			seoTitle: 'XML Formatter, Minifier & Validator | OxideKit',
 			seoDescription: 'Format, minify, and validate XML documents locally in your browser.',
 			usageSteps: [
 				'Paste raw XML and select Format or Minify.',
@@ -273,7 +273,7 @@ export const TOOLS: ToolDefinition[] = (
 				'hs256'
 			],
 			popular: true,
-			seoTitle: 'JWT Encoder, Decoder & Verifier (100% Local) | DevSpace',
+			seoTitle: 'JWT Encoder, Decoder & Verifier (100% Local) | OxideKit',
 			seoDescription:
 				'Decode, verify, and encode/sign JSON Web Tokens locally via Web Crypto API without sending tokens to any server.',
 			usageSteps: [
@@ -291,7 +291,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'UTF-8 safe Base64 and URL-safe Base64 encoding and decoding.',
 			keywords: ['base64', 'encode', 'decode', 'btoa', 'atob', 'utf8'],
 			popular: true,
-			seoTitle: 'Base64 Encode & Decode | DevSpace',
+			seoTitle: 'Base64 Encode & Decode | OxideKit',
 			seoDescription: 'UTF-8 and URL-safe Base64 encoding and decoding locally in your browser.',
 			usageSteps: [
 				'Select Encode or Decode and optional URL-safe mode.',
@@ -306,7 +306,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'encoding',
 			description: 'Percent-encode or decode query values and full URIs.',
 			keywords: ['url', 'uri', 'encode', 'decode', 'percent', 'query'],
-			seoTitle: 'URL Encode & Decode | DevSpace',
+			seoTitle: 'URL Encode & Decode | OxideKit',
 			seoDescription: 'Encode and decode URLs and query parameters locally in your browser.',
 			usageSteps: [
 				'Choose Component (encodeURIComponent) or Full URI (encodeURI).',
@@ -321,7 +321,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'encoding',
 			description: 'Encode special HTML characters or decode named/numeric entities safely.',
 			keywords: ['html', 'entity', 'entities', 'escape', 'unescape', 'xss'],
-			seoTitle: 'HTML Entity Encode & Decode | DevSpace',
+			seoTitle: 'HTML Entity Encode & Decode | OxideKit',
 			seoDescription: 'Encode and decode HTML entities safely without DOM execution.',
 			usageSteps: [
 				'Select Encode or Decode mode.',
@@ -336,7 +336,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'encoding',
 			description: 'Inspect U+XXXX code points, UTF-8 hex bytes, JS escapes, and HTML entities.',
 			keywords: ['unicode', 'utf8', 'codepoint', 'emoji', 'hex', 'escape', 'char'],
-			seoTitle: 'Unicode & UTF-8 Character Inspector | DevSpace',
+			seoTitle: 'Unicode & UTF-8 Character Inspector | OxideKit',
 			seoDescription: 'Inspect Unicode code points, UTF-8 bytes, and escape sequences locally.',
 			usageSteps: [
 				'Type or paste characters, accents, or emojis.',
@@ -354,7 +354,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Compute MD5, SHA-1, SHA-256, and SHA-512 digests via Web Crypto API.',
 			keywords: ['hash', 'md5', 'sha1', 'sha256', 'sha512', 'digest', 'checksum'],
 			popular: true,
-			seoTitle: 'Hash Generator (MD5, SHA-1, SHA-256, SHA-512) | DevSpace',
+			seoTitle: 'Hash Generator (MD5, SHA-1, SHA-256, SHA-512) | OxideKit',
 			seoDescription: 'Compute MD5 and SHA digests locally in your browser via Web Crypto API.',
 			usageSteps: [
 				'Enter UTF-8 text to compute all four digests simultaneously.',
@@ -369,7 +369,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'security',
 			description: 'Generate CSPRNG UUID v4 and time-ordered RFC 9562 UUID v7 in bulk.',
 			keywords: ['uuid', 'guid', 'v4', 'v7', 'id', 'random'],
-			seoTitle: 'UUID Generator (v4 & v7) | DevSpace',
+			seoTitle: 'UUID Generator (v4 & v7) | OxideKit',
 			seoDescription: 'Generate cryptographically random UUID v4 and time-ordered v7 locally.',
 			usageSteps: [
 				'Pick UUID v4 or v7, set count (1–100), and toggle case or hyphens.',
@@ -384,7 +384,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'security',
 			description: 'Generate unbiased CSPRNG passwords with live entropy calculation.',
 			keywords: ['password', 'secret', 'random', 'csprng', 'entropy', 'token'],
-			seoTitle: 'CSPRNG Password Generator | DevSpace',
+			seoTitle: 'CSPRNG Password Generator | OxideKit',
 			seoDescription:
 				'Generate cryptographically secure random passwords locally with zero storage.',
 			usageSteps: [
@@ -400,7 +400,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'security',
 			description: 'Calculate Unix octal permissions (755, 644) and symbolic rwxr-xr-x flags.',
 			keywords: ['chmod', 'unix', 'linux', 'permissions', 'octal', '755', '644', 'rwx'],
-			seoTitle: 'Unix Chmod Permission Calculator | DevSpace',
+			seoTitle: 'Unix Chmod Permission Calculator | OxideKit',
 			seoDescription:
 				'Convert Unix file permissions between octal (755), symbolic (rwxr-xr-x), and checkboxes.',
 			usageSteps: [
@@ -419,7 +419,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Test regular expressions with match highlights, groups, and ReDoS timeout.',
 			keywords: ['regex', 'regexp', 'pattern', 'match', 'groups', 'replace'],
 			popular: true,
-			seoTitle: 'Regex Tester (ReDoS Safe Worker) | DevSpace',
+			seoTitle: 'Regex Tester (ReDoS Safe Worker) | OxideKit',
 			seoDescription: 'Test JS regular expressions with live highlights and 2s ReDoS protection.',
 			usageSteps: [
 				'Enter a regex pattern and toggle flags (g, i, m, s, u).',
@@ -435,7 +435,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Compare two text blocks line by line with whitespace and case toggles.',
 			keywords: ['text', 'diff', 'compare', 'patch', 'lines'],
-			seoTitle: 'Text Diff & Compare | DevSpace',
+			seoTitle: 'Text Diff & Compare | OxideKit',
 			seoDescription: 'Compare two text files or logs line by line locally in your browser.',
 			usageSteps: [
 				'Paste original and modified text side by side.',
@@ -450,7 +450,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Convert identifiers between camelCase, PascalCase, snake_case, and kebab-case.',
 			keywords: ['case', 'camel', 'snake', 'kebab', 'pascal', 'constant', 'naming'],
-			seoTitle: 'Case Converter (camelCase, snake_case, kebab-case) | DevSpace',
+			seoTitle: 'Case Converter (camelCase, snake_case, kebab-case) | OxideKit',
 			seoDescription: 'Convert code identifiers and text across all naming conventions locally.',
 			usageSteps: [
 				'Type or paste one or more lines of identifiers.',
@@ -465,7 +465,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Inspect characters, exact UTF-8 byte length, words, lines, and reading time.',
 			keywords: ['count', 'characters', 'bytes', 'utf8', 'words', 'lines', 'length'],
-			seoTitle: 'Text & UTF-8 Byte Counter | DevSpace',
+			seoTitle: 'Text & UTF-8 Byte Counter | OxideKit',
 			seoDescription: 'Count characters, exact UTF-8 bytes, words, and lines locally.',
 			usageSteps: [
 				'Paste or type text to see live character and UTF-8 byte counts.',
@@ -480,7 +480,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Remove duplicate lines, trim whitespace, drop blanks, and sort naturally.',
 			keywords: ['lines', 'dedupe', 'duplicate', 'unique', 'sort', 'clean', 'list'],
-			seoTitle: 'Remove Duplicate Lines & Sort Lines | DevSpace',
+			seoTitle: 'Remove Duplicate Lines & Sort Lines | OxideKit',
 			seoDescription: 'Deduplicate, trim, filter, and sort multi-line text lists locally.',
 			usageSteps: [
 				'Paste a multi-line list or log output.',
@@ -495,7 +495,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Live split-pane Markdown editor with XSS-safe HTML preview.',
 			keywords: ['markdown', 'md', 'preview', 'readme', 'html'],
-			seoTitle: 'Live Markdown Preview | DevSpace',
+			seoTitle: 'Live Markdown Preview | OxideKit',
 			seoDescription: 'Write and preview Markdown side by side with XSS-safe rendering.',
 			usageSteps: [
 				'Write Markdown on the left to inspect live preview on the right.',
@@ -510,7 +510,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'text-string',
 			description: 'Generate placeholder paragraphs, sentences, words, or realistic mock JSON.',
 			keywords: ['lorem', 'ipsum', 'mock', 'fake', 'placeholder', 'dummy', 'json'],
-			seoTitle: 'Lorem Ipsum & Mock JSON Generator | DevSpace',
+			seoTitle: 'Lorem Ipsum & Mock JSON Generator | OxideKit',
 			seoDescription: 'Generate Lorem Ipsum placeholder text or mock JSON user records locally.',
 			usageSteps: [
 				'Choose Paragraphs, Sentences, Words, or Mock JSON.',
@@ -527,7 +527,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Break down protocol, host, port, path, hash, and decoded query parameters.',
 			keywords: ['url', 'parse', 'query', 'params', 'host', 'pathname'],
-			seoTitle: 'URL & Query String Parser | DevSpace',
+			seoTitle: 'URL & Query String Parser | OxideKit',
 			seoDescription: 'Inspect URL components and decoded query parameters locally.',
 			usageSteps: [
 				'Paste any valid URL with protocol (https://...).',
@@ -542,7 +542,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Fast searchable reference for 1xx–5xx HTTP status codes.',
 			keywords: ['http', 'status', 'code', '404', '422', '429', '500', 'rest', 'api'],
-			seoTitle: 'HTTP Status Code Reference | DevSpace',
+			seoTitle: 'HTTP Status Code Reference | OxideKit',
 			seoDescription: 'Quick filterable developer reference for 1xx–5xx HTTP status codes.',
 			usageSteps: [
 				'Search by code (e.g. 422, 429) or keyword (e.g. redirect, gateway).',
@@ -557,7 +557,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Parse cURL commands and generate JS fetch, Go net/http, or PHP snippets.',
 			keywords: ['curl', 'fetch', 'javascript', 'go', 'php', 'http', 'api', 'request'],
-			seoTitle: 'cURL to Fetch, Go & PHP Converter | DevSpace',
+			seoTitle: 'cURL to Fetch, Go & PHP Converter | OxideKit',
 			seoDescription: 'Parse cURL commands and convert to JavaScript fetch, Go, or PHP locally.',
 			usageSteps: [
 				'Paste a cURL command copied from DevTools or API docs.',
@@ -572,7 +572,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Format minified SQL queries with clause line breaks and keyword casing.',
 			keywords: ['sql', 'format', 'query', 'postgres', 'mysql', 'beautify'],
-			seoTitle: 'SQL Query Formatter | DevSpace',
+			seoTitle: 'SQL Query Formatter | OxideKit',
 			seoDescription: 'Format and beautify SQL queries locally in your browser.',
 			usageSteps: [
 				'Paste a raw or minified SQL query.',
@@ -587,7 +587,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Parse raw HTTP headers into a table with security & caching explanations.',
 			keywords: ['http', 'headers', 'cors', 'csp', 'cache-control', 'cookie', 'parse'],
-			seoTitle: 'HTTP Header Parser & Inspector | DevSpace',
+			seoTitle: 'HTTP Header Parser & Inspector | OxideKit',
 			seoDescription:
 				'Parse raw HTTP headers and inspect caching, CORS, and security directives locally.',
 			usageSteps: [
@@ -603,7 +603,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'network-api',
 			description: 'Calculate IPv4 network, broadcast, netmask, and usable host range from CIDR.',
 			keywords: ['cidr', 'ip', 'subnet', 'netmask', 'ipv4', 'network', 'devops', 'vpc'],
-			seoTitle: 'IPv4 CIDR & Subnet Calculator | DevSpace',
+			seoTitle: 'IPv4 CIDR & Subnet Calculator | OxideKit',
 			seoDescription:
 				'Compute IPv4 network address, broadcast, netmask, and host ranges from CIDR locally.',
 			usageSteps: [
@@ -620,7 +620,7 @@ export const TOOLS: ToolDefinition[] = (
 			description:
 				'Identify browser, rendering engine, OS, and device type from User-Agent strings.',
 			keywords: ['user-agent', 'ua', 'browser', 'os', 'device', 'mobile', 'parse'],
-			seoTitle: 'User-Agent String Parser | DevSpace',
+			seoTitle: 'User-Agent String Parser | OxideKit',
 			seoDescription:
 				'Parse browser, engine, OS, and device details from User-Agent strings locally.',
 			usageSteps: [
@@ -639,7 +639,7 @@ export const TOOLS: ToolDefinition[] = (
 			description: 'Convert Unix epoch (s/ms/µs) to UTC, local, and relative time.',
 			keywords: ['timestamp', 'unix', 'epoch', 'date', 'time', 'utc', 'iso8601'],
 			popular: true,
-			seoTitle: 'Unix Timestamp Converter | DevSpace',
+			seoTitle: 'Unix Timestamp Converter | OxideKit',
 			seoDescription: 'Convert Unix timestamps and ISO-8601 dates locally in your browser.',
 			usageSteps: [
 				'Copy current epoch from the live clock or paste any timestamp.',
@@ -654,7 +654,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'converters',
 			description: 'Explain 5-field cron expressions and preview the next 5 UTC run times.',
 			keywords: ['cron', 'schedule', 'crontab', 'kubernetes', 'ci', 'timer'],
-			seoTitle: 'Cron Expression Parser & Next Runs | DevSpace',
+			seoTitle: 'Cron Expression Parser & Next Runs | OxideKit',
 			seoDescription: 'Validate 5-field cron expressions and preview upcoming schedules locally.',
 			usageSteps: [
 				'Enter a 5-field cron expression or pick a common preset.',
@@ -669,7 +669,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'converters',
 			description: 'Convert HEX, RGB, and HSL with live swatch and WCAG contrast ratios.',
 			keywords: ['color', 'hex', 'rgb', 'hsl', 'contrast', 'wcag', 'css'],
-			seoTitle: 'HEX, RGB & HSL Color Converter | DevSpace',
+			seoTitle: 'HEX, RGB & HSL Color Converter | OxideKit',
 			seoDescription: 'Convert HEX, RGB, and HSL colors with WCAG contrast check locally.',
 			usageSteps: [
 				'Enter HEX, RGB, or HSL (or use the native color picker).',
@@ -685,7 +685,7 @@ export const TOOLS: ToolDefinition[] = (
 			description:
 				'Convert arbitrary-precision BigInt integers across Binary, Octal, Decimal, and Hex.',
 			keywords: ['binary', 'octal', 'decimal', 'hex', 'base', 'radix', 'bigint'],
-			seoTitle: 'Binary, Octal, Decimal & Hex Converter | DevSpace',
+			seoTitle: 'Binary, Octal, Decimal & Hex Converter | OxideKit',
 			seoDescription: 'Convert integers across Base 2, 8, 10, and 16 with BigInt precision.',
 			usageSteps: [
 				'Choose the source base (Binary, Octal, Decimal, or Hex).',
@@ -700,7 +700,7 @@ export const TOOLS: ToolDefinition[] = (
 			category: 'converters',
 			description: 'Generate scannable SVG and PNG QR codes locally for URLs and text.',
 			keywords: ['qr', 'qrcode', 'barcode', 'mobile', 'link', 'svg', 'png'],
-			seoTitle: 'Local QR Code Generator (SVG & PNG) | DevSpace',
+			seoTitle: 'Local QR Code Generator (SVG & PNG) | OxideKit',
 			seoDescription: 'Generate QR codes locally in your browser and download as SVG or PNG.',
 			usageSteps: [
 				'Enter a URL or text and select error correction level (L/M/Q/H).',
@@ -716,7 +716,7 @@ export const TOOLS: ToolDefinition[] = (
 			description:
 				'Preview SVG safely on light/dark checkerboards, minify, and export CSS Data URI.',
 			keywords: ['svg', 'preview', 'minify', 'optimize', 'data-uri', 'css', 'icon'],
-			seoTitle: 'SVG Preview, Minifier & CSS Data URI | DevSpace',
+			seoTitle: 'SVG Preview, Minifier & CSS Data URI | OxideKit',
 			seoDescription:
 				'Preview sanitized SVG snippets, minify markup, and generate CSS Data URIs locally.',
 			usageSteps: [
@@ -728,7 +728,7 @@ export const TOOLS: ToolDefinition[] = (
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/tools/${t.slug}` }));
 
-export const SITE_URL = 'https://devspace.vercel.app';
+export const SITE_URL = 'https://oxidekit.vercel.app';
 
 export function getToolBySlug(slug: ToolSlug): ToolDefinition | undefined {
 	return TOOLS.find((t) => t.slug === slug);

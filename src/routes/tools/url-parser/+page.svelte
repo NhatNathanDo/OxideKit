@@ -7,7 +7,7 @@
 
 	const tool = getToolBySlug('url-parser')!;
 
-	let input = $state('https://api.devspace.dev:8443/v1/tools?q=json%20diff&limit=20#results');
+	let input = $state('https://api.oxidekit.dev:8443/v1/tools?q=json%20diff&limit=20#results');
 	const result = $derived(parseUrlString(input));
 </script>
 

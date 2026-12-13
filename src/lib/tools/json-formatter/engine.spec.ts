@@ -20,11 +20,11 @@ describe('json-formatter engine', () => {
 	});
 
 	it('minifies formatted JSON and calculates byte reduction', () => {
-		const pretty = '{\n  "name": "DevSpace",\n  "emoji": "🚀"\n}';
+		const pretty = '{\n  "name": "OxideKit",\n  "emoji": "🚀"\n}';
 		const res = minifyJson(pretty);
 		expect(res.ok).toBe(true);
 		if (res.ok) {
-			expect(res.value).toBe('{"name":"DevSpace","emoji":"🚀"}');
+			expect(res.value).toBe('{"name":"OxideKit","emoji":"🚀"}');
 			expect(res.meta?.outputBytes).toBeLessThan(res.meta?.inputBytes ?? 999);
 		}
 	});

@@ -1,11 +1,11 @@
 ---
-name: add-devspace-tool
+name: add-oxidekit-tool
 description: >-
-  End-to-end runbook for adding a new developer utility to DevSpace in SvelteKit
+  End-to-end runbook for adding a new developer utility to OxideKit in SvelteKit
   following Spec-Driven Development, Vitest TDD, Tool Registry conventions, and privacy/SEO gates.
 ---
 
-# Add a New DevSpace Tool (SvelteKit)
+# Add a New OxideKit Tool (SvelteKit)
 
 Follow these steps in order whenever implementing a new tool from `docs/specs/01-BRD.md`.
 
@@ -21,7 +21,7 @@ Follow these steps in order whenever implementing a new tool from `docs/specs/01
    - Guarantee 100% client-side execution and zero persistence of user inputs.
 
 3. **Build Svelte 5 Workspace UI**
-   - Place UI components in `src/lib/components/tools/<slug>/` using Svelte 5 runes (`$state`, `$derived`, `$props`) and shared DevSpace workspace primitives.
+   - Place UI components in `src/lib/components/tools/<slug>/` using Svelte 5 runes (`$state`, `$derived`, `$props`) and shared OxideKit workspace primitives.
    - Wrap the workspace in `<svelte:boundary>` for fault isolation.
    - Only include actions relevant to this tool (Copy, Clear, Swap, Upload, Download, Sample, Regenerate).
    - Display required security/privacy disclaimers where applicable (JWT, Hashing, Generators).

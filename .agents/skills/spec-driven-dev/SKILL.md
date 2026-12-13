@@ -1,12 +1,12 @@
 ---
 name: spec-driven-dev
 description: >-
-  Guides Spec-Driven Development (SDD) for DevSpace: drafting and maintaining
+  Guides Spec-Driven Development (SDD) for OxideKit: drafting and maintaining
   SRS (02-SRS.md), Technical Design Document (03-TDD.md), and per-tool Feature
   Specs (docs/specs/features/<slug>.spec.md) traced to 01-BRD.md.
 ---
 
-# Spec-Driven Development Skill (DevSpace)
+# Spec-Driven Development Skill (OxideKit)
 
 Use this skill whenever designing a new document (`02-SRS.md`, `03-TDD.md`) or specifying a tool/module before writing code.
 

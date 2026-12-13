@@ -1,4 +1,4 @@
-# DevSpace Engineering Rules & Spec-Driven Constitution
+# OxideKit Engineering Rules & Spec-Driven Constitution
 
 ## 1. Source of Truth
 
@@ -41,4 +41,4 @@ Check `.agents/skills/` for detailed runbooks:
 
 - `spec-driven-dev` — Authoring SRS, TDD (Technical Design), and per-tool feature specs.
 - `tdd-workflow` — Executing Red-Green-Refactor test-driven development with Vitest.
-- `add-devspace-tool` — End-to-end checklist for adding a new DevSpace utility in SvelteKit.
+- `add-oxidekit-tool` — End-to-end checklist for adding a new OxideKit utility in SvelteKit.

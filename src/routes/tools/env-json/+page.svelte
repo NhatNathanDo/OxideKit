@@ -40,8 +40,8 @@
 				onclick={() =>
 					(input =
 						direction === 'env-to-json'
-							? '# App config\nPORT=3000\nAPP_NAME="DevSpace Local"\nDEBUG=true'
-							: '{\n  "PORT": "3000",\n  "APP_NAME": "DevSpace Local",\n  "DEBUG": true\n}')}
+							? '# App config\nPORT=3000\nAPP_NAME="OxideKit Local"\nDEBUG=true'
+							: '{\n  "PORT": "3000",\n  "APP_NAME": "OxideKit Local",\n  "DEBUG": true\n}')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

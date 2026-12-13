@@ -8,11 +8,11 @@ describe('url-encoder engine', () => {
 	});
 
 	it('preserves URL structure in full-uri mode', () => {
-		const res = encodeUrl('https://devspace.dev/search?q=hello world', {
+		const res = encodeUrl('https://oxidekit.dev/search?q=hello world', {
 			mode: 'full-uri',
 			plusForSpace: false
 		});
-		expect(res).toEqual({ ok: true, value: 'https://devspace.dev/search?q=hello%20world' });
+		expect(res).toEqual({ ok: true, value: 'https://oxidekit.dev/search?q=hello%20world' });
 	});
 
 	it('supports plus-for-space form encoding roundtrip', () => {

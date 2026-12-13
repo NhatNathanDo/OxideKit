@@ -32,7 +32,7 @@
 
 	let { open, onClose }: Props = $props();
 
-	const RECENT_KEY = 'devspace:recent-slugs';
+	const RECENT_KEY = 'oxidekit:recent-slugs';
 	const currentPath = $derived(page.url.pathname);
 	let filter = $state('');
 

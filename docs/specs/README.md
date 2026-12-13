@@ -1,10 +1,10 @@
-# DevSpace Specifications (Spec-Driven Development)
+# OxideKit Specifications (Spec-Driven Development)
 
-This directory is the **Single Source of Truth** for DevSpace's product, technical, and feature specifications.
+This directory is the **Single Source of Truth** for OxideKit's product, technical, and feature specifications.
 
 ## Spec-Driven Lifecycle
 
-All work in DevSpace follows a strict **Spec → Test (TDD) → Implement → Verify** pipeline:
+All work in OxideKit follows a strict **Spec → Test (TDD) → Implement → Verify** pipeline:
 
 1. **[01-BRD.md](./01-BRD.md)** — Business Requirements Document _(Baseline v1.1 — SvelteKit + TypeScript)_
    - Defines product vision, scope, out-of-scope boundaries, `BR-*`, `FR-*`, `SEC-*`, `NFR-*`, 49-tool matrix, and MVP P0/P1/P2 priorities.

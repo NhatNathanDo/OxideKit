@@ -46,7 +46,7 @@ Check applicable actions from BRD Section 4:
 
 ## 7. SEO & Discoverability
 
-- **Page Title:** `<Tool Name> — Free Online Developer Tool | DevSpace`
+- **Page Title:** `<Tool Name> — Free Online Developer Tool | OxideKit`
 - **Meta Description:** `<Concise 140-155 char description>`
 - **Search Keywords / Aliases:** `["keyword1", "keyword2"]`
 - **Related Tools:** `["slug-1", "slug-2", "slug-3"]`

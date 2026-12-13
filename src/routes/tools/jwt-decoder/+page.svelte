@@ -41,7 +41,7 @@
 			2
 		)
 	);
-	let encodeSecret = $state('devspace-local-test-secret');
+	let encodeSecret = $state('oxidekit-local-test-secret');
 	let encodedToken = $state('');
 	let encodeError = $state('');
 

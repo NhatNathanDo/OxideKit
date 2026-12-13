@@ -1,11 +1,11 @@
 ---
 name: tdd-workflow
 description: >-
-  Enforces Test-Driven Development (Red-Green-Refactor) using Vitest for DevSpace
+  Enforces Test-Driven Development (Red-Green-Refactor) using Vitest for OxideKit
   client-side tool engines, SvelteKit utilities, and privacy/security invariants.
 ---
 
-# Test-Driven Development (TDD) Workflow (DevSpace)
+# Test-Driven Development (TDD) Workflow (OxideKit)
 
 Use this skill whenever implementing a tool engine, parser, validator, converter, or core utility.
 

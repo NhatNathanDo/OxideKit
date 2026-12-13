@@ -47,7 +47,7 @@
 	<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
 		<UiSwitch bind:checked={uppercase} label="Uppercase hex" />
 		<div class="flex items-center gap-1.5">
-			<button type="button" onclick={() => (input = 'DevSpace Web Crypto API')} class="wb-btn">
+			<button type="button" onclick={() => (input = 'OxideKit Web Crypto API')} class="wb-btn">
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>
 			</button>
 			<UiTooltip text="Clear">

@@ -48,8 +48,8 @@
 				onclick={() =>
 					(input =
 						mode === 'stringify'
-							? '{"msg":"Hello \\"DevSpace\\"","ok":true}'
-							: '"{\\"msg\\":\\"Hello DevSpace\\",\\"ok\\":true}"')}
+							? '{"msg":"Hello \\"OxideKit\\"","ok":true}'
+							: '"{\\"msg\\":\\"Hello OxideKit\\",\\"ok\\":true}"')}
 				class="wb-btn"
 			>
 				<FileCode2 class="h-3.5 w-3.5" /><span>Sample</span>

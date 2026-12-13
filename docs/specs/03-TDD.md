@@ -1,4 +1,4 @@
-# Technical Design Document (TDD): DevSpace MVP
+# Technical Design Document (TDD): OxideKit MVP
 
 - **Version:** 1.0
 - **Derived From:** [`01-BRD.md`](./01-BRD.md), [`02-SRS.md`](./02-SRS.md)
@@ -8,7 +8,7 @@
 
 ## 1. Architecture Overview
 
-DevSpace uses a **Static Prerendered SPA** architecture:
+OxideKit uses a **Static Prerendered SPA** architecture:
 
 - `src/routes/+layout.ts` exports `export const prerender = true;`, compiling every route (`/`, `/tools/*`, `/sitemap.xml`) into static HTML/assets served directly from Vercel Edge CDN with zero serverless runtime cost.
 - Client-side navigation uses SvelteKit's router for instant `< 50ms` transitions between tools while keeping the sidebar, header, and theme state intact.

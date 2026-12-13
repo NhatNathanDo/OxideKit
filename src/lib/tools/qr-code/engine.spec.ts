@@ -3,7 +3,7 @@ import { generateQrCode } from './engine';
 
 describe('qr-code engine', () => {
 	it('generates SVG and PNG data URL locally', async () => {
-		const res = await generateQrCode('https://devspace.vercel.app', 'M');
+		const res = await generateQrCode('https://oxidekit.vercel.app', 'M');
 		expect(res.ok).toBe(true);
 		if (res.ok) {
 			expect(res.value.svg).toContain('<svg');

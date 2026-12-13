@@ -1,6 +1,6 @@
 import { browser } from '$app/env';
 
-const THEME_KEY = 'devspace:theme';
+const THEME_KEY = 'oxidekit:theme';
 
 class ThemeStore {
 	dark = $state(false);

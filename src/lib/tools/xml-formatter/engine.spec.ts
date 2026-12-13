@@ -3,15 +3,15 @@ import { formatXml, minifyXml } from './engine';
 
 describe('xml-formatter engine', () => {
 	it('formats and minifies valid XML cleanly', () => {
-		const res = formatXml('<root><item id="1"><name>DevSpace</name></item></root>', 2);
+		const res = formatXml('<root><item id="1"><name>OxideKit</name></item></root>', 2);
 		expect(res.ok).toBe(true);
 		if (res.ok) {
 			expect(res.value).toBe(
-				'<root>\n  <item id="1">\n    <name>DevSpace</name>\n  </item>\n</root>'
+				'<root>\n  <item id="1">\n    <name>OxideKit</name>\n  </item>\n</root>'
 			);
 			expect(minifyXml(res.value)).toEqual({
 				ok: true,
-				value: '<root><item id="1"><name>DevSpace</name></item></root>'
+				value: '<root><item id="1"><name>OxideKit</name></item></root>'
 			});
 		}
 	});

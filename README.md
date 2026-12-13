@@ -1,4 +1,4 @@
-# DevSpace
+# OxideKit
 
 > **One workspace. Every developer utility you need.**
 
@@ -126,7 +126,7 @@ npm run dev
 ## Project Structure
 
 ```text
-devspace/
+oxidekit/
 ├── docs/specs/                # BRD, SRS, TDD, and feature spec templates
 ├── .agents/skills/            # Spec-Driven, TDD, and tool-authoring skills
 ├── src/

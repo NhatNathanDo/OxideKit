@@ -13,7 +13,7 @@
 	let input = $state(
 		loadDraft(
 			'markdown-preview',
-			'# DevSpace Markdown\n\nWrite **clean** documentation with `inline code` and lists:\n\n- 100% client-side\n- Strict HTML escaping (XSS-safe)\n\n```\nnpm run dev\n```\n\n> Tip: Copy the sanitized HTML output directly from the toolbar.'
+			'# OxideKit Markdown\n\nWrite **clean** documentation with `inline code` and lists:\n\n- 100% client-side\n- Strict HTML escaping (XSS-safe)\n\n```\nnpm run dev\n```\n\n> Tip: Copy the sanitized HTML output directly from the toolbar.'
 		)
 	);
 	$effect(() => saveDraft('markdown-preview', input));

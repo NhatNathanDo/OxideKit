@@ -1,4 +1,4 @@
-# Software Requirements Specification (SRS): DevSpace MVP
+# Software Requirements Specification (SRS): OxideKit MVP
 
 - **Version:** 1.0
 - **Derived From:** [`01-BRD.md`](./01-BRD.md) (v1.1)
@@ -8,7 +8,7 @@
 
 ## 1. System Scope
 
-DevSpace MVP delivers a statically prerendered, 100% client-side SvelteKit web application comprising:
+OxideKit MVP delivers a statically prerendered, 100% client-side SvelteKit web application comprising:
 
 - **Homepage / Dashboard (`/`)**: Product overview, privacy badge, quick search trigger, Popular Tools, Category navigation, and full active Tool Directory.
 - **Global Command Palette (`Ctrl/Cmd + K`)**: Real-time multi-attribute search (`name`, `keywords`, `category`, `description`), `ArrowUp`/`ArrowDown`/`Enter`/`Escape` keyboard navigation.

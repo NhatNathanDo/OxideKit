@@ -10,7 +10,7 @@ const MAX_DRAFT_CHARS = 200_000; // 200KB cap per tool to protect sessionStorage
 export function loadDraft(key: string, fallback = ''): string {
 	if (!browser) return fallback;
 	try {
-		const saved = sessionStorage.getItem(`devspace:draft:${key}`);
+		const saved = sessionStorage.getItem(`oxidekit:draft:${key}`);
 		return saved !== null ? saved : fallback;
 	} catch {
 		return fallback;
@@ -21,9 +21,9 @@ export function saveDraft(key: string, value: string): void {
 	if (!browser) return;
 	try {
 		if (!value) {
-			sessionStorage.removeItem(`devspace:draft:${key}`);
+			sessionStorage.removeItem(`oxidekit:draft:${key}`);
 		} else if (value.length <= MAX_DRAFT_CHARS) {
-			sessionStorage.setItem(`devspace:draft:${key}`, value);
+			sessionStorage.setItem(`oxidekit:draft:${key}`, value);
 		}
 	} catch {
 		// ignore quota errors gracefully
