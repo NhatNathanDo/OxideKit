@@ -11,7 +11,10 @@ import {
 	Clock,
 	Code2,
 	Compass,
+	Container,
 	Database,
+	FileBadge,
+	FileCheck2,
 	FileCode2,
 	FileDiff,
 	FileJson2,
@@ -24,6 +27,7 @@ import {
 	Globe,
 	Hash,
 	KeyRound,
+	KeySquare,
 	Languages,
 	Link2,
 	ListFilter,
@@ -91,5 +95,11 @@ export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
 	'color-converter': Palette,
 	'number-base': Calculator,
 	'qr-code': QrCode,
-	'svg-preview': Sparkles
+	'svg-preview': Sparkles,
+	'toml-converter': FileCode2,
+	'docker-compose': Container,
+	'json-schema': FileCheck2,
+	'x509-decoder': FileBadge,
+	'id-generator': Hash,
+	'crypto-cipher': KeySquare
 };

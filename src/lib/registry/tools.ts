@@ -39,7 +39,13 @@ export type ToolSlug =
 	| 'color-converter'
 	| 'number-base'
 	| 'qr-code'
-	| 'svg-preview';
+	| 'svg-preview'
+	| 'toml-converter'
+	| 'docker-compose'
+	| 'json-schema'
+	| 'x509-decoder'
+	| 'id-generator'
+	| 'crypto-cipher';
 
 export type ToolRoute = `/tools/${ToolSlug}`;
 
@@ -724,6 +730,103 @@ export const TOOLS: ToolDefinition[] = (
 				'Copy minified SVG or ready-to-use CSS background-image Data URI.'
 			],
 			relatedSlugs: ['xml-formatter', 'color-converter', 'qr-code']
+		},
+		{
+			slug: 'toml-converter',
+			name: 'TOML ↔ JSON / YAML',
+			shortName: 'TOML Converter',
+			category: 'json-data',
+			description: 'Convert between TOML, JSON, and YAML configuration files locally.',
+			keywords: ['toml', 'json', 'yaml', 'cargo', 'pyproject', 'config', 'convert'],
+			seoTitle: 'TOML to JSON & YAML Converter | OxideKit',
+			seoDescription:
+				'Convert TOML, JSON, and YAML files bidirectionally in your browser with zero uploads.',
+			usageSteps: [
+				'Choose source and target formats (TOML, JSON, or YAML).',
+				'Paste Cargo.toml, pyproject.toml, or JSON/YAML config to convert instantly.'
+			],
+			relatedSlugs: ['json-yaml', 'env-json', 'json-formatter']
+		},
+		{
+			slug: 'json-schema',
+			name: 'JSON Schema Generator',
+			shortName: 'JSON Schema',
+			category: 'json-data',
+			description: 'Infer Draft 2020-12 JSON Schema with format detection from sample JSON.',
+			keywords: ['json', 'schema', 'draft-2020-12', 'validate', 'openapi', 'types'],
+			seoTitle: 'JSON Schema Generator (Draft 2020-12) | OxideKit',
+			seoDescription:
+				'Generate JSON Schema Draft 2020-12 definitions with email, UUID, URI, and date-time format detection locally.',
+			usageSteps: [
+				'Paste a sample JSON payload into the editor.',
+				'Toggle required fields, additionalProperties, and string format inference.'
+			],
+			relatedSlugs: ['json-to-ts', 'json-formatter', 'json-tree']
+		},
+		{
+			slug: 'docker-compose',
+			name: 'Docker Run → Compose',
+			shortName: 'Docker Compose',
+			category: 'network-api',
+			description: 'Convert docker run CLI commands into clean docker-compose.yml files.',
+			keywords: ['docker', 'compose', 'yaml', 'container', 'devops', 'run'],
+			seoTitle: 'Docker Run to Docker Compose Converter | OxideKit',
+			seoDescription:
+				'Convert docker run commands with ports, volumes, env vars, and networks into docker-compose.yml locally.',
+			usageSteps: [
+				'Paste a single-line or multi-line docker run command.',
+				'Copy the generated docker-compose.yml service definition.'
+			],
+			relatedSlugs: ['json-yaml', 'env-json', 'curl-converter']
+		},
+		{
+			slug: 'x509-decoder',
+			name: 'X.509 PEM Decoder',
+			shortName: 'X.509 Cert',
+			category: 'security',
+			description:
+				'Inspect SSL/TLS PEM certificates, SANs, validity dates, and SHA-256 fingerprint.',
+			keywords: ['x509', 'ssl', 'tls', 'pem', 'certificate', 'crt', 'asn1', 'fingerprint'],
+			seoTitle: 'X.509 SSL/TLS PEM Certificate Decoder | OxideKit',
+			seoDescription:
+				'Decode PEM SSL/TLS certificates locally in your browser to inspect subject, issuer, SANs, expiry, and SHA-256 fingerprint.',
+			usageSteps: [
+				'Paste a -----BEGIN CERTIFICATE----- PEM block.',
+				'Inspect subject, issuer, SANs, expiration status, and SHA-256 fingerprint locally.'
+			],
+			relatedSlugs: ['jwt-decoder', 'hash-generator', 'crypto-cipher']
+		},
+		{
+			slug: 'id-generator',
+			name: 'ULID / NanoID / UUID v7',
+			shortName: 'ULID / NanoID',
+			category: 'security',
+			description: 'Generate sortable ULIDs, RFC 9562 UUID v7, NanoIDs, and decode timestamps.',
+			keywords: ['ulid', 'nanoid', 'uuidv7', 'uuid', 'id', 'sortable', 'timestamp'],
+			seoTitle: 'ULID, NanoID & UUID v7 Generator | OxideKit',
+			seoDescription:
+				'Generate cryptographically random ULIDs, UUID v7, and custom NanoIDs locally and inspect embedded timestamps.',
+			usageSteps: [
+				'Select ULID, UUID v7, or NanoID and choose the batch count.',
+				'Paste any ULID or UUID v7 below to decode its embedded creation timestamp.'
+			],
+			relatedSlugs: ['uuid-generator', 'timestamp-converter', 'password-generator']
+		},
+		{
+			slug: 'crypto-cipher',
+			name: 'AES-GCM & HMAC',
+			shortName: 'AES-GCM / HMAC',
+			category: 'security',
+			description: 'Encrypt/decrypt text with AES-256-GCM and sign webhooks with HMAC-SHA256/512.',
+			keywords: ['aes', 'aes-gcm', 'encrypt', 'decrypt', 'hmac', 'webhook', 'crypto'],
+			seoTitle: 'AES-256-GCM Encryptor & HMAC Signer | OxideKit',
+			seoDescription:
+				'Encrypt and decrypt text using Web Crypto AES-256-GCM (PBKDF2) and generate HMAC-SHA256/384/512 webhook signatures locally.',
+			usageSteps: [
+				'Choose AES-GCM Encrypt/Decrypt or HMAC Signer mode.',
+				'All cryptographic operations run locally via Web Crypto API — secrets are never stored.'
+			],
+			relatedSlugs: ['hash-generator', 'jwt-decoder', 'password-generator']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/tools/${t.slug}` }));
