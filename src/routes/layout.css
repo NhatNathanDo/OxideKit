@@ -17,7 +17,7 @@
 	--border-strong: #d4d4d8;
 	--text-primary: #09090b;
 	--text-secondary: #52525b;
-	--text-muted: #71717a;
+	--text-muted: #5c5c66;
 	--accent: #09090b;
 	--accent-fg: #fafafa;
 	--focus-ring: #3b82f6;
@@ -36,7 +36,7 @@ html.dark {
 	--border-strong: #383838;
 	--text-primary: #fafafa;
 	--text-secondary: #a3a3a3;
-	--text-muted: #6e6e6e;
+	--text-muted: #8c8c8c;
 	--accent: #fafafa;
 	--accent-fg: #090909;
 	--focus-ring: #525252;
