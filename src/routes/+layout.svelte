@@ -8,6 +8,7 @@
 	import { Tooltip } from 'bits-ui';
 	import { theme } from '#lib/stores/theme.svelte';
 	import Header from '#lib/components/layout/Header.svelte';
+	import Footer from '#lib/components/layout/Footer.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import CommandPalette from '#lib/components/layout/CommandPalette.svelte';
 
@@ -62,12 +63,16 @@
 		<div class="flex min-h-0 flex-1 overflow-hidden">
 			<Sidebar open={sidebarOpen} onClose={() => (sidebarOpen = false)} />
 
-			<main bind:this={mainEl} class="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-7">
+			<main
+				bind:this={mainEl}
+				class="flex min-w-0 flex-1 flex-col overflow-y-auto px-4 pt-5 sm:px-6 lg:px-7"
+			>
 				{#key page.url.pathname}
-					<div in:fade={{ duration: 110 }} class="min-h-full">
+					<div in:fade={{ duration: 110 }} class="flex-1">
 						{@render children()}
 					</div>
 				{/key}
+				<Footer />
 			</main>
 		</div>
 	</div>
