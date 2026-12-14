@@ -56,7 +56,7 @@ export type ToolSlug =
 	| 'basic-auth'
 	| 'world-clock';
 
-export type ToolRoute = `/tools/${ToolSlug}`;
+export type ToolRoute = `/${ToolSlug}`;
 
 export interface ToolCategory {
 	id: ToolCategoryId;
@@ -982,7 +982,7 @@ export const TOOLS: ToolDefinition[] = (
 			relatedSlugs: ['timestamp-converter', 'cron-parser', 'id-generator']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
-).map((t) => ({ ...t, route: `/tools/${t.slug}` }));
+).map((t) => ({ ...t, route: `/${t.slug}` }));
 
 export const SITE_URL = 'https://oxidekit.vercel.app';
 

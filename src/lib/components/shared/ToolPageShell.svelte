@@ -21,7 +21,7 @@
 	let notesOpen = $state(false);
 	const relatedTools = $derived(getRelatedTools(tool));
 	const ToolIcon = $derived(TOOL_ICONS[tool.slug]);
-	const canonicalUrl = $derived(`${SITE_URL}/tools/${tool.slug}`);
+	const canonicalUrl = $derived(`${SITE_URL}${tool.route}`);
 	const ogImage = `${SITE_URL}/og-image.svg`;
 	const categoryName = $derived(
 		TOOL_CATEGORIES.find((c) => c.id === tool.category)?.name ?? 'Developer Tools'

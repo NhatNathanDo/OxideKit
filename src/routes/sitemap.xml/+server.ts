@@ -7,7 +7,7 @@ export function GET() {
 	const entries = [
 		{ loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'weekly' },
 		...TOOLS.map((tool) => ({
-			loc: `${SITE_URL}/tools/${tool.slug}`,
+			loc: `${SITE_URL}${tool.route}`,
 			priority: tool.popular ? '0.9' : '0.8',
 			changefreq: 'monthly'
 		}))

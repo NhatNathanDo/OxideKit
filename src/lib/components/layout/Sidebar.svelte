@@ -77,7 +77,7 @@
 	// Only react to route changes — untrack openGroups & recentSlugs so manual collapse/Collapse All never fights back
 	$effect(() => {
 		const path = currentPath;
-		const match = path.match(/^\/tools\/([^/]+)$/);
+		const match = path.match(/^\/([^/]+)$/);
 		if (!match) return;
 		const slug = match[1] as ToolSlug;
 		const activeTool = getToolBySlug(slug);

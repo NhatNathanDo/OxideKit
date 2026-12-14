@@ -8,6 +8,7 @@ describe('Tool Registry', () => {
 
 		const categoryIds = new Set(TOOL_CATEGORIES.map((c) => c.id));
 		for (const tool of TOOLS) {
+			expect(tool.route).toBe(`/${tool.slug}`);
 			expect(categoryIds.has(tool.category)).toBe(true);
 			for (const rel of tool.relatedSlugs) {
 				expect(getToolBySlug(rel)).toBeDefined();

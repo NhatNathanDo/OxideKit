@@ -1,4 +1,16 @@
 {
+	"redirects": [
+		{
+			"source": "/tools/:slug",
+			"destination": "/:slug",
+			"statusCode": 301
+		},
+		{
+			"source": "/tools",
+			"destination": "/",
+			"statusCode": 301
+		}
+	],
 	"headers": [
 		{
 			"source": "/(.*)",

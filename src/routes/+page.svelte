@@ -62,7 +62,7 @@
 					'@type': 'ListItem',
 					position: index + 1,
 					name: t.name,
-					url: `${SITE_URL}/tools/${t.slug}`
+					url: `${SITE_URL}${t.route}`
 				}))
 			}
 		]
