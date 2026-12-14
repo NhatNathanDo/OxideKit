@@ -8,7 +8,7 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ## Highlights
 
-- **60 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
+- **60 developer utilities** across 7 balanced categories, all statically prerendered for instant edge delivery.
 - **100% client-side privacy**: zero network calls for tool processing; Web Crypto API for AES-256-GCM, HMAC, PKCE, hashing, UUID/ULID/NanoID, and password generation; isolated Web Worker with 2s ReDoS timeout for regex evaluation.
 - **Session-only draft cache**: non-sensitive inputs are preserved across `F5` refreshes via debounced `sessionStorage` and automatically cleared when the tab closes (secrets, passphrases, and credentials are never cached).
 - **60fps Smart Navigation**: `Cmd/Ctrl + K` global command palette, zero-reflow CSS Grid auto-expanding sidebar with session recents and instant filter, light & dark pure-carbon theme.

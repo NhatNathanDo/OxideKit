@@ -1,5 +1,11 @@
 export type ToolCategoryId =
-	'json-data' | 'encoding' | 'security' | 'text-string' | 'network-api' | 'converters';
+	| 'json-data'
+	| 'codegen'
+	| 'security'
+	| 'encoding'
+	| 'text-string'
+	| 'network-time'
+	| 'frontend-media';
 
 export type ToolSlug =
 	| 'json-formatter'
@@ -92,37 +98,43 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
 		id: 'json-data',
 		name: 'JSON & Data',
 		shortName: 'JSON & Data',
-		description: 'Format, validate, diff, escape, and convert structured data.'
+		description: 'Format, query, diff, escape, and convert structured data formats.'
 	},
 	{
-		id: 'encoding',
-		name: 'Encoding & Tokens',
-		shortName: 'Encoding',
-		description: 'Inspect JWTs and encode or decode transport formats.'
+		id: 'codegen',
+		name: 'Code, Schema & SQL',
+		shortName: 'Code & SQL',
+		description: 'Generate TypeScript, Zod, JSON Schema, SQL, cURL, and Docker Compose.'
 	},
 	{
 		id: 'security',
-		name: 'Security & Crypto',
-		shortName: 'Security',
-		description: 'Local Web Crypto digests, UUIDs, and CSPRNG passwords.'
+		name: 'Security & Auth',
+		shortName: 'Security & Auth',
+		description: 'JWT, Web Crypto ciphers, hashes, PKCE, CSP, X.509, and CSPRNG IDs.'
+	},
+	{
+		id: 'encoding',
+		name: 'Encoding & Bytes',
+		shortName: 'Encoding',
+		description: 'Encode or decode Base64, URLs, HTML entities, Unicode, Hex, and bases.'
 	},
 	{
 		id: 'text-string',
-		name: 'Text, Regex & Docs',
-		shortName: 'Text & Regex',
-		description: 'Regex testing, diffs, case conversion, line processing, and Markdown.'
+		name: 'Text, Regex & AI',
+		shortName: 'Text & AI',
+		description: 'Regex testing, diffs, LLM token counting, Markdown, and line tools.'
 	},
 	{
-		id: 'network-api',
-		name: 'Network, API & SQL',
-		shortName: 'Network & SQL',
-		description: 'Parse URLs & cURL, browse HTTP status codes, and format SQL.'
+		id: 'network-time',
+		name: 'Network, DevOps & Time',
+		shortName: 'Network & Time',
+		description: 'URLs, HTTP headers/status, CIDR subnets, chmod, timestamps, and Cron.'
 	},
 	{
-		id: 'converters',
-		name: 'Converters & Time',
-		shortName: 'Converters',
-		description: 'Timestamps, Cron schedules, colors, and number bases.'
+		id: 'frontend-media',
+		name: 'Design, CSS & Media',
+		shortName: 'Design & Media',
+		description: 'OKLCH palettes, WCAG contrast, CSS clamp(), Mermaid, SVG, QR, and images.'
 	}
 ];
 
@@ -213,7 +225,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'json-to-ts',
 			name: 'JSON → TypeScript',
 			shortName: 'JSON → TS',
-			category: 'json-data',
+			category: 'codegen',
 			description: 'Generate TypeScript interfaces and types directly from JSON payloads.',
 			keywords: ['json', 'typescript', 'ts', 'interface', 'type', 'schema', 'codegen'],
 			seoTitle: 'JSON to TypeScript Interface Generator | OxideKit',
@@ -279,7 +291,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'jwt-decoder',
 			name: 'JWT Debugger',
 			shortName: 'JWT Encoder / Decoder',
-			category: 'encoding',
+			category: 'security',
 			description: 'Decode, verify, and encode/sign HS256/384/512 JSON Web Tokens locally.',
 			keywords: [
 				'jwt',
@@ -419,7 +431,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'chmod',
 			name: 'Chmod Calculator',
 			shortName: 'Chmod',
-			category: 'security',
+			category: 'network-time',
 			description: 'Calculate Unix octal permissions (755, 644) and symbolic rwxr-xr-x flags.',
 			keywords: ['chmod', 'unix', 'linux', 'permissions', 'octal', '755', '644', 'rwx'],
 			seoTitle: 'Unix Chmod Permission Calculator | OxideKit',
@@ -546,7 +558,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'url-parser',
 			name: 'URL Parser',
 			shortName: 'URL Parser',
-			category: 'network-api',
+			category: 'network-time',
 			description: 'Break down protocol, host, port, path, hash, and decoded query parameters.',
 			keywords: ['url', 'parse', 'query', 'params', 'host', 'pathname'],
 			seoTitle: 'URL & Query String Parser | OxideKit',
@@ -561,7 +573,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'http-status',
 			name: 'HTTP Status Codes',
 			shortName: 'HTTP Status',
-			category: 'network-api',
+			category: 'network-time',
 			description: 'Fast searchable reference for 1xx–5xx HTTP status codes.',
 			keywords: ['http', 'status', 'code', '404', '422', '429', '500', 'rest', 'api'],
 			seoTitle: 'HTTP Status Code Reference | OxideKit',
@@ -576,7 +588,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'curl-converter',
 			name: 'cURL Converter',
 			shortName: 'cURL Converter',
-			category: 'network-api',
+			category: 'codegen',
 			description: 'Parse cURL commands and generate JS fetch, Go net/http, or PHP snippets.',
 			keywords: ['curl', 'fetch', 'javascript', 'go', 'php', 'http', 'api', 'request'],
 			seoTitle: 'cURL to Fetch, Go & PHP Converter | OxideKit',
@@ -591,7 +603,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'sql-formatter',
 			name: 'SQL Formatter',
 			shortName: 'SQL Formatter',
-			category: 'network-api',
+			category: 'codegen',
 			description: 'Format minified SQL queries with clause line breaks and keyword casing.',
 			keywords: ['sql', 'format', 'query', 'postgres', 'mysql', 'beautify'],
 			seoTitle: 'SQL Query Formatter | OxideKit',
@@ -606,7 +618,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'http-headers',
 			name: 'HTTP Header Parser',
 			shortName: 'HTTP Headers',
-			category: 'network-api',
+			category: 'network-time',
 			description: 'Parse raw HTTP headers into a table with security & caching explanations.',
 			keywords: ['http', 'headers', 'cors', 'csp', 'cache-control', 'cookie', 'parse'],
 			seoTitle: 'HTTP Header Parser & Inspector | OxideKit',
@@ -622,7 +634,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'cidr-calculator',
 			name: 'CIDR / IP Subnet',
 			shortName: 'CIDR Subnet',
-			category: 'network-api',
+			category: 'network-time',
 			description: 'Calculate IPv4 network, broadcast, netmask, and usable host range from CIDR.',
 			keywords: ['cidr', 'ip', 'subnet', 'netmask', 'ipv4', 'network', 'devops', 'vpc'],
 			seoTitle: 'IPv4 CIDR & Subnet Calculator | OxideKit',
@@ -638,7 +650,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'user-agent',
 			name: 'User-Agent Parser',
 			shortName: 'User-Agent',
-			category: 'network-api',
+			category: 'network-time',
 			description:
 				'Identify browser, rendering engine, OS, and device type from User-Agent strings.',
 			keywords: ['user-agent', 'ua', 'browser', 'os', 'device', 'mobile', 'parse'],
@@ -657,7 +669,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'timestamp-converter',
 			name: 'Timestamp Converter',
 			shortName: 'Timestamp',
-			category: 'converters',
+			category: 'network-time',
 			description: 'Convert Unix epoch (s/ms/µs) to UTC, local, and relative time.',
 			keywords: ['timestamp', 'unix', 'epoch', 'date', 'time', 'utc', 'iso8601'],
 			popular: true,
@@ -673,7 +685,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'cron-parser',
 			name: 'Cron Parser',
 			shortName: 'Cron Parser',
-			category: 'converters',
+			category: 'network-time',
 			description: 'Explain 5-field cron expressions and preview the next 5 UTC run times.',
 			keywords: ['cron', 'schedule', 'crontab', 'kubernetes', 'ci', 'timer'],
 			seoTitle: 'Cron Expression Parser & Next Runs | OxideKit',
@@ -688,7 +700,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'color-converter',
 			name: 'Color Converter',
 			shortName: 'Color Converter',
-			category: 'converters',
+			category: 'frontend-media',
 			description: 'Convert HEX, RGB, and HSL with live swatch and WCAG contrast ratios.',
 			keywords: ['color', 'hex', 'rgb', 'hsl', 'contrast', 'wcag', 'css'],
 			seoTitle: 'HEX, RGB & HSL Color Converter | OxideKit',
@@ -703,7 +715,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'number-base',
 			name: 'Number Base Converter',
 			shortName: 'Number Base',
-			category: 'converters',
+			category: 'encoding',
 			description:
 				'Convert arbitrary-precision BigInt integers across Binary, Octal, Decimal, and Hex.',
 			keywords: ['binary', 'octal', 'decimal', 'hex', 'base', 'radix', 'bigint'],
@@ -719,7 +731,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'qr-code',
 			name: 'QR Code Generator',
 			shortName: 'QR Code',
-			category: 'converters',
+			category: 'frontend-media',
 			description: 'Generate scannable SVG and PNG QR codes locally for URLs and text.',
 			keywords: ['qr', 'qrcode', 'barcode', 'mobile', 'link', 'svg', 'png'],
 			seoTitle: 'Local QR Code Generator (SVG & PNG) | OxideKit',
@@ -734,7 +746,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'svg-preview',
 			name: 'SVG Preview & Data URI',
 			shortName: 'SVG Preview',
-			category: 'converters',
+			category: 'frontend-media',
 			description:
 				'Preview SVG safely on light/dark checkerboards, minify, and export CSS Data URI.',
 			keywords: ['svg', 'preview', 'minify', 'optimize', 'data-uri', 'css', 'icon'],
@@ -767,7 +779,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'json-schema',
 			name: 'JSON Schema Generator',
 			shortName: 'JSON Schema',
-			category: 'json-data',
+			category: 'codegen',
 			description: 'Infer Draft 2020-12 JSON Schema with format detection from sample JSON.',
 			keywords: ['json', 'schema', 'draft-2020-12', 'validate', 'openapi', 'types'],
 			seoTitle: 'JSON Schema Generator (Draft 2020-12) | OxideKit',
@@ -783,7 +795,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'docker-compose',
 			name: 'Docker Run → Compose',
 			shortName: 'Docker Compose',
-			category: 'network-api',
+			category: 'codegen',
 			description: 'Convert docker run CLI commands into clean docker-compose.yml files.',
 			keywords: ['docker', 'compose', 'yaml', 'container', 'devops', 'run'],
 			seoTitle: 'Docker Run to Docker Compose Converter | OxideKit',
@@ -848,7 +860,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'contrast-checker',
 			name: 'WCAG Contrast Checker',
 			shortName: 'Contrast',
-			category: 'converters',
+			category: 'frontend-media',
 			description: 'Check WCAG 2.1 AA/AAA color contrast ratios between foreground and background.',
 			keywords: ['wcag', 'contrast', 'a11y', 'accessibility', 'color', 'aa', 'aaa'],
 			seoTitle: 'WCAG 2.1 Color Contrast Checker (AA/AAA) | OxideKit',
@@ -864,7 +876,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'css-clamp',
 			name: 'CSS clamp() & PX ↔ REM',
 			shortName: 'CSS clamp()',
-			category: 'converters',
+			category: 'frontend-media',
 			description: 'Generate fluid CSS clamp() typography formulas and convert PX ↔ REM.',
 			keywords: ['css', 'clamp', 'fluid', 'typography', 'px', 'rem', 'viewport', 'responsive'],
 			seoTitle: 'CSS clamp() Fluid Calculator & PX/REM Converter | OxideKit',
@@ -896,7 +908,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'og-meta',
 			name: 'Open Graph & Meta Preview',
 			shortName: 'OG Meta Tags',
-			category: 'network-api',
+			category: 'frontend-media',
 			description: 'Generate Open Graph & Twitter Card meta tags with live social card preview.',
 			keywords: ['og', 'open-graph', 'meta', 'seo', 'twitter', 'social', 'preview', 'html'],
 			seoTitle: 'Open Graph & Twitter Card Meta Tag Generator | OxideKit',
@@ -928,7 +940,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'data-to-sql',
 			name: 'JSON / CSV → SQL & Markdown',
 			shortName: 'Data → SQL/MD',
-			category: 'json-data',
+			category: 'codegen',
 			description: 'Convert JSON arrays or CSV into SQL INSERT statements and Markdown tables.',
 			keywords: ['sql', 'insert', 'markdown', 'table', 'json', 'csv', 'postgres', 'mysql'],
 			seoTitle: 'JSON & CSV to SQL INSERT and Markdown Table | OxideKit',
@@ -960,7 +972,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'basic-auth',
 			name: 'HTTP Basic Auth',
 			shortName: 'Basic Auth',
-			category: 'network-api',
+			category: 'security',
 			description: 'Encode username:password into Authorization: Basic headers or decode tokens.',
 			keywords: ['basic', 'auth', 'http', 'header', 'authorization', 'base64', 'curl'],
 			seoTitle: 'HTTP Basic Auth Header Generator & Decoder | OxideKit',
@@ -976,7 +988,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'world-clock',
 			name: 'World Clock & Timezones',
 			shortName: 'World Clock',
-			category: 'converters',
+			category: 'network-time',
 			description: 'Compare any instant or live clock across UTC, Vietnam, US, EU, and APAC zones.',
 			keywords: ['timezone', 'world', 'clock', 'utc', 'iso', 'vietnam', 'pst', 'est'],
 			seoTitle: 'Developer Timezone Matrix & World Clock | OxideKit',
@@ -1022,7 +1034,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'json-to-zod',
 			name: 'JSON → Zod Schema',
 			shortName: 'JSON → Zod',
-			category: 'json-data',
+			category: 'codegen',
 			popular: true,
 			description:
 				'Generate type-safe Zod validation schemas and z.infer TypeScript types directly from JSON payloads.',
@@ -1040,7 +1052,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'oklch-converter',
 			name: 'OKLCH Color & Palette',
 			shortName: 'OKLCH Color',
-			category: 'converters',
+			category: 'frontend-media',
 			popular: true,
 			description:
 				'Convert HEX, RGB, and HSL to perceptual OKLCH and generate 11-step Tailwind CSS v4 @theme color scales.',
@@ -1069,7 +1081,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'mermaid-preview',
 			name: 'Mermaid Live Preview',
 			shortName: 'Mermaid Preview',
-			category: 'converters',
+			category: 'frontend-media',
 			popular: true,
 			description:
 				'Render Mermaid flowcharts, sequence, ER, state, and class diagrams locally with SVG and PNG export.',
@@ -1142,7 +1154,7 @@ export const TOOLS: ToolDefinition[] = (
 			slug: 'image-converter',
 			name: 'Image Converter & Compressor',
 			shortName: 'Image Converter',
-			category: 'converters',
+			category: 'frontend-media',
 			popular: true,
 			description:
 				'Convert and compress PNG, JPEG, and WebP images 100% locally using Browser Canvas — zero uploads.',

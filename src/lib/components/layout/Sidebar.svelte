@@ -45,11 +45,12 @@
 	// Smart default: only open the active category (or first category on homepage)
 	let openGroups = $state<Record<ToolCategoryId, boolean>>({
 		'json-data': true,
-		encoding: false,
+		codegen: false,
 		security: false,
+		encoding: false,
 		'text-string': false,
-		'network-api': false,
-		converters: false
+		'network-time': false,
+		'frontend-media': false
 	});
 
 	let recentSlugs = $state<ToolSlug[]>([]);

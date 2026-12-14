@@ -58,11 +58,12 @@ type IconComponent = Component<{ class?: string }>;
 
 export const CATEGORY_ICONS: Record<ToolCategoryId, IconComponent> = {
 	'json-data': Braces,
-	encoding: KeyRound,
+	codegen: Code2,
 	security: Shield,
+	encoding: Binary,
 	'text-string': FileText,
-	'network-api': Globe,
-	converters: Clock
+	'network-time': Globe,
+	'frontend-media': Palette
 };
 
 export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
