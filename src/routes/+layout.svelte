@@ -1,6 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { onMount, type Snippet } from 'svelte';
+	import { dev } from '$app/environment';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';
@@ -11,6 +12,11 @@
 	import CommandPalette from '#lib/components/layout/CommandPalette.svelte';
 
 	let { children }: { children: Snippet } = $props();
+
+	const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim() ?? '';
+	const umamiScriptUrl =
+		import.meta.env.VITE_UMAMI_SCRIPT_URL?.trim() || 'https://cloud.umami.is/script.js';
+	const umamiDomains = import.meta.env.VITE_UMAMI_DOMAINS?.trim() || undefined;
 
 	let searchOpen = $state(false);
 	let sidebarOpen = $state(false);
@@ -31,6 +37,18 @@
 		}
 	}
 </script>
+
+<svelte:head>
+	{#if !dev && umamiWebsiteId}
+		<script
+			defer
+			src={umamiScriptUrl}
+			data-website-id={umamiWebsiteId}
+			data-domains={umamiDomains}
+			data-do-not-track="true"
+		></script>
+	{/if}
+</svelte:head>
 
 <svelte:window onkeydown={handleGlobalKeydown} />
 
