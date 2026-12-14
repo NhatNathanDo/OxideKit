@@ -118,5 +118,12 @@ export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
 	'data-to-sql': Table2,
 	'hex-binary': Binary,
 	'basic-auth': LockKeyhole,
-	'world-clock': Globe2
+	'world-clock': Globe2,
+	'token-counter': Calculator,
+	'json-to-zod': FileCheck2,
+	'oklch-converter': Palette,
+	'mermaid-preview': Share2,
+	jsonpath: ListFilter,
+	'csp-generator': ShieldCheck,
+	'image-converter': Image
 };

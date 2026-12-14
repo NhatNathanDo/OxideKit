@@ -54,7 +54,14 @@ export type ToolSlug =
 	| 'data-to-sql'
 	| 'hex-binary'
 	| 'basic-auth'
-	| 'world-clock';
+	| 'world-clock'
+	| 'token-counter'
+	| 'json-to-zod'
+	| 'oklch-converter'
+	| 'mermaid-preview'
+	| 'jsonpath'
+	| 'csp-generator'
+	| 'image-converter';
 
 export type ToolRoute = `/${ToolSlug}`;
 
@@ -980,6 +987,185 @@ export const TOOLS: ToolDefinition[] = (
 				'Click Copy on any timezone row to grab its formatted timestamp.'
 			],
 			relatedSlugs: ['timestamp-converter', 'cron-parser', 'id-generator']
+		},
+		{
+			slug: 'token-counter',
+			name: 'LLM Token Counter & Cost',
+			shortName: 'Token Counter',
+			category: 'text-string',
+			popular: true,
+			description:
+				'Estimate LLM token counts, context window usage, and API costs locally for GPT-4o, Claude, Gemini, and Llama.',
+			keywords: [
+				'token',
+				'counter',
+				'llm',
+				'openai',
+				'gpt',
+				'claude',
+				'gemini',
+				'llama',
+				'prompt',
+				'cost',
+				'bpe'
+			],
+			seoTitle: 'LLM Token Counter & API Cost Calculator (100% Local) | OxideKit',
+			seoDescription:
+				'Count LLM tokens and estimate prompt costs for GPT-4o, Claude, Gemini, and Llama locally in your browser without sending prompts to any server.',
+			usageSteps: [
+				'Paste your prompt, system instructions, or JSON payload into the editor.',
+				'Adjust expected output tokens to compare context usage and estimated USD cost across models.'
+			],
+			relatedSlugs: ['text-counter', 'json-formatter', 'markdown-preview']
+		},
+		{
+			slug: 'json-to-zod',
+			name: 'JSON → Zod Schema',
+			shortName: 'JSON → Zod',
+			category: 'json-data',
+			popular: true,
+			description:
+				'Generate type-safe Zod validation schemas and z.infer TypeScript types directly from JSON payloads.',
+			keywords: ['json', 'zod', 'schema', 'typescript', 'validation', 'ts', 'infer', 'codegen'],
+			seoTitle: 'JSON to Zod Schema Generator Online | OxideKit',
+			seoDescription:
+				'Convert JSON objects and arrays into clean Zod schemas with email, UUID, URL, datetime refinements and z.infer TypeScript types locally.',
+			usageSteps: [
+				'Paste any JSON API response or config object.',
+				'Toggle format inference (.email, .uuid, .url, .datetime), strict mode, and z.infer type export.'
+			],
+			relatedSlugs: ['json-to-ts', 'json-schema', 'json-formatter']
+		},
+		{
+			slug: 'oklch-converter',
+			name: 'OKLCH Color & Palette',
+			shortName: 'OKLCH Color',
+			category: 'converters',
+			popular: true,
+			description:
+				'Convert HEX, RGB, and HSL to perceptual OKLCH and generate 11-step Tailwind CSS v4 @theme color scales.',
+			keywords: [
+				'oklch',
+				'color',
+				'hex',
+				'tailwind',
+				'v4',
+				'palette',
+				'oklab',
+				'theme',
+				'gamut',
+				'css'
+			],
+			seoTitle: 'OKLCH Color Converter & Tailwind v4 Palette Generator | OxideKit',
+			seoDescription:
+				'Convert HEX, RGB, and HSL colors to OKLCH with sRGB gamut checks and generate 50–950 Tailwind CSS v4 @theme palettes locally.',
+			usageSteps: [
+				'Enter any HEX, RGB, HSL, or OKLCH color or tweak the L / C / H sliders.',
+				'Copy individual CSS values or the complete 50–950 Tailwind v4 @theme palette.'
+			],
+			relatedSlugs: ['color-converter', 'contrast-checker', 'css-clamp']
+		},
+		{
+			slug: 'mermaid-preview',
+			name: 'Mermaid Live Preview',
+			shortName: 'Mermaid Preview',
+			category: 'converters',
+			popular: true,
+			description:
+				'Render Mermaid flowcharts, sequence, ER, state, and class diagrams locally with SVG and PNG export.',
+			keywords: [
+				'mermaid',
+				'diagram',
+				'flowchart',
+				'sequence',
+				'erd',
+				'svg',
+				'png',
+				'chart',
+				'live',
+				'editor'
+			],
+			seoTitle: 'Mermaid Live Editor & SVG/PNG Exporter (Local) | OxideKit',
+			seoDescription:
+				'Preview Mermaid flowcharts, sequence, ER, and state diagrams locally in your browser with strict XSS sanitization and one-click SVG/PNG export.',
+			usageSteps: [
+				'Pick a diagram preset or paste Mermaid syntax in the editor.',
+				'Inspect the live vector diagram and download it as SVG or high-DPI PNG.'
+			],
+			relatedSlugs: ['svg-preview', 'markdown-preview', 'docker-compose']
+		},
+		{
+			slug: 'jsonpath',
+			name: 'JSONPath Evaluator',
+			shortName: 'JSONPath',
+			category: 'json-data',
+			popular: true,
+			description:
+				'Query and filter JSON documents using JSONPath expressions (wildcards, slices, recursive descent, filters).',
+			keywords: ['jsonpath', 'json', 'query', 'filter', 'jq', 'extract', 'path', 'api'],
+			seoTitle: 'JSONPath Evaluator & Online Query Tester | OxideKit',
+			seoDescription:
+				'Test JSONPath expressions with wildcards, array slices, recursive descent (..), and filter predicates locally in your browser.',
+			usageSteps: [
+				'Paste a JSON payload and enter a JSONPath query starting with $.',
+				'Inspect matched values and normalized JSONPath locations in real time.'
+			],
+			relatedSlugs: ['json-tree', 'json-formatter', 'json-diff']
+		},
+		{
+			slug: 'csp-generator',
+			name: 'CSP Builder & Analyzer',
+			shortName: 'CSP Builder',
+			category: 'security',
+			description:
+				'Build Content-Security-Policy headers for Vercel/Nginx/HTML and audit existing CSP policies for XSS risks.',
+			keywords: [
+				'csp',
+				'content-security-policy',
+				'security',
+				'header',
+				'xss',
+				'audit',
+				'vercel',
+				'nginx'
+			],
+			seoTitle: 'CSP Header Generator & Security Policy Analyzer | OxideKit',
+			seoDescription:
+				'Build strict Content-Security-Policy headers and audit existing CSP rules for unsafe-inline, unsafe-eval, and wildcard risks locally.',
+			usageSteps: [
+				'Start from a security preset or parse an existing Content-Security-Policy header.',
+				'Review the automated security grade and copy ready-to-deploy HTTP, Vercel, Nginx, or <meta> snippets.'
+			],
+			relatedSlugs: ['http-headers', 'x509-decoder', 'og-meta']
+		},
+		{
+			slug: 'image-converter',
+			name: 'Image Converter & Compressor',
+			shortName: 'Image Converter',
+			category: 'converters',
+			popular: true,
+			description:
+				'Convert and compress PNG, JPEG, and WebP images 100% locally using Browser Canvas — zero uploads.',
+			keywords: [
+				'image',
+				'compress',
+				'convert',
+				'webp',
+				'png',
+				'jpeg',
+				'jpg',
+				'resize',
+				'optimize',
+				'offline'
+			],
+			seoTitle: 'Local Image Converter & Compressor (PNG / JPG / WebP) | OxideKit',
+			seoDescription:
+				'Convert PNG, JPEG, and WebP images and reduce file size 100% locally in your browser using Canvas API without uploading files to any server.',
+			usageSteps: [
+				'Drop or select an image file (never leaves your device).',
+				'Choose WebP, JPEG, or PNG, adjust quality or max width, and download the optimized result.'
+			],
+			relatedSlugs: ['image-base64', 'svg-preview', 'qr-code']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/${t.slug}` }));

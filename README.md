@@ -8,32 +8,34 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ## Highlights
 
-- **53 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
+- **60 developer utilities** across 6 categories, all statically prerendered for instant edge delivery.
 - **100% client-side privacy**: zero network calls for tool processing; Web Crypto API for AES-256-GCM, HMAC, PKCE, hashing, UUID/ULID/NanoID, and password generation; isolated Web Worker with 2s ReDoS timeout for regex evaluation.
 - **Session-only draft cache**: non-sensitive inputs are preserved across `F5` refreshes via debounced `sessionStorage` and automatically cleared when the tab closes (secrets, passphrases, and credentials are never cached).
 - **60fps Smart Navigation**: `Cmd/Ctrl + K` global command palette, zero-reflow CSS Grid auto-expanding sidebar with session recents and instant filter, light & dark pure-carbon theme.
-- **Spec-Driven & TDD**: backed by BRD, SRS, TDD, and feature specs (`docs/specs/`) and **111 Vitest unit tests** across 53 suites.
+- **Spec-Driven & TDD**: backed by BRD, SRS, TDD, and feature specs (`docs/specs/`) and **134 Vitest unit tests** across 60 suites.
 
 ---
 
-## Included Tools (53)
+## Included Tools (60)
 
-### JSON & Data (12)
+### JSON & Data (14)
 
-| Tool                        | Route             | Description                                                                           |
-| :-------------------------- | :---------------- | :------------------------------------------------------------------------------------ |
-| JSON Formatter              | `/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors                |
-| JSON Diff                   | `/json-diff`      | Semantic comparison of two JSON documents                                             |
-| JSON Tree Viewer            | `/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy                     |
-| JSON → TypeScript           | `/json-to-ts`     | Generate TypeScript `interface` / `type` definitions from JSON                        |
-| JSON Schema Generator       | `/json-schema`    | Infer Draft 2020-12 JSON Schema with email/UUID/URI/date-time detection               |
-| JSON Stringify / Escape     | `/json-stringify` | Escape raw strings into JSON literals and unescape back                               |
-| JSON ↔ YAML                 | `/json-yaml`      | Bidirectional JSON and YAML conversion                                                |
-| JSON ↔ CSV                  | `/json-csv`       | Convert arrays of objects to CSV and parse CSV back to JSON                           |
-| JSON / CSV → SQL & Markdown | `/data-to-sql`    | Convert JSON arrays or CSV into SQL `INSERT` statements and Markdown tables           |
-| TOML ↔ JSON / YAML          | `/toml-converter` | Bidirectional TOML, JSON, and YAML config conversion (`Cargo.toml`, `pyproject.toml`) |
-| `.env` ↔ JSON               | `/env-json`       | Convert `.env` key-value files to JSON and back                                       |
-| XML Formatter               | `/xml-formatter`  | Pretty-print and minify XML documents                                                 |
+| Tool                        | Route             | Description                                                                            |
+| :-------------------------- | :---------------- | :------------------------------------------------------------------------------------- |
+| JSON Formatter              | `/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors                 |
+| JSON Diff                   | `/json-diff`      | Semantic comparison of two JSON documents                                              |
+| JSON Tree Viewer            | `/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy                      |
+| JSON → TypeScript           | `/json-to-ts`     | Generate TypeScript `interface` / `type` definitions from JSON                         |
+| JSON → Zod Schema           | `/json-to-zod`    | Generate Zod validation schemas and `z.infer` TypeScript types from JSON               |
+| JSONPath Evaluator          | `/jsonpath`       | Query and filter JSON with wildcards, slices, recursive descent, and filter predicates |
+| JSON Schema Generator       | `/json-schema`    | Infer Draft 2020-12 JSON Schema with email/UUID/URI/date-time detection                |
+| JSON Stringify / Escape     | `/json-stringify` | Escape raw strings into JSON literals and unescape back                                |
+| JSON ↔ YAML                 | `/json-yaml`      | Bidirectional JSON and YAML conversion                                                 |
+| JSON ↔ CSV                  | `/json-csv`       | Convert arrays of objects to CSV and parse CSV back to JSON                            |
+| JSON / CSV → SQL & Markdown | `/data-to-sql`    | Convert JSON arrays or CSV into SQL `INSERT` statements and Markdown tables            |
+| TOML ↔ JSON / YAML          | `/toml-converter` | Bidirectional TOML, JSON, and YAML config conversion (`Cargo.toml`, `pyproject.toml`)  |
+| `.env` ↔ JSON               | `/env-json`       | Convert `.env` key-value files to JSON and back                                        |
+| XML Formatter               | `/xml-formatter`  | Pretty-print and minify XML documents                                                  |
 
 ### Encoding & Tokens (7)
 
@@ -47,7 +49,7 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 | HTML Entities             | `/html-entities`     | Encode and decode named and numeric HTML entities                                         |
 | Unicode Inspector         | `/unicode-inspector` | Inspect code points (`U+XXXX`), UTF-8 bytes, escapes, and invisible characters            |
 
-### Security & Crypto (8)
+### Security & Crypto (9)
 
 | Tool                    | Route                 | Description                                                                             |
 | :---------------------- | :-------------------- | :-------------------------------------------------------------------------------------- |
@@ -59,18 +61,20 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 | UUID Generator          | `/uuid-generator`     | Bulk cryptographically random UUID v4 generation                                        |
 | Password Generator      | `/password-generator` | CSPRNG password generator with configurable length, charset, and entropy bits           |
 | Chmod Calculator        | `/chmod`              | Interactive Unix permissions matrix (octal, symbolic, `chmod` command)                  |
+| CSP Builder & Analyzer  | `/csp-generator`      | Build `Content-Security-Policy` headers and audit existing CSP rules for XSS risks      |
 
-### Text & Regex (7)
+### Text & Regex (8)
 
-| Tool             | Route               | Description                                                                             |
-| :--------------- | :------------------ | :-------------------------------------------------------------------------------------- |
-| Regex Tester     | `/regex-tester`     | Live match highlights, capture groups, replacement preview, 2s ReDoS Web Worker timeout |
-| Text Diff        | `/text-diff`        | Line-by-line text comparison with unified diff highlighting                             |
-| Case Converter   | `/case-converter`   | `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, and more        |
-| Text Counter     | `/text-counter`     | Characters, words, sentences, lines, UTF-8 bytes, and reading time                      |
-| Line Tools       | `/line-tools`       | Sort, deduplicate, trim, reverse, and filter lines                                      |
-| Markdown Preview | `/markdown-preview` | Live GitHub-flavored Markdown preview with sanitized HTML output                        |
-| Lorem Ipsum      | `/lorem-generator`  | Generate placeholder paragraphs, sentences, or words                                    |
+| Tool                     | Route               | Description                                                                             |
+| :----------------------- | :------------------ | :-------------------------------------------------------------------------------------- |
+| Regex Tester             | `/regex-tester`     | Live match highlights, capture groups, replacement preview, 2s ReDoS Web Worker timeout |
+| Text Diff                | `/text-diff`        | Line-by-line text comparison with unified diff highlighting                             |
+| Case Converter           | `/case-converter`   | `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, and more        |
+| Text Counter             | `/text-counter`     | Characters, words, sentences, lines, UTF-8 bytes, and reading time                      |
+| LLM Token Counter & Cost | `/token-counter`    | Local BPE token counter and API cost estimator for GPT-4o, Claude, Gemini, and Llama    |
+| Line Tools               | `/line-tools`       | Sort, deduplicate, trim, reverse, and filter lines                                      |
+| Markdown Preview         | `/markdown-preview` | Live GitHub-flavored Markdown preview with sanitized HTML output                        |
+| Lorem Ipsum              | `/lorem-generator`  | Generate placeholder paragraphs, sentences, or words                                    |
 
 ### Network & DevOps (10)
 
@@ -87,19 +91,22 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 | IPv4 CIDR Calculator      | `/cidr-calculator` | Subnet mask, network/broadcast address, usable host range, RFC 1918 detection |
 | User-Agent Parser         | `/user-agent`      | Detect browser, engine, OS, and device type from User-Agent strings           |
 
-### Converters & Media (9)
+### Converters & Media (12)
 
-| Tool                     | Route                  | Description                                                                   |
-| :----------------------- | :--------------------- | :---------------------------------------------------------------------------- |
-| Unix Timestamp           | `/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time   |
-| World Clock & Timezones  | `/world-clock`         | Compare live or custom timestamps across UTC, Vietnam, US, EU, and APAC zones |
-| Cron Parser              | `/cron-parser`         | Human-readable cron explanation and upcoming execution schedule               |
-| Color Converter          | `/color-converter`     | Convert between HEX, RGB, and HSL with live swatch preview                    |
-| WCAG Contrast Checker    | `/contrast-checker`    | Check WCAG 2.1 AA/AAA color contrast ratios with live text preview            |
-| CSS `clamp()` & PX ↔ REM | `/css-clamp`           | Fluid responsive `clamp()` calculator and quick PX ↔ REM converter            |
-| Number Base              | `/number-base`         | Convert arbitrary-precision integers between BIN, OCT, DEC, and HEX           |
-| QR Code Generator        | `/qr-code`             | Generate QR codes locally with ECC levels and PNG/SVG download                |
-| SVG Preview & Data URI   | `/svg-preview`         | Sanitized live SVG preview, minification, and CSS Data URI export             |
+| Tool                         | Route                  | Description                                                                          |
+| :--------------------------- | :--------------------- | :----------------------------------------------------------------------------------- |
+| Unix Timestamp               | `/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time          |
+| World Clock & Timezones      | `/world-clock`         | Compare live or custom timestamps across UTC, Vietnam, US, EU, and APAC zones        |
+| Cron Parser                  | `/cron-parser`         | Human-readable cron explanation and upcoming execution schedule                      |
+| Color Converter              | `/color-converter`     | Convert between HEX, RGB, and HSL with live swatch preview                           |
+| WCAG Contrast Checker        | `/contrast-checker`    | Check WCAG 2.1 AA/AAA color contrast ratios with live text preview                   |
+| CSS `clamp()` & PX ↔ REM     | `/css-clamp`           | Fluid responsive `clamp()` calculator and quick PX ↔ REM converter                   |
+| Number Base                  | `/number-base`         | Convert arbitrary-precision integers between BIN, OCT, DEC, and HEX                  |
+| QR Code Generator            | `/qr-code`             | Generate QR codes locally with ECC levels and PNG/SVG download                       |
+| SVG Preview & Data URI       | `/svg-preview`         | Sanitized live SVG preview, minification, and CSS Data URI export                    |
+| OKLCH Color & Palette        | `/oklch-converter`     | Convert HEX/RGB/HSL ↔ OKLCH with sRGB gamut check and Tailwind v4 `@theme` scale     |
+| Mermaid Live Preview         | `/mermaid-preview`     | Render Mermaid flowcharts, sequence, ER, and state diagrams locally + SVG/PNG export |
+| Image Converter & Compressor | `/image-converter`     | Convert & compress PNG, JPEG, and WebP locally via Canvas API (zero uploads)         |
 
 ---
 
@@ -109,8 +116,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 - **Language**: TypeScript 6 (strict mode)
 - **Styling**: Tailwind CSS 4 + pure-carbon custom theme
 - **UI Primitives**: [`bits-ui`](https://bits-ui.com) + [`@lucide/svelte`](https://lucide.dev)
-- **Testing**: Vitest 5 (**111 unit tests across 53 test suites**)
-- **Deployment**: `@sveltejs/adapter-vercel` (55 statically prerendered routes)
+- **Testing**: Vitest 5 (**134 unit tests across 60 test suites**)
+- **Deployment**: `@sveltejs/adapter-vercel` (62 statically prerendered routes)
 
 ---
 
