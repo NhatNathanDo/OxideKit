@@ -149,7 +149,7 @@
 						{@const ToolIcon = TOOL_ICONS[tool.slug]}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
-							href={`${resolve('/')}tools/${tool.slug}`}
+							href={`${resolve('/')}${tool.slug}`}
 							class="group wb-panel flex items-start gap-3 rounded-xl p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
 						>
 							<span
@@ -199,7 +199,7 @@
 							{@const ToolIcon = TOOL_ICONS[tool.slug]}
 							<!-- eslint-disable svelte/no-navigation-without-resolve -->
 							<a
-								href={`${resolve('/')}tools/${tool.slug}`}
+								href={`${resolve('/')}${tool.slug}`}
 								class="group wb-panel flex items-start gap-3 rounded-xl p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
 							>
 								<span

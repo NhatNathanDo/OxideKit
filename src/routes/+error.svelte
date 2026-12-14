@@ -11,7 +11,7 @@
 	] as const;
 
 	function toolHref(slug: string): string {
-		return `${resolve('/')}tools/${slug}`;
+		return `${resolve('/')}${slug}`;
 	}
 </script>
 

@@ -20,8 +20,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### JSON & Data (12)
 
-| Tool                        | Route                   | Description                                                                           |
-| :-------------------------- | :---------------------- | :------------------------------------------------------------------------------------ |
+| Tool                        | Route             | Description                                                                           |
+| :-------------------------- | :---------------- | :------------------------------------------------------------------------------------ |
 | JSON Formatter              | `/json-formatter` | Beautify, minify, sort keys, and validate JSON with line/column errors                |
 | JSON Diff                   | `/json-diff`      | Semantic comparison of two JSON documents                                             |
 | JSON Tree Viewer            | `/json-tree`      | Interactive collapsible tree with one-click JSONPath & value copy                     |
@@ -37,8 +37,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### Encoding & Tokens (7)
 
-| Tool                      | Route                      | Description                                                                               |
-| :------------------------ | :------------------------- | :---------------------------------------------------------------------------------------- |
+| Tool                      | Route                | Description                                                                               |
+| :------------------------ | :------------------- | :---------------------------------------------------------------------------------------- |
 | JWT Debugger              | `/jwt-decoder`       | Decode JWT header/payload, inspect `exp`/`iat`/`nbf`, sign & verify HS256/384/512 locally |
 | Base64                    | `/base64`            | UTF-8 safe Base64 and URL-safe Base64 encode/decode                                       |
 | Image ↔ Base64 / Data URI | `/image-base64`      | Encode images to Base64 Data URIs or decode Data URIs to preview & download               |
@@ -49,8 +49,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### Security & Crypto (8)
 
-| Tool                    | Route                       | Description                                                                             |
-| :---------------------- | :-------------------------- | :-------------------------------------------------------------------------------------- |
+| Tool                    | Route                 | Description                                                                             |
+| :---------------------- | :-------------------- | :-------------------------------------------------------------------------------------- |
 | Hash Generator          | `/hash-generator`     | MD5, SHA-1, SHA-256, and SHA-512 hashes (Web Crypto API)                                |
 | AES-GCM & HMAC          | `/crypto-cipher`      | AES-256-GCM (PBKDF2) encryption/decryption and HMAC-SHA256/384/512 webhook signing      |
 | X.509 PEM Decoder       | `/x509-decoder`       | Inspect SSL/TLS PEM certificates, Subject/Issuer, SANs, expiry, and SHA-256 fingerprint |
@@ -62,8 +62,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### Text & Regex (7)
 
-| Tool             | Route                     | Description                                                                             |
-| :--------------- | :------------------------ | :-------------------------------------------------------------------------------------- |
+| Tool             | Route               | Description                                                                             |
+| :--------------- | :------------------ | :-------------------------------------------------------------------------------------- |
 | Regex Tester     | `/regex-tester`     | Live match highlights, capture groups, replacement preview, 2s ReDoS Web Worker timeout |
 | Text Diff        | `/text-diff`        | Line-by-line text comparison with unified diff highlighting                             |
 | Case Converter   | `/case-converter`   | `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, and more        |
@@ -74,8 +74,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### Network & DevOps (10)
 
-| Tool                      | Route                    | Description                                                                   |
-| :------------------------ | :----------------------- | :---------------------------------------------------------------------------- |
+| Tool                      | Route              | Description                                                                   |
+| :------------------------ | :----------------- | :---------------------------------------------------------------------------- |
 | URL Parser                | `/url-parser`      | Break down protocol, host, path, hash, and query parameters                   |
 | HTTP Status Codes         | `/http-status`     | Searchable reference for 1xx–5xx HTTP status codes                            |
 | HTTP Header Parser        | `/http-headers`    | Parse raw HTTP headers with security header diagnostics                       |
@@ -89,8 +89,8 @@ A fast, zero-auth, 100% client-side developer toolkit built with **SvelteKit 3**
 
 ### Converters & Media (9)
 
-| Tool                     | Route                        | Description                                                                   |
-| :----------------------- | :--------------------------- | :---------------------------------------------------------------------------- |
+| Tool                     | Route                  | Description                                                                   |
+| :----------------------- | :--------------------- | :---------------------------------------------------------------------------- |
 | Unix Timestamp           | `/timestamp-converter` | Convert Unix seconds/milliseconds ↔ ISO-8601, UTC, local, and relative time   |
 | World Clock & Timezones  | `/world-clock`         | Compare live or custom timestamps across UTC, Vietnam, US, EU, and APAC zones |
 | Cron Parser              | `/cron-parser`         | Human-readable cron explanation and upcoming execution schedule               |

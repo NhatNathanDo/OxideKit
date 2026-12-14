@@ -199,7 +199,7 @@
 			{:else}
 				<ul class="space-y-0.5">
 					{#each filteredTools as tool (tool.slug)}
-						{@const href = `${resolve('/')}tools/${tool.slug}`}
+						{@const href = `${resolve('/')}${tool.slug}`}
 						{@const active = currentPath === tool.route}
 						{@const ToolIcon = TOOL_ICONS[tool.slug]}
 						<li>
@@ -235,7 +235,7 @@
 					</div>
 					<ul class="space-y-0.5">
 						{#each recentTools as tool (tool.slug)}
-							{@const href = `${resolve('/')}tools/${tool.slug}`}
+							{@const href = `${resolve('/')}${tool.slug}`}
 							{@const active = currentPath === tool.route}
 							{@const ToolIcon = TOOL_ICONS[tool.slug]}
 							<li>
@@ -301,7 +301,7 @@
 												class="mt-1.5 ml-3.5 space-y-0.5 border-l border-[var(--border-hairline)] pl-2.5"
 											>
 												{#each tools as tool (tool.slug)}
-													{@const href = `${resolve('/')}tools/${tool.slug}`}
+													{@const href = `${resolve('/')}${tool.slug}`}
 													{@const active = currentPath === tool.route}
 													{@const ToolIcon = TOOL_ICONS[tool.slug]}
 													<li>

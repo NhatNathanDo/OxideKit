@@ -141,7 +141,7 @@
 					{@const RelIcon = TOOL_ICONS[rel.slug]}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -->
 					<a
-						href={`${resolve('/')}tools/${rel.slug}`}
+						href={`${resolve('/')}${rel.slug}`}
 						class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
 					>
 						<RelIcon class="h-3 w-3 text-[var(--text-muted)]" />

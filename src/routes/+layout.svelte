@@ -1,7 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { onMount, type Snippet } from 'svelte';
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';

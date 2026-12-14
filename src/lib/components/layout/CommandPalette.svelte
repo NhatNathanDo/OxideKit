@@ -36,7 +36,7 @@
 	function selectTool(slug: ToolSlug) {
 		open = false;
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		void goto(`${resolve('/')}tools/${slug}`);
+		void goto(`${resolve('/')}${slug}`);
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
