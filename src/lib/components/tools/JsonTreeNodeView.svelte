@@ -7,12 +7,19 @@
 		node: JsonTreeNode;
 		depth?: number;
 		onSelectPath: (path: string) => void;
+		expandControl?: { open: boolean; seq: number } | null;
 	}
 
-	let { node, depth = 0, onSelectPath }: Props = $props();
+	let { node, depth = 0, onSelectPath, expandControl = null }: Props = $props();
 
 	let expanded = $state(depth < 2);
 	const isContainer = $derived(node.type === 'object' || node.type === 'array');
+
+	$effect(() => {
+		if (expandControl) {
+			expanded = expandControl.open;
+		}
+	});
 </script>
 
 <div class="font-mono text-xs leading-6">
@@ -62,7 +69,7 @@
 	{#if isContainer && expanded && node.children}
 		<div class="ml-3.5 border-l border-[var(--border-hairline)] pl-2">
 			{#each node.children as child (child.path)}
-				<Self node={child} depth={depth + 1} {onSelectPath} />
+				<Self node={child} depth={depth + 1} {onSelectPath} {expandControl} />
 			{/each}
 		</div>
 	{/if}

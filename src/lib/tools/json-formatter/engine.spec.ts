@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { formatJson, minifyJson, validateJson } from './engine';
+import {
+	filterJsonTree,
+	filterJsonValue,
+	formatJson,
+	getCursorLineCol,
+	minifyJson,
+	tokenizeJson,
+	validateJson
+} from './engine';
 
 describe('json-formatter engine', () => {
 	it('formats minified JSON with 2-space indent by default', () => {
@@ -50,5 +58,76 @@ describe('json-formatter engine', () => {
 		expect(validateJson('[1,2,3]')).toEqual({ ok: true, value: { valid: true, type: 'array' } });
 		expect(validateJson('{"a":1}')).toEqual({ ok: true, value: { valid: true, type: 'object' } });
 		expect(validateJson('invalid').ok).toBe(false);
+	});
+
+	it('tokenizes JSON into keys, strings, numbers, booleans, null, and punctuation', () => {
+		const tokens = tokenizeJson(
+			'{"name": "Oxide", "count": 42, "ok": true, "err": false, "x": null}'
+		);
+		expect(tokens.filter((t) => t.type === 'key').map((t) => t.text)).toEqual([
+			'"name"',
+			'"count"',
+			'"ok"',
+			'"err"',
+			'"x"'
+		]);
+		expect(tokens.filter((t) => t.type === 'string').map((t) => t.text)).toEqual(['"Oxide"']);
+		expect(tokens.filter((t) => t.type === 'number').map((t) => t.text)).toEqual(['42']);
+		expect(tokens.filter((t) => t.type === 'boolean').map((t) => t.text)).toEqual([
+			'true',
+			'false'
+		]);
+		expect(tokens.filter((t) => t.type === 'null').map((t) => t.text)).toEqual(['null']);
+	});
+
+	it('computes 1-based line and column from character offset', () => {
+		const text = '{\n  "a": 1,\n  "b": true\n}';
+		expect(getCursorLineCol(text, 0)).toEqual({ line: 1, column: 1 });
+		expect(getCursorLineCol(text, 2)).toEqual({ line: 2, column: 1 });
+		expect(getCursorLineCol(text, 7)).toEqual({ line: 2, column: 6 });
+		expect(getCursorLineCol(text, 999)).toEqual({ line: 4, column: 2 });
+		expect(getCursorLineCol(text, -5)).toEqual({ line: 1, column: 1 });
+	});
+
+	it('filters JSON values recursively by key or primitive value', () => {
+		const data = {
+			user: { name: 'Maya', role: 'admin', active: true },
+			meta: { version: 2, deleted: null },
+			tags: ['svelte', 'rust']
+		};
+
+		expect(filterJsonValue(data, '')).toEqual(data);
+		expect(filterJsonValue(data, 'maya')).toEqual({ user: { name: 'Maya' } });
+		expect(filterJsonValue(data, 'true')).toEqual({ user: { active: true } });
+		expect(filterJsonValue(data, 'rust')).toEqual({ tags: ['rust'] });
+		expect(filterJsonValue(data, 'nonexistent')).toBeUndefined();
+	});
+
+	it('filters JsonTreeNode preserving matching branches and counting matches', () => {
+		const root = {
+			key: '$',
+			path: '$',
+			type: 'object' as const,
+			childCount: 2,
+			children: [
+				{
+					key: 'user',
+					path: '$.user',
+					type: 'object' as const,
+					childCount: 2,
+					children: [
+						{ key: 'name', path: '$.user.name', type: 'string' as const, value: 'Maya' },
+						{ key: 'age', path: '$.user.age', type: 'number' as const, value: 30 }
+					]
+				},
+				{ key: 'active', path: '$.active', type: 'boolean' as const, value: true }
+			]
+		};
+
+		const filtered = filterJsonTree(root, 'maya');
+		expect(filtered.matchCount).toBe(1);
+		expect(filtered.node?.children).toHaveLength(1);
+		expect(filtered.node?.children?.[0]?.children).toHaveLength(1);
+		expect(filtered.node?.children?.[0]?.children?.[0]?.key).toBe('name');
 	});
 });
