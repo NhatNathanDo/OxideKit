@@ -17,14 +17,16 @@
 	class="sticky top-0 z-30 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 px-4 backdrop-blur-md"
 >
 	<div class="flex items-center gap-2.5">
-		<button
-			type="button"
-			onclick={onToggleSidebar}
-			aria-label="Toggle navigation"
-			class="wb-icon-btn border-transparent bg-transparent shadow-none lg:hidden"
-		>
-			<Menu class="h-4 w-4" />
-		</button>
+		<UiTooltip text="Toggle sidebar">
+			<button
+				type="button"
+				onclick={onToggleSidebar}
+				aria-label="Toggle navigation"
+				class="wb-icon-btn border-transparent bg-transparent shadow-none"
+			>
+				<Menu class="h-4 w-4" />
+			</button>
+		</UiTooltip>
 
 		<a
 			href={resolve('/')}

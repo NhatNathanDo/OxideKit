@@ -21,7 +21,16 @@
 
 	let searchOpen = $state(false);
 	let sidebarOpen = $state(false);
+	let desktopSidebarOpen = $state(true);
 	let mainEl: HTMLElement | undefined = $state();
+
+	function handleToggleSidebar() {
+		if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+			desktopSidebarOpen = !desktopSidebarOpen;
+		} else {
+			sidebarOpen = !sidebarOpen;
+		}
+	}
 
 	onMount(() => {
 		theme.init();
@@ -55,13 +64,14 @@
 
 <Tooltip.Provider>
 	<div class="flex h-screen flex-col overflow-hidden bg-[var(--bg-canvas)]">
-		<Header
-			onOpenSearch={() => (searchOpen = true)}
-			onToggleSidebar={() => (sidebarOpen = !sidebarOpen)}
-		/>
+		<Header onOpenSearch={() => (searchOpen = true)} onToggleSidebar={handleToggleSidebar} />
 
 		<div class="flex min-h-0 flex-1 overflow-hidden">
-			<Sidebar open={sidebarOpen} onClose={() => (sidebarOpen = false)} />
+			<Sidebar
+				open={sidebarOpen}
+				desktopOpen={desktopSidebarOpen}
+				onClose={() => (sidebarOpen = false)}
+			/>
 
 			<main
 				bind:this={mainEl}

@@ -27,10 +27,11 @@
 
 	interface Props {
 		open: boolean;
+		desktopOpen?: boolean;
 		onClose: () => void;
 	}
 
-	let { open, onClose }: Props = $props();
+	let { open, desktopOpen = true, onClose }: Props = $props();
 
 	const RECENT_KEY = 'oxidekit:recent-slugs';
 	const CATEGORIES_WITH_TOOLS = TOOL_CATEGORIES.map((category) => ({
@@ -127,9 +128,11 @@
 
 <aside
 	aria-label="Tool navigation"
-	class="fixed inset-y-0 left-0 z-50 flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)] transition-transform duration-150 will-change-transform lg:static lg:z-0 lg:translate-x-0 lg:will-change-auto {open
+	class="fixed inset-y-0 left-0 z-50 flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)] transition-[transform,width] duration-150 will-change-transform lg:static lg:z-0 lg:translate-x-0 lg:will-change-auto {open
 		? 'translate-x-0'
-		: '-translate-x-full'}"
+		: '-translate-x-full'} {desktopOpen
+		? 'lg:w-64 lg:border-r'
+		: 'lg:w-0 lg:overflow-hidden lg:border-r-0'}"
 >
 	<div
 		class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-3.5 lg:hidden"
