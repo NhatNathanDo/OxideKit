@@ -67,7 +67,19 @@ export type ToolSlug =
 	| 'mermaid-preview'
 	| 'jsonpath'
 	| 'csp-generator'
-	| 'image-converter';
+	| 'image-converter'
+	| 'totp-generator'
+	| 'keypair-generator'
+	| 'webhook-verifier'
+	| 'json-to-model'
+	| 'mock-data-generator'
+	| 'semver-tester'
+	| 'gitignore-generator'
+	| 'svg-optimizer'
+	| 'css-shadow-generator'
+	| 'favicon-generator'
+	| 'slug-generator'
+	| 'markdown-table';
 
 export type ToolRoute = `/${ToolSlug}`;
 
@@ -1178,6 +1190,217 @@ export const TOOLS: ToolDefinition[] = (
 				'Choose WebP, JPEG, or PNG, adjust quality or max width, and download the optimized result.'
 			],
 			relatedSlugs: ['image-base64', 'svg-preview', 'qr-code']
+		},
+		{
+			slug: 'totp-generator',
+			name: 'TOTP / 2FA Authenticator',
+			shortName: 'TOTP / 2FA',
+			category: 'security',
+			description:
+				'Generate real-time 6/8-digit TOTP codes from Base32 secrets or otpauth:// URIs.',
+			keywords: ['totp', '2fa', 'otp', 'authenticator', 'mfa', 'otpauth', 'hmac'],
+			seoTitle: 'TOTP & 2FA Code Generator | OxideKit',
+			seoDescription:
+				'Generate RFC 6238 TOTP 2FA codes locally in your browser using Web Crypto HMAC without sending secrets anywhere.',
+			usageSteps: [
+				'Paste a Base32 secret or otpauth://totp/... URI.',
+				'Inspect the live 6/8-digit TOTP code and countdown timer.'
+			],
+			relatedSlugs: ['jwt-decoder', 'crypto-cipher', 'pkce-generator']
+		},
+		{
+			slug: 'keypair-generator',
+			name: 'RSA / ECDSA Keypair Generator',
+			shortName: 'Keypair Gen',
+			category: 'security',
+			description:
+				'Generate RSA, ECDSA, and Ed25519 keypairs in PEM, JWK, and JWKS formats locally.',
+			keywords: ['rsa', 'ecdsa', 'ed25519', 'keypair', 'pem', 'jwk', 'jwks', 'public key'],
+			seoTitle: 'RSA, ECDSA & Ed25519 Keypair Generator (PEM / JWK / JWKS) | OxideKit',
+			seoDescription:
+				'Generate cryptographic public/private keypairs locally using Web Crypto API and export as PEM, JWK, or JWKS.',
+			usageSteps: [
+				'Select RSA-2048, RSA-4096, ES256, ES384, or Ed25519.',
+				'Copy or download the generated Public/Private PEM, JWK, or JWKS.'
+			],
+			relatedSlugs: ['jwt-decoder', 'x509-decoder', 'crypto-cipher']
+		},
+		{
+			slug: 'webhook-verifier',
+			name: 'Webhook Signature Verifier',
+			shortName: 'Webhook Verify',
+			category: 'security',
+			description:
+				'Sign and verify HMAC webhook signatures for GitHub, Stripe, Slack, and generic APIs.',
+			keywords: ['webhook', 'hmac', 'stripe', 'github', 'slack', 'signature', 'sha256'],
+			seoTitle: 'Webhook Signature Verifier (GitHub / Stripe / Slack) | OxideKit',
+			seoDescription:
+				'Verify and generate HMAC-SHA256 webhook signatures locally in your browser for GitHub, Stripe, and Slack.',
+			usageSteps: [
+				'Choose GitHub, Stripe, Slack, or Generic HMAC.',
+				'Paste payload, secret, and signature header to verify or generate a test signature.'
+			],
+			relatedSlugs: ['crypto-cipher', 'hash-generator', 'jwt-decoder']
+		},
+		{
+			slug: 'json-to-model',
+			name: 'JSON → Go / Rust / Python',
+			shortName: 'JSON → Model',
+			category: 'codegen',
+			description:
+				'Convert JSON payloads into Go structs, Rust serde structs, or Python Pydantic models.',
+			keywords: [
+				'json',
+				'go',
+				'golang',
+				'rust',
+				'serde',
+				'python',
+				'pydantic',
+				'dataclass',
+				'struct'
+			],
+			seoTitle: 'JSON to Go, Rust & Python Model Generator | OxideKit',
+			seoDescription:
+				'Generate idiomatic Go structs, Rust serde structs, and Python Pydantic/dataclass models from JSON locally.',
+			usageSteps: [
+				'Paste sample JSON on the left and choose Go, Rust, or Python.',
+				'Copy the generated struct/class definitions.'
+			],
+			relatedSlugs: ['json-to-ts', 'json-to-zod', 'json-schema']
+		},
+		{
+			slug: 'mock-data-generator',
+			name: 'Mock Data Generator',
+			shortName: 'Mock Data',
+			category: 'json-data',
+			description:
+				'Generate realistic fake datasets (UUID, email, name, date) as JSON, CSV, or SQL.',
+			keywords: ['mock', 'fake', 'seed', 'data', 'json', 'csv', 'sql', 'generator'],
+			seoTitle: 'Mock Data Generator (JSON / CSV / SQL) | OxideKit',
+			seoDescription:
+				'Generate realistic CSPRNG-backed mock datasets in JSON, CSV, or SQL INSERT format locally in your browser.',
+			usageSteps: [
+				'Configure columns, row count, and output format (JSON, CSV, or SQL).',
+				'Click Regenerate or Copy/Download the generated dataset.'
+			],
+			relatedSlugs: ['data-to-sql', 'json-csv', 'id-generator']
+		},
+		{
+			slug: 'semver-tester',
+			name: 'Semver Range Tester',
+			shortName: 'Semver Tester',
+			category: 'network-time',
+			description:
+				'Test semantic versions against ^, ~, and comparator ranges and sort version lists.',
+			keywords: ['semver', 'version', 'npm', 'caret', 'tilde', 'range', 'sort'],
+			seoTitle: 'Semver Range Tester & Version Sorter | OxideKit',
+			seoDescription:
+				'Check if semantic versions satisfy ^, ~, or comparator ranges and sort version lists locally.',
+			usageSteps: [
+				'Enter a version and a Semver range (e.g. ^1.2.0 or >=2.0.0 <3.0.0).',
+				'Paste multiple versions below to sort ascending or descending.'
+			],
+			relatedSlugs: ['cron-parser', 'regex-tester', 'line-tools']
+		},
+		{
+			slug: 'gitignore-generator',
+			name: '.gitignore Generator',
+			shortName: '.gitignore Gen',
+			category: 'network-time',
+			description:
+				'Combine and deduplicate .gitignore templates for Node, SvelteKit, Go, Rust, Python, and IDEs.',
+			keywords: ['gitignore', 'git', 'node', 'python', 'rust', 'go', 'docker', 'vscode'],
+			seoTitle: '.gitignore Generator | OxideKit',
+			seoDescription:
+				'Build clean, deduplicated .gitignore files for Node.js, SvelteKit, Next.js, Go, Rust, Python, Docker, and IDEs.',
+			usageSteps: [
+				'Select your languages, frameworks, OS, and IDE presets.',
+				'Add any custom patterns and copy or download .gitignore.'
+			],
+			relatedSlugs: ['docker-compose', 'env-json', 'chmod']
+		},
+		{
+			slug: 'svg-optimizer',
+			name: 'SVG Optimizer',
+			shortName: 'SVG Optimizer',
+			category: 'frontend-media',
+			description:
+				'Minify SVG markup by stripping metadata, comments, editor attributes, and extra precision.',
+			keywords: ['svg', 'optimize', 'minify', 'svgo', 'compress', 'vector'],
+			seoTitle: 'SVG Optimizer & Minifier | OxideKit',
+			seoDescription:
+				'Optimize and minify SVG files locally by removing XML declarations, comments, metadata, and redundant decimals.',
+			usageSteps: [
+				'Paste raw SVG markup or upload an .svg file.',
+				'Toggle optimization rules and copy or download the smaller SVG.'
+			],
+			relatedSlugs: ['svg-preview', 'image-converter', 'image-base64']
+		},
+		{
+			slug: 'css-shadow-generator',
+			name: 'CSS Shadow & Gradient',
+			shortName: 'Shadow / Gradient',
+			category: 'frontend-media',
+			description:
+				'Build multi-layer CSS box-shadows and gradients with live preview and Tailwind classes.',
+			keywords: ['css', 'box-shadow', 'gradient', 'tailwind', 'design', 'shadow'],
+			seoTitle: 'CSS Box-Shadow & Gradient Generator | OxideKit',
+			seoDescription:
+				'Visually design multi-layer CSS box-shadows and linear/radial gradients and copy Plain CSS or Tailwind classes.',
+			usageSteps: [
+				'Adjust shadow layers or gradient stops with live preview.',
+				'Copy the generated CSS rule or Tailwind arbitrary class.'
+			],
+			relatedSlugs: ['oklch-converter', 'css-clamp', 'color-converter']
+		},
+		{
+			slug: 'favicon-generator',
+			name: 'Favicon Pack Generator',
+			shortName: 'Favicon Gen',
+			category: 'frontend-media',
+			description: 'Generate 16–512px PNG favicons, HTML link tags, and site.webmanifest locally.',
+			keywords: ['favicon', 'icon', 'png', 'webmanifest', 'apple-touch-icon', 'pwa'],
+			seoTitle: 'Local Favicon Pack & Webmanifest Generator | OxideKit',
+			seoDescription:
+				'Create PNG favicons (16, 32, 180, 192, 512px), HTML meta tags, and site.webmanifest 100% locally via Canvas.',
+			usageSteps: [
+				'Upload an image or customize a monogram/emoji icon.',
+				'Download PNG sizes and copy the HTML tags and site.webmanifest.'
+			],
+			relatedSlugs: ['image-converter', 'svg-preview', 'og-meta']
+		},
+		{
+			slug: 'slug-generator',
+			name: 'Slug & Filename Sanitizer',
+			shortName: 'Slug Generator',
+			category: 'text-string',
+			description: 'Convert Unicode and Vietnamese text into clean URL slugs and safe filenames.',
+			keywords: ['slug', 'url', 'vietnamese', 'transliterate', 'sanitize', 'filename', 'seo'],
+			seoTitle: 'URL Slug & Filename Sanitizer | OxideKit',
+			seoDescription:
+				'Convert titles with Unicode or Vietnamese diacritics into clean SEO-friendly URL slugs and safe filenames.',
+			usageSteps: [
+				'Type or paste titles (supports Vietnamese diacritics and Unicode).',
+				'Choose separator, case, and max length, then copy the generated slug.'
+			],
+			relatedSlugs: ['case-converter', 'url-encoder', 'text-counter']
+		},
+		{
+			slug: 'markdown-table',
+			name: 'Markdown Table Builder',
+			shortName: 'MD Table',
+			category: 'text-string',
+			description: 'Convert CSV/TSV or pipe-delimited text into aligned Markdown tables.',
+			keywords: ['markdown', 'table', 'csv', 'tsv', 'align', 'formatter'],
+			seoTitle: 'Markdown Table Generator from CSV / TSV | OxideKit',
+			seoDescription:
+				'Convert CSV or TSV data into cleanly padded and aligned Markdown tables locally in your browser.',
+			usageSteps: [
+				'Paste CSV, TSV, or pipe-delimited rows.',
+				'Choose per-column alignment (left, center, right) and copy the Markdown table.'
+			],
+			relatedSlugs: ['markdown-preview', 'json-csv', 'line-tools']
 		}
 	] as Omit<ToolDefinition, 'route'>[]
 ).map((t) => ({ ...t, route: `/${t.slug}` }));

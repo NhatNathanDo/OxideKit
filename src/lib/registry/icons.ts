@@ -126,5 +126,17 @@ export const TOOL_ICONS: Record<ToolSlug, IconComponent> = {
 	'mermaid-preview': Share2,
 	jsonpath: ListFilter,
 	'csp-generator': ShieldCheck,
-	'image-converter': Image
+	'image-converter': Image,
+	'totp-generator': Clock,
+	'keypair-generator': KeyRound,
+	'webhook-verifier': Webhook,
+	'json-to-model': Code2,
+	'mock-data-generator': Table2,
+	'semver-tester': ListFilter,
+	'gitignore-generator': FileCode2,
+	'svg-optimizer': Sparkles,
+	'css-shadow-generator': Palette,
+	'favicon-generator': Image,
+	'slug-generator': Link2,
+	'markdown-table': Table2
 };
