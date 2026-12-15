@@ -82,8 +82,11 @@
 						: 'bg-[#0a0a0a]'}"
 				>
 					{#if result.ok}
-						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-						{@html result.value.sanitized}
+						<img
+							src={result.value.dataUri}
+							alt="Sanitized SVG preview"
+							class="max-h-48 max-w-full object-contain"
+						/>
 					{:else}
 						<span class="text-xs text-[var(--text-muted)]">No valid SVG</span>
 					{/if}

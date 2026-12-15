@@ -5,16 +5,14 @@
 	import UiTabs from '#lib/components/ui/UiTabs.svelte';
 	import UiTooltip from '#lib/components/ui/UiTooltip.svelte';
 	import { getToolBySlug } from '#lib/registry/tools';
-	import { loadDraft, saveDraft } from '#lib/stores/draft.svelte';
 	import { envToJson, jsonToEnv } from '#lib/tools/env-json/engine';
 	import { AlertCircle, ArrowLeftRight, FileCode2, Trash2 } from '@lucide/svelte';
 
 	const tool = getToolBySlug('env-json')!;
 
-	let input = $state(loadDraft('env-json'));
+	// Never persist .env secrets in sessionStorage
+	let input = $state('');
 	let direction = $state('env-to-json');
-
-	$effect(() => saveDraft('env-json', input));
 
 	const result = $derived(direction === 'env-to-json' ? envToJson(input) : jsonToEnv(input));
 

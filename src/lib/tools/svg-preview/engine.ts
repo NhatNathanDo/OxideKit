@@ -9,13 +9,17 @@ export interface SvgResult {
 	minifiedBytes: number;
 }
 
-// Strips <script>, <foreignObject>, inline on* handlers, and javascript: hrefs (SEC-006)
+// Strips active/scriptable SVG elements and handlers (SEC-006)
 export function sanitizeSvg(raw: string): string {
 	return raw
 		.replace(/<script[\s\S]*?<\/script>/gi, '')
 		.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+		.replace(
+			/<(?:iframe|object|embed|base|animate|set)[\s\S]*?(?:\/>|<\/(?:iframe|object|embed|base|animate|set)>)/gi,
+			''
+		)
 		.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-		.replace(/(?:xlink:)?href\s*=\s*["']\s*javascript:[^"']*["']/gi, '');
+		.replace(/(?:xlink:)?href\s*=\s*["']\s*(?:javascript:|data:text\/html)[^"']*["']/gi, '');
 }
 
 export function processSvg(input: string): ToolResult<SvgResult> {
