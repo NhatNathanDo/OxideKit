@@ -16,6 +16,7 @@
 		formatJson,
 		getCursorLineCol,
 		minifyJson,
+		repairJson,
 		type CursorLineCol,
 		type JsonIndent
 	} from '#lib/tools/json-formatter/engine';
@@ -34,6 +35,7 @@
 		Sparkles,
 		Trash2,
 		Upload,
+		Wrench,
 		X
 	} from '@lucide/svelte';
 
@@ -118,6 +120,17 @@
 		if (res.ok && res.value) {
 			input = res.value;
 			inCursor = { line: 1, column: 1 };
+		}
+	}
+
+	function repairInputInPlace() {
+		const res = repairJson(input, indent as JsonIndent);
+		if (res.ok && res.value) {
+			input = res.value;
+			inCursor = { line: 1, column: 1 };
+			uploadError = '';
+		} else if (!res.ok) {
+			uploadError = res.error;
 		}
 	}
 
@@ -268,6 +281,18 @@
 	<div class="grid flex-1 gap-5 lg:grid-cols-2">
 		<WorkbenchCard title="Input JSON" label="JSON" showIcon>
 			{#snippet actions()}
+				<UiTooltip text="Repair JSON: fix quotes, comments, trailing commas, JSONP, JS objects">
+					<button
+						type="button"
+						disabled={!input.trim()}
+						onclick={repairInputInPlace}
+						class="wb-btn h-6 px-2 text-[11px] {!result.ok && input.trim()
+							? 'border-amber-500/50 text-amber-600 dark:text-amber-400'
+							: ''}"
+					>
+						<Wrench class="h-3 w-3" /><span>Repair</span>
+					</button>
+				</UiTooltip>
 				<UiTooltip text="Format input in-place">
 					<button
 						type="button"

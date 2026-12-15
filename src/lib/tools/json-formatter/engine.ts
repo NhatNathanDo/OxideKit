@@ -295,3 +295,311 @@ export function filterJsonTree(
 	const filteredRoot = visit(node, true);
 	return { node: filteredRoot, matchCount };
 }
+
+class JsonRepairParser {
+	private i = 0;
+	private readonly src: string;
+	private readonly len: number;
+
+	constructor(src: string) {
+		this.src = src;
+		this.len = src.length;
+	}
+
+	repair(): string {
+		this.skipWsAndComments();
+		// Strip JSONP wrapper like `callback({...});`
+		const saved = this.i;
+		if (this.isIdentStart(this.src[this.i] ?? '')) {
+			while (this.i < this.len && this.isIdentChar(this.src[this.i] ?? '')) this.i++;
+			this.skipWsAndComments();
+			if (this.src[this.i] === '(') {
+				this.i++;
+				this.skipWsAndComments();
+			} else {
+				this.i = saved;
+			}
+		}
+
+		const val = this.parseValue();
+		return val;
+	}
+
+	private skipWsAndComments(): void {
+		while (this.i < this.len) {
+			const ch = this.src[this.i];
+			if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') {
+				this.i++;
+			} else if (ch === '/' && this.src[this.i + 1] === '/') {
+				this.i += 2;
+				while (this.i < this.len && this.src[this.i] !== '\n') this.i++;
+			} else if (ch === '/' && this.src[this.i + 1] === '*') {
+				this.i += 2;
+				while (this.i < this.len && !(this.src[this.i] === '*' && this.src[this.i + 1] === '/')) {
+					this.i++;
+				}
+				this.i += 2;
+			} else {
+				break;
+			}
+		}
+	}
+
+	private isIdentStart(ch: string): boolean {
+		return /[a-zA-Z_$]/.test(ch);
+	}
+
+	private isIdentChar(ch: string): boolean {
+		return /[a-zA-Z0-9_$.-]/.test(ch);
+	}
+
+	private parseValue(): string {
+		this.skipWsAndComments();
+		if (this.i >= this.len) return 'null';
+
+		const ch = this.src[this.i];
+		if (ch === '{') return this.parseObject();
+		if (ch === '[') return this.parseArray();
+		if (ch === '"' || ch === "'" || ch === '`') return this.parseString(ch);
+		if (ch === '-' || ch === '+' || ch === '.' || (ch >= '0' && ch <= '9')) {
+			return this.parseNumberOrWord();
+		}
+		return this.parseWord();
+	}
+
+	private parseObject(): string {
+		this.i++; // '{'
+		const entries: string[] = [];
+		while (this.i < this.len) {
+			this.skipWsAndComments();
+			if (this.i >= this.len) break;
+			if (this.src[this.i] === '}') {
+				this.i++;
+				break;
+			}
+			if (this.src[this.i] === ',') {
+				this.i++;
+				continue;
+			}
+
+			const key = this.parseKey();
+			this.skipWsAndComments();
+			if (this.src[this.i] === ':') {
+				this.i++;
+			}
+			const val = this.parseValue();
+			entries.push(`${key}:${val}`);
+
+			this.skipWsAndComments();
+			if (this.src[this.i] === ',') {
+				this.i++;
+			}
+		}
+		return `{${entries.join(',')}}`;
+	}
+
+	private parseArray(): string {
+		this.i++; // '['
+		const items: string[] = [];
+		while (this.i < this.len) {
+			this.skipWsAndComments();
+			if (this.i >= this.len) break;
+			if (this.src[this.i] === ']') {
+				this.i++;
+				break;
+			}
+			if (this.src[this.i] === ',') {
+				this.i++;
+				continue;
+			}
+
+			items.push(this.parseValue());
+			this.skipWsAndComments();
+			if (this.src[this.i] === ',') {
+				this.i++;
+			}
+		}
+		return `[${items.join(',')}]`;
+	}
+
+	private parseKey(): string {
+		this.skipWsAndComments();
+		const ch = this.src[this.i] ?? '';
+		if (ch === '"' || ch === "'" || ch === '`') {
+			return this.parseString(ch);
+		}
+		const start = this.i;
+		while (this.i < this.len) {
+			const c = this.src[this.i];
+			if (
+				c === ':' ||
+				c === ',' ||
+				c === '}' ||
+				c === ']' ||
+				c === ' ' ||
+				c === '\t' ||
+				c === '\n' ||
+				c === '\r'
+			) {
+				break;
+			}
+			this.i++;
+		}
+		const raw = this.src.slice(start, this.i);
+		return JSON.stringify(raw);
+	}
+
+	private parseString(quote: string): string {
+		this.i++; // opening quote
+		let out = '';
+		while (this.i < this.len) {
+			const ch = this.src[this.i];
+			if (ch === quote) {
+				this.i++;
+				break;
+			}
+			if (ch === '\\') {
+				this.i++;
+				if (this.i >= this.len) break;
+				const esc = this.src[this.i];
+				this.i++;
+				switch (esc) {
+					case '"':
+					case '\\':
+					case '/':
+						out += esc;
+						break;
+					case "'":
+					case '`':
+						out += esc;
+						break;
+					case 'b':
+						out += '\b';
+						break;
+					case 'f':
+						out += '\f';
+						break;
+					case 'n':
+						out += '\n';
+						break;
+					case 'r':
+						out += '\r';
+						break;
+					case 't':
+						out += '\t';
+						break;
+					case 'u': {
+						const hex = this.src.slice(this.i, this.i + 4);
+						if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+							out += String.fromCharCode(Number.parseInt(hex, 16));
+							this.i += 4;
+						} else {
+							out += 'u';
+						}
+						break;
+					}
+					default:
+						out += esc;
+						break;
+				}
+			} else {
+				out += ch;
+				this.i++;
+			}
+		}
+		return JSON.stringify(out);
+	}
+
+	private parseNumberOrWord(): string {
+		const start = this.i;
+		while (this.i < this.len) {
+			const c = this.src[this.i];
+			if (
+				c === ',' ||
+				c === '}' ||
+				c === ']' ||
+				c === ')' ||
+				c === ' ' ||
+				c === '\t' ||
+				c === '\n' ||
+				c === '\r' ||
+				c === ':'
+			) {
+				break;
+			}
+			this.i++;
+		}
+		let raw = this.src.slice(start, this.i);
+		if (raw.startsWith('+')) raw = raw.slice(1);
+		if (raw.startsWith('.')) raw = `0${raw}`;
+		if (raw.startsWith('-.')) raw = `-0${raw.slice(1)}`;
+		if (raw.endsWith('.')) raw = `${raw}0`;
+		if (/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) {
+			return raw;
+		}
+		return this.normalizeWord(raw);
+	}
+
+	private parseWord(): string {
+		const start = this.i;
+		while (this.i < this.len) {
+			const c = this.src[this.i];
+			if (
+				c === ',' ||
+				c === '}' ||
+				c === ']' ||
+				c === ')' ||
+				c === ':' ||
+				c === ' ' ||
+				c === '\t' ||
+				c === '\n' ||
+				c === '\r'
+			) {
+				break;
+			}
+			this.i++;
+		}
+		const raw = this.src.slice(start, this.i);
+		if (!raw) {
+			this.i++;
+			return 'null';
+		}
+		return this.normalizeWord(raw);
+	}
+
+	private normalizeWord(raw: string): string {
+		const lower = raw.toLowerCase();
+		if (lower === 'true') return 'true';
+		if (lower === 'false') return 'false';
+		if (
+			lower === 'null' ||
+			lower === 'none' ||
+			lower === 'undefined' ||
+			lower === 'nan' ||
+			lower === 'infinity' ||
+			lower === '-infinity'
+		) {
+			return 'null';
+		}
+		return JSON.stringify(raw);
+	}
+}
+
+export function repairJson(input: string, indent: JsonIndent = '2'): ToolResult<string> {
+	const sizeCheck = checkInputSize(input);
+	if (!sizeCheck.ok) return sizeCheck;
+	if (!input.trim()) return { ok: true, value: '' };
+
+	try {
+		const repaired = new JsonRepairParser(input).repair();
+		const parsed: unknown = JSON.parse(repaired);
+		const space = indent === 'tab' ? '\t' : Number(indent);
+		return { ok: true, value: JSON.stringify(parsed, null, space) };
+	} catch (err) {
+		return {
+			ok: false,
+			error:
+				err instanceof Error ? `Could not repair JSON: ${err.message}` : 'Could not repair JSON'
+		};
+	}
+}

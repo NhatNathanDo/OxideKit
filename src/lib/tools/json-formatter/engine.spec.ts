@@ -5,6 +5,7 @@ import {
 	formatJson,
 	getCursorLineCol,
 	minifyJson,
+	repairJson,
 	tokenizeJson,
 	validateJson
 } from './engine';
@@ -129,5 +130,41 @@ describe('json-formatter engine', () => {
 		expect(filtered.node?.children).toHaveLength(1);
 		expect(filtered.node?.children?.[0]?.children).toHaveLength(1);
 		expect(filtered.node?.children?.[0]?.children?.[0]?.key).toBe('name');
+	});
+
+	it('repairs JS objects, single quotes, comments, trailing commas, and missing commas', () => {
+		const broken = `{
+			// user info
+			name: 'Maya',
+			/* multi-line
+			   comment */
+			'active': true,
+			tags: ['dev' 'rust',],
+			score: .5,
+		}`;
+		const res = repairJson(broken);
+		expect(res.ok).toBe(true);
+		if (res.ok) {
+			expect(JSON.parse(res.value)).toEqual({
+				name: 'Maya',
+				active: true,
+				tags: ['dev', 'rust'],
+				score: 0.5
+			});
+		}
+	});
+
+	it('repairs JSONP wrappers, Python literals, and unclosed brackets', () => {
+		const broken = `cb({"ok": True, "err": False, "none": None, "items": [1, 2`;
+		const res = repairJson(broken);
+		expect(res.ok).toBe(true);
+		if (res.ok) {
+			expect(JSON.parse(res.value)).toEqual({
+				ok: true,
+				err: false,
+				none: null,
+				items: [1, 2]
+			});
+		}
 	});
 });
