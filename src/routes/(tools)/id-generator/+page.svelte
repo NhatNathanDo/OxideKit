@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import ToolPageShell from '#lib/components/shared/ToolPageShell.svelte';
 	import WorkbenchCard from '#lib/components/shared/WorkbenchCard.svelte';
 	import CopyButton from '#lib/components/shared/CopyButton.svelte';
@@ -19,24 +20,25 @@
 	let count = $state('10');
 	let nanoLength = $state('21');
 	let nanoAlphabet = $state(DEFAULT_NANOID_ALPHABET);
-	let ids = $state<string[]>([]);
+	let nonce = $state(0);
 	let inspectInput = $state('');
 
-	function regenerate() {
-		ids = generateBulkIds(kind, Number(count), {
+	const ids = $derived.by(() => {
+		void nonce;
+		return generateBulkIds(kind, Number(count), {
 			nanoLength: Number(nanoLength),
 			nanoAlphabet
 		});
+	});
+
+	function regenerate() {
+		nonce += 1;
+	}
+
+	onMount(() => {
 		if (kind !== 'nanoid' && ids[0] && !inspectInput) {
 			inspectInput = ids[0];
 		}
-	}
-
-	$effect(() => {
-		void kind;
-		void count;
-		void nanoLength;
-		regenerate();
 	});
 
 	const joined = $derived(ids.join('\n'));
@@ -93,7 +95,6 @@
 			<input
 				id="nano-alpha"
 				bind:value={nanoAlphabet}
-				oninput={regenerate}
 				type="text"
 				class="wb-input code-editor h-8 w-full rounded-lg px-3 text-xs"
 			/>
